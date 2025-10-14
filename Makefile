@@ -1,8 +1,17 @@
+# COLORS
+GREEN   := \033[1;32m
+RED     := \033[1;31m
+MAGENTA := \033[1;35m
+BLUE	:= \033[1;34m
+FLASH   := \033[1;33;5m
+NEGRITA := \033[1m
+NC      := \033[0m
+
 NAME		= cub3D
 
 CC			= cc
-CFLAGS		= -Wall -Wextra -Werror -I./include #-I./minilibx-linux -fsanitize=address -g -O3
-LDFLAGS		= #-lm -L./minilibx-linux -lmlx -lXext -lX11 -lmlx_Linux -lXext -lX11
+CFLAGS		= -Wall -Wextra -Werror -I./include -I./minilibx-linux -O3 #-fsanitize=address -g 
+LDFLAGS		= -lm -L./minilibx-linux -lmlx -lXext -lX11
 
 SRC_DIR		= src
 OBJ_DIR		= obj
@@ -13,18 +22,21 @@ OBJS		= $(SRCS:$(SRC_DIR)/%.c=$(OBJ_DIR)/%.o)
 
 all: $(NAME)
 
-$(NAME): $(OBJS) #minilibx
-	$(CC) $(CFLAGS) $(OBJS) -o $(NAME) $(LDFLAGS)
+$(NAME): minilibx $(OBJS)
+	@$(CC) $(CFLAGS) $(OBJS) -o $(NAME) $(LDFLAGS)
 
 $(OBJ_DIR)/%.o: $(SRC_DIR)/%.c
 	@mkdir -p $(dir $@)
-	$(CC) $(CFLAGS) -c $< -o $@
+	@$(CC) $(CFLAGS) -c $< -o $@
+	@echo "$(GREEN) [COMPILED SUCCESSFULLY]$(NC)"
 
 clean:
-	rm -rf $(OBJ_DIR)
+	@rm -rf $(OBJ_DIR)
+	@make -C minilibx-linux clean
+	@echo "$(GREEN) Clean done$(NC)"
 
 fclean: clean
-	rm -f $(NAME)
+	@rm -f $(NAME)
 
 re: fclean all
 
