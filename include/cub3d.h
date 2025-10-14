@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 19:43:04 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/10/14 19:48:42 by labia-fe         ###   ########.fr       */
+/*   Updated: 2025/10/14 22:01:22 by labia-fe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,17 @@
 # include <stdio.h>
 # include <stdlib.h>
 # include <unistd.h>
-//# include <mlx :)>
+# include <X11/keysym.h>
+# include <../minilibx-linux/mlx.h>
 
+# define H_RES 1080
+# define V_RES 720
+# define W_NAME "joe"
+
+typedef struct data
+{
+	void	*mlx;
+	void	*window;
+} t_data;
 
 #endif
