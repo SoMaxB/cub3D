@@ -7,28 +7,29 @@ FLASH   := \033[1;33;5m
 NEGRITA := \033[1m
 NC      := \033[0m
 
-NAME		= cub3D
+NAME		=	cub3D
 
-CC			= cc
-CFLAGS		= -Wall -Wextra -Werror -I./include -I./minilibx-linux -O3 #-fsanitize=address -g 
-LDFLAGS		= -lm -L./minilibx-linux -lmlx -lXext -lX11
+CC			=	cc
+CFLAGS		=	-Wall -Wextra -Werror -I./include -I./minilibx-linux -O3 #-fsanitize=address -g 
+LDFLAGS		=	-lm -L./minilibx-linux -lmlx -lXext -lX11
 
-SRC_DIR		= src
-OBJ_DIR		= obj
+SRC_DIR		=	src
+OBJ_DIR		=	obj
 
-SRCS		= $(SRC_DIR)/main.c \
+SRCS		=	$(SRC_DIR)/main.c \
+				${SRC_DIR}/graphics/draw_image.c \
 
-OBJS		= $(SRCS:$(SRC_DIR)/%.c=$(OBJ_DIR)/%.o)
+OBJS		=	$(SRCS:$(SRC_DIR)/%.c=$(OBJ_DIR)/%.o)
 
 all: $(NAME)
 
-$(NAME): minilibx $(OBJS)
+$(NAME):	$(OBJS) minilibx-linux/libmlx.a
 	@$(CC) $(CFLAGS) $(OBJS) -o $(NAME) $(LDFLAGS)
+	@echo "$(GREEN) [COMPILED SUCCESSFULLY]$(NC)"
 
-$(OBJ_DIR)/%.o: $(SRC_DIR)/%.c
+$(OBJ_DIR)/%.o:	$(SRC_DIR)/%.c
 	@mkdir -p $(dir $@)
 	@$(CC) $(CFLAGS) -c $< -o $@
-	@echo "$(GREEN) [COMPILED SUCCESSFULLY]$(NC)"
 
 clean:
 	@rm -rf $(OBJ_DIR)
@@ -40,7 +41,7 @@ fclean: clean
 
 re: fclean all
 
-minilibx:
+minilibx-linux/libmlx.a:
 	@make -C minilibx-linux
 
-.PHONY: all clean fclean re minilibx
+.PHONY: all clean fclean re

@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 19:43:04 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/10/14 22:01:22 by labia-fe         ###   ########.fr       */
+/*   Updated: 2025/10/15 00:36:24 by labia-fe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,14 +21,30 @@
 # include <X11/keysym.h>
 # include <../minilibx-linux/mlx.h>
 
-# define H_RES 1080
-# define V_RES 720
+# define H_RES 1920
+# define V_RES 1080
 # define W_NAME "joe"
+
+# define V_MINIMAP 300
+# define H_MINIMAP 300
 
 typedef struct data
 {
 	void	*mlx;
 	void	*window;
+	void	*img;
+	char	*addr;
+	int		bits_per_pixel;
+	int		line_length;
+	int		endian;
 } t_data;
+
+void	draw_pixel(t_data *data, int x, int y, int color);
+void	draw_image(t_data *data);
+
+int		key_hook(int keycode, t_data *data);
+int		init_mlx(t_data *data);
+
+int		close_protocol(t_data *data);
 
 #endif
