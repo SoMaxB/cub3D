@@ -17,6 +17,7 @@ SRC_DIR		=	src
 OBJ_DIR		=	obj
 
 SRCS		=	$(SRC_DIR)/main.c \
+				${SRC_DIR}/parsing/parser.c \
 				${SRC_DIR}/graphics/draw_image.c \
 
 OBJS		=	$(SRCS:$(SRC_DIR)/%.c=$(OBJ_DIR)/%.o)
