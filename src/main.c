@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 19:48:03 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/10/15 20:35:02 by jorbarro         ###   ########.fr       */
+/*   Updated: 2025/10/16 00:11:37 by labia-fe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,6 @@ int	key_hook(int keycode, t_data *data)
 		close_protocol(data);
 	return (0);
 }
-
 
 //	Ahora con contador de FPS (y no SPF)
 int	joe_mama(t_data *data)
@@ -71,15 +70,9 @@ int	main(int ac, char **av)
 	t_data	data;
 
 	if (ac != 2)
-	{
-		ft_putstr_fd("Error\nUsage: ./cub3D <maps/map.cub>\n", 2);
-		return (1);
-	}
-	if (validate_input(av[1], &data.config) == -1)
-	{
-		ft_putstr_fd("Error reading config file.\n", 2);
-		return (1);
-	}
+		return (ft_putstr_fd("Error\nUsage: ./cub3D <maps/map.cub>\n", 2), 2);
+	if (validate_input(av[1], &data.config) != 0)
+		return (ft_putstr_fd("Error\nFailed to read config file.\n", 2), 1);
 	if (init_mlx(&data) != 0)
 		return (printf("mielda 💩\n"), 1);
 	gettimeofday(&data.start_time, NULL);
