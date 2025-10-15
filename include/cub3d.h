@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 19:43:04 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/10/15 16:47:28 by labia-fe         ###   ########.fr       */
+/*   Updated: 2025/10/15 22:45:45 by jorbarro         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,6 +30,24 @@
 # define V_MINIMAP 300
 # define H_MINIMAP 300
 
+typedef struct map
+{
+	char			**grid;
+	int				width;
+	int				height;
+} t_map;
+
+typedef struct config
+{
+	char			*no_texture;
+	char			*so_texture;
+	char			*we_texture;
+	char			*ea_texture;
+	int				f_color;
+	int				c_color;
+	t_map			map;
+} t_config;
+
 typedef struct data
 {
 	void			*mlx;
@@ -43,6 +61,8 @@ typedef struct data
 
 	struct timeval	start_time;
 	char			*fps_count; // esto es terrorismo :)
+	t_config		config;
+
 } t_data;
 
 void	draw_pixel(t_data *data, int x, int y, int color);
@@ -50,6 +70,8 @@ void	draw_image(t_data *data);
 
 int		key_hook(int keycode, t_data *data);
 int		init_mlx(t_data *data);
+
+int		validate_input(char *filename, t_config *config);
 
 int		close_protocol(t_data *data);
 
