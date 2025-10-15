@@ -10,8 +10,8 @@ NC      := \033[0m
 NAME		=	cub3D
 
 CC			=	cc
-CFLAGS		=	-Wall -Wextra -Werror -I./include -I./minilibx-linux -O3 #-fsanitize=address -g 
-LDFLAGS		=	-lm -L./minilibx-linux -lmlx -lXext -lX11
+CFLAGS		=	-Wall -Wextra -Werror -I./include -I./minilibx-linux -I./src/libft -O3 #-fsanitize=address -g 
+LDFLAGS		=	-lm -L./minilibx-linux -lmlx -lXext -lX11 src/libft/libft.a
 
 SRC_DIR		=	src
 OBJ_DIR		=	obj
@@ -23,7 +23,7 @@ OBJS		=	$(SRCS:$(SRC_DIR)/%.c=$(OBJ_DIR)/%.o)
 
 all: $(NAME)
 
-$(NAME):	$(OBJS) minilibx-linux/libmlx.a
+$(NAME):	$(OBJS) minilibx-linux/libmlx.a src/libft/libft.a
 	@$(CC) $(CFLAGS) $(OBJS) -o $(NAME) $(LDFLAGS)
 	@echo "$(GREEN) [COMPILED SUCCESSFULLY]$(NC)"
 
@@ -34,6 +34,7 @@ $(OBJ_DIR)/%.o:	$(SRC_DIR)/%.c
 clean:
 	@rm -rf $(OBJ_DIR)
 	@make -C minilibx-linux clean
+	@make -C src/libft clean
 	@echo "$(GREEN) Clean done$(NC)"
 
 fclean: clean
@@ -43,5 +44,8 @@ re: fclean all
 
 minilibx-linux/libmlx.a:
 	@make -C minilibx-linux
+
+src/libft/libft.a:
+	@make -C src/libft
 
 .PHONY: all clean fclean re

@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 19:43:04 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/10/15 00:36:24 by labia-fe         ###   ########.fr       */
+/*   Updated: 2025/10/15 16:47:28 by labia-fe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,9 @@
 # include <stdio.h>
 # include <stdlib.h>
 # include <unistd.h>
+# include <sys/time.h>
 # include <X11/keysym.h>
+# include <../src/libft/libft.h>
 # include <../minilibx-linux/mlx.h>
 
 # define H_RES 1920
@@ -30,13 +32,17 @@
 
 typedef struct data
 {
-	void	*mlx;
-	void	*window;
-	void	*img;
-	char	*addr;
-	int		bits_per_pixel;
-	int		line_length;
-	int		endian;
+	void			*mlx;
+	void			*window;
+	
+	void			*img;
+	char			*addr;
+	int				bits_per_pixel;
+	int				line_length;
+	int				endian;
+
+	struct timeval	start_time;
+	char			*fps_count; // esto es terrorismo :)
 } t_data;
 
 void	draw_pixel(t_data *data, int x, int y, int color);

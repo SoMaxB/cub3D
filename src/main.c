@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 19:48:03 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/10/15 00:34:38 by labia-fe         ###   ########.fr       */
+/*   Updated: 2025/10/15 16:50:37 by labia-fe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,6 +30,27 @@ int	key_hook(int keycode, t_data *data)
 	return (0);
 }
 
+
+//	Ahora con contador de FPS (y no SPF)
+int	joe_mama(t_data *data)
+{
+	static int fps = 0;
+	struct timeval	cur;
+
+	draw_image(data);
+	fps++;
+	gettimeofday(&cur, NULL);
+	if (cur.tv_sec > data->start_time.tv_sec)
+	{
+		free(data->fps_count);
+		data->start_time.tv_sec = cur.tv_sec;
+		data->fps_count = ft_itoa(fps);
+		fps = 0;
+	}
+	mlx_string_put(data->mlx, data->window, 150, 150, 0, data->fps_count);
+	return (0);
+}
+
 int	init_mlx(t_data *data)
 {
 	data->mlx = mlx_init();
@@ -39,6 +60,7 @@ int	init_mlx(t_data *data)
 	data->img = mlx_new_image(data->mlx, H_RES, V_RES);
 	data->addr = mlx_get_data_addr(data->img, &data->bits_per_pixel, &data->line_length, &data->endian);
 	mlx_hook(data->window, 17, 0, close_protocol, data);
+	mlx_loop_hook(data->mlx, joe_mama, data);
 	mlx_key_hook(data->window, key_hook, data);
 	return (0);
 }
@@ -49,7 +71,8 @@ int	main(void)
 	
 	if (init_mlx(&data) != 0)
 		return (printf("mielda 💩\n"), 1);
-	draw_image(&data);
+	gettimeofday(&data.start_time, NULL);
+	data.fps_count = ft_itoa(0);
 	mlx_loop(data.mlx);
 	return (0);
 }
