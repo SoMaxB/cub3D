@@ -6,11 +6,12 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 19:48:03 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/10/15 16:50:37 by labia-fe         ###   ########.fr       */
+/*   Updated: 2025/10/15 20:35:02 by jorbarro         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/cub3d.h"
+#include "libft/libft.h"
 
 int	close_protocol(t_data *data)
 {
@@ -65,10 +66,20 @@ int	init_mlx(t_data *data)
 	return (0);
 }
 
-int	main(void)
+int	main(int ac, char **av)
 {
 	t_data	data;
-	
+
+	if (ac != 2)
+	{
+		ft_putstr_fd("Error\nUsage: ./cub3D <maps/map.cub>\n", 2);
+		return (1);
+	}
+	if (validate_input(av[1], &data.config) == -1)
+	{
+		ft_putstr_fd("Error reading config file.\n", 2);
+		return (1);
+	}
 	if (init_mlx(&data) != 0)
 		return (printf("mielda 💩\n"), 1);
 	gettimeofday(&data.start_time, NULL);
