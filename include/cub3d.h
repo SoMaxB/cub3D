@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 19:43:04 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/10/15 22:45:45 by jorbarro         ###   ########.fr       */
+/*   Updated: 2025/10/16 01:24:32 by labia-fe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,12 +16,15 @@
 # include <math.h>
 # include <fcntl.h>
 # include <stdio.h>
+# include <ctype.h>
 # include <stdlib.h>
 # include <unistd.h>
 # include <sys/time.h>
 # include <X11/keysym.h>
 # include <../src/libft/libft.h>
 # include <../minilibx-linux/mlx.h>
+
+# define BUFFER_SIZE 10240
 
 # define H_RES 1920
 # define V_RES 1080
@@ -39,6 +42,8 @@ typedef struct map
 
 typedef struct config
 {
+	char			**file;
+	
 	char			*no_texture;
 	char			*so_texture;
 	char			*we_texture;
