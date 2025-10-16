@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/15 00:34:01 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/10/15 00:35:32 by labia-fe         ###   ########.fr       */
+/*   Updated: 2025/10/16 15:20:22 by labia-fe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,9 +34,9 @@ void	draw_image(t_data *data)
 			if (i > (H_RES / 50) && i < ((H_RES / 50) + H_MINIMAP) && j > H_RES / 50 && j < ((V_RES / 50) + V_MINIMAP))
 				draw_pixel(data, i, j, 0xfcd441);
 			else if (j > (V_RES / 2))
-				draw_pixel(data, i, j, 0x424242);
+				draw_pixel(data, i, j, data->config.f_color);
 			else
-				draw_pixel(data, i, j, 0x7696cd);
+				draw_pixel(data, i, j, data->config.c_color);
 			i++;
 		}
 		j++;
