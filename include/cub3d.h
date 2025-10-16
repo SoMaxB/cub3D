@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 19:43:04 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/10/16 01:24:32 by labia-fe         ###   ########.fr       */
+/*   Updated: 2025/10/16 16:21:00 by labia-fe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,13 +25,15 @@
 # include <../minilibx-linux/mlx.h>
 
 # define BUFFER_SIZE 10240
+# define SPRITE_SIZE 128
+# define MAP_ARGS 6
 
 # define H_RES 1920
 # define V_RES 1080
 # define W_NAME "joe"
 
-# define V_MINIMAP 300
 # define H_MINIMAP 300
+# define V_MINIMAP 300
 
 typedef struct map
 {
@@ -70,14 +72,23 @@ typedef struct data
 
 } t_data;
 
-void	draw_pixel(t_data *data, int x, int y, int color);
+//	IMAGE FUNCTIONS
+
 void	draw_image(t_data *data);
+void	draw_pixel(t_data *data, int x, int y, int color);
 
-int		key_hook(int keycode, t_data *data);
+//	MLX FUNCTIONS
+
 int		init_mlx(t_data *data);
+int		key_hook(int keycode, t_data *data);
 
-int		validate_input(char *filename, t_config *config);
+//	PARSE FUNCTIONS
 
+int		get_map(t_config *config, char **file);
+int		validate_input(t_config *config, char *filename);
+
+
+void	free_mtrx(char	**mtrx);
 int		close_protocol(t_data *data);
 
 #endif

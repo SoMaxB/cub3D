@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 19:48:03 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/10/16 00:11:37 by labia-fe         ###   ########.fr       */
+/*   Updated: 2025/10/16 16:21:42 by labia-fe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,8 @@ int	close_protocol(t_data *data)
 	mlx_destroy_window(data->mlx, data->window);
 	mlx_destroy_display(data->mlx);
 	free(data->mlx);
+	free(data->fps_count);
+	free_mtrx(data->config.file);
 	return (exit(0), 0);
 }
 
@@ -47,7 +49,7 @@ int	joe_mama(t_data *data)
 		data->fps_count = ft_itoa(fps);
 		fps = 0;
 	}
-	mlx_string_put(data->mlx, data->window, 150, 150, 0, data->fps_count);
+	mlx_string_put(data->mlx, data->window, 1870, 50, 0xFFFFFF, data->fps_count);
 	return (0);
 }
 
@@ -71,7 +73,7 @@ int	main(int ac, char **av)
 
 	if (ac != 2)
 		return (ft_putstr_fd("Error\nUsage: ./cub3D <maps/map.cub>\n", 2), 2);
-	if (validate_input(av[1], &data.config) != 0)
+	if (validate_input(&data.config, av[1]) != 0)
 		return (ft_putstr_fd("Error\nFailed to read config file.\n", 2), 1);
 	if (init_mlx(&data) != 0)
 		return (printf("mielda 💩\n"), 1);
