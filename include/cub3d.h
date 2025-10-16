@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 19:43:04 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/10/16 16:21:00 by labia-fe         ###   ########.fr       */
+/*   Updated: 2025/10/16 16:26:08 by labia-fe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,7 +72,7 @@ typedef struct data
 
 } t_data;
 
-//	IMAGE FUNCTIONS
+//	GRAPHIC FUNCTIONS
 
 void	draw_image(t_data *data);
 void	draw_pixel(t_data *data, int x, int y, int color);
@@ -87,6 +87,7 @@ int		key_hook(int keycode, t_data *data);
 int		get_map(t_config *config, char **file);
 int		validate_input(t_config *config, char *filename);
 
+//	MANAGEMENT FUNCTIONS
 
 void	free_mtrx(char	**mtrx);
 int		close_protocol(t_data *data);
