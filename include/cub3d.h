@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 19:43:04 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/10/16 16:26:08 by labia-fe         ###   ########.fr       */
+/*   Updated: 2025/10/17 20:40:06 by jorbarro         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,11 +35,19 @@
 # define H_MINIMAP 300
 # define V_MINIMAP 300
 
+typedef struct player
+{
+	int				x;
+	int				y;
+	char			orientation;
+} t_player;
+
 typedef struct map
 {
 	char			**grid;
 	int				width;
 	int				height;
+	t_player		player;
 } t_map;
 
 typedef struct config
