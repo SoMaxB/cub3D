@@ -38,23 +38,23 @@ int	format_color_value(char *line)
 int	get_textures(t_config *config, char *line)
 {
 	if (ft_strnstr(line, "NO ", 3))
-		return (config->no_texture = line, 1);
+		return (config->no_texture = line + 3, 1);
 	else if (ft_strnstr(line, "SO ", 3))
-		return (config->so_texture = line, 1);
+		return (config->so_texture = line + 3, 1);
 	else if (ft_strnstr(line, "EA ", 3))
-		return (config->ea_texture = line, 1);
+		return (config->ea_texture = line + 3, 1);
 	else if (ft_strnstr(line, "WE ", 3))
-		return (config->we_texture = line, 1);
+		return (config->we_texture = line + 3, 1);
 	else if (ft_strnstr(line, "F ", 2))
 	{
-		config->f_color = format_color_value(line);
+		config->f_color = format_color_value(line + 2);
 		if (config->f_color < 0)
 			return (0);
 		return (1);
 	}
 	else if (ft_strnstr(line, "C ", 2))
 	{
-		config->c_color = format_color_value(line);
+		config->c_color = format_color_value(line + 2);
 		if (config->c_color < 0)
 			return (0);
 		return (1);
