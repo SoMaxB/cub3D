@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/16 15:44:56 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/10/16 16:18:05 by labia-fe         ###   ########.fr       */
+/*   Updated: 2025/10/23 00:19:16 by labia-fe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,9 +37,22 @@ static int	validate_map_chars(char **map)
 	return (0);
 }
 
-//	Finds player position and validates there's exactly one
+//	Auxiliary function for find_player()
+static void	find_player_aux(t_data *data, int i, int j, int *player_count)
+{
+	if (data->map.grid[i][j] == 'N' || data->map.grid[i][j] == 'S' ||
+		data->map.grid[i][j] == 'E' || data->map.grid[i][j] == 'W')
+	{
+		*player_count += 1;
+		data->player.x = j;
+		data->player.y = i;
+		data->player.orientation = data->map.grid[i][j];
+	}
+}
+
+//	Finds player position and ensures there's exactly one
 //	RETURN VALUES: 0 if OK, 1 if KO
-static int	find_player(t_map *map)
+static int	find_player(t_data *data)
 {
 	int		i;
 	int		j;
@@ -47,21 +60,14 @@ static int	find_player(t_map *map)
 
 	i = 0;
 	player_count = 0;
-	map->player.x = -1;
-	map->player.y = -1;
-	while (map->grid[i])
+	data->player.x = -1;
+	data->player.y = -1;
+	while (data->map.grid[i])
 	{
 		j = 0;
-		while (map->grid[i][j])
+		while (data->map.grid[i][j])
 		{
-			if (map->grid[i][j] == 'N' || map->grid[i][j] == 'S' ||
-				map->grid[i][j] == 'E' || map->grid[i][j] == 'W')
-			{
-				player_count++;
-				map->player.x = j;
-				map->player.y = i;
-				map->player.orientation = map->grid[i][j];
-			}
+			find_player_aux(data, i, j, &player_count);
 			j++;
 		}
 		i++;
@@ -72,66 +78,37 @@ static int	find_player(t_map *map)
 }
 
 //	Calculates map dimensions
-static void	calculate_map_size(t_map *map)
+static void	calculate_map_size(t_data *data)
 {
 	int		i;
 	int		current_width;
 
-	map->height = 0;
-	map->width = 0;
+	data->map.height = 0;
+	data->map.width = 0;
 	i = 0;
-	while (map->grid[i])
+	while (data->map.grid[i])
 	{
-		current_width = ft_strlen(map->grid[i]);
-		if (current_width > map->width)
-			map->width = current_width;
-		map->height++;
+		current_width = ft_strlen(data->map.grid[i]);
+		if (current_width > data->map.width)
+			data->map.width = current_width;
+		data->map.height++;
 		i++;
 	}
-}
-
-//	Simple validation: check borders are walls
-//	RETURN VALUES: 0 if OK (closed), 1 if KO (open)
-static int	validate_map_closed(t_map *map)
-{
-	int		i;
-	int		j;
-
-	i = 0;
-	while (i < map->height)
-	{
-		j = 0;
-		while (j < (int)ft_strlen(map->grid[i]))
-		{
-			if (map->grid[i][j] == '0' || map->grid[i][j] == 'N' || 
-				map->grid[i][j] == 'S' || map->grid[i][j] == 'E' || 
-				map->grid[i][j] == 'W')
-			{
-				if (i == 0 || i == map->height - 1)
-					return (1);
-				if (j == 0 || j == (int)ft_strlen(map->grid[i]) - 1)
-					return (1);
-			}
-			j++;
-		}
-		i++;
-	}
-	return (0);
 }
 
 //	Extracts the map and validates it completely
 //	RETURN VALUES: 0 if OK, 1 if KO
-int	get_map(t_config *config, char **file)
+int	get_map(t_data *data, char **file)
 {
-	if (!config || !file)
+	if (!data || !file)
 		return (1);
-	config->map.grid = file;
-	if (validate_map_chars(config->map.grid) != 0)
+	data->map.grid = file;
+	if (validate_map_chars(data->map.grid) != 0)
 		return (1);
-	calculate_map_size(&config->map);
-	if (find_player(&config->map) != 0)
+	calculate_map_size(data);
+	if (find_player(data) != 0)
 		return (1);
-	if (validate_map_closed(&config->map) != 0)
+	if (flood_fill(data, data->player.y, data->player.x) != 0)
 		return (1);
 	return (0);
 }

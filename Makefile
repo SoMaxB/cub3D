@@ -19,8 +19,10 @@ OBJ_DIR		=	obj
 SRCS		=	$(SRC_DIR)/main.c \
 				${SRC_DIR}/parsing/parser.c \
 				${SRC_DIR}/parsing/parser_map.c \
+				${SRC_DIR}/parsing/flood_fill.c \
 				${SRC_DIR}/graphics/draw_image.c \
 				${SRC_DIR}/utils/utils_1.c \
+				${SRC_DIR}/utils/utils_textures.c \
 
 OBJS		=	$(SRCS:$(SRC_DIR)/%.c=$(OBJ_DIR)/%.o)
 

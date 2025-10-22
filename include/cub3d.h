@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 19:43:04 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/10/17 20:40:06 by jorbarro         ###   ########.fr       */
+/*   Updated: 2025/10/23 01:10:56 by labia-fe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,9 +24,9 @@
 # include <../src/libft/libft.h>
 # include <../minilibx-linux/mlx.h>
 
-# define BUFFER_SIZE 10240
-# define SPRITE_SIZE 128
 # define MAP_ARGS 6
+# define SPRITE_SIZE 128
+# define BUFFER_SIZE 10240
 
 # define H_RES 1920
 # define V_RES 1080
@@ -47,7 +47,6 @@ typedef struct map
 	char			**grid;
 	int				width;
 	int				height;
-	t_player		player;
 } t_map;
 
 typedef struct config
@@ -60,7 +59,6 @@ typedef struct config
 	char			*ea_texture;
 	int				f_color;
 	int				c_color;
-	t_map			map;
 } t_config;
 
 typedef struct data
@@ -75,14 +73,17 @@ typedef struct data
 	int				endian;
 
 	struct timeval	start_time;
-	char			*fps_count; // esto es terrorismo :)
+	char			*fps_count;
 	t_config		config;
+	t_player		player;
+	t_map			map;
 
 } t_data;
 
 //	GRAPHIC FUNCTIONS
 
 void	draw_image(t_data *data);
+void	draw_minimap(t_data *data);
 void	draw_pixel(t_data *data, int x, int y, int color);
 
 //	MLX FUNCTIONS
@@ -92,12 +93,14 @@ int		key_hook(int keycode, t_data *data);
 
 //	PARSE FUNCTIONS
 
-int		get_map(t_config *config, char **file);
-int		validate_input(t_config *config, char *filename);
+int		get_map(t_data *data, char **file);
+int		validate_input(t_data *data, char *filename);
+int		flood_fill(t_data *data, int y, int x);
 
 //	MANAGEMENT FUNCTIONS
 
 void	free_mtrx(char	**mtrx);
+int		load_textures(t_data *data);
 int		close_protocol(t_data *data);
 
 #endif

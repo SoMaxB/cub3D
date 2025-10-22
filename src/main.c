@@ -6,26 +6,13 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 19:48:03 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/10/16 16:21:42 by labia-fe         ###   ########.fr       */
+/*   Updated: 2025/10/23 00:19:16 by labia-fe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/cub3d.h"
-#include "libft/libft.h"
 
-int	close_protocol(t_data *data)
-{
-	mlx_loop_end(data->mlx);
-	if (data->img)
-		mlx_destroy_image(data->mlx, data->img);
-	mlx_destroy_window(data->mlx, data->window);
-	mlx_destroy_display(data->mlx);
-	free(data->mlx);
-	free(data->fps_count);
-	free_mtrx(data->config.file);
-	return (exit(0), 0);
-}
-
+//	Handles key press events
 int	key_hook(int keycode, t_data *data)
 {
 	if (keycode == XK_Escape)
@@ -53,9 +40,13 @@ int	joe_mama(t_data *data)
 	return (0);
 }
 
+//	Initializes the MLX library and related structures
+//	RETURN VALUES: 0 if OK, 1 if KO
 int	init_mlx(t_data *data)
 {
 	data->mlx = mlx_init();
+	if (load_textures(data) != 0)
+		return (1);
 	data->window = mlx_new_window(data->mlx, H_RES, V_RES, W_NAME);
 	if (!data->window)
 		return (1);
@@ -67,16 +58,18 @@ int	init_mlx(t_data *data)
 	return (0);
 }
 
+//	Main function, program entry point
+//	RETURN VALUES: 0 if OK, 1 if KO
 int	main(int ac, char **av)
 {
 	t_data	data;
 
 	if (ac != 2)
 		return (ft_putstr_fd("Error\nUsage: ./cub3D <maps/map.cub>\n", 2), 2);
-	if (validate_input(&data.config, av[1]) != 0)
+	if (validate_input(&data, av[1]) != 0)
 		return (ft_putstr_fd("Error\nFailed to read config file.\n", 2), 1);
 	if (init_mlx(&data) != 0)
-		return (printf("mielda 💩\n"), 1);
+		return (printf("mielda 💩\n"), close_protocol(&data), 1);
 	gettimeofday(&data.start_time, NULL);
 	data.fps_count = ft_itoa(0);
 	mlx_loop(data.mlx);
