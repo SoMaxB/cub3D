@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/15 19:15:08 by jorbarro          #+#    #+#             */
-/*   Updated: 2025/10/16 16:11:47 by labia-fe         ###   ########.fr       */
+/*   Updated: 2025/10/23 00:19:16 by labia-fe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,7 @@ int	format_color_value(char *line)
 }
 
 //	Scans a string to find the textures and colors
-//	RETURN VALUES: 1 if found, 0 if not or error
+//	RETURN VALUES: 1 if found, 0 if not found or error
 int	get_textures(t_config *config, char *line)
 {
 	if (ft_strnstr(line, "NO ", 3))
@@ -64,30 +64,30 @@ int	get_textures(t_config *config, char *line)
 
 //	Checks the contents of the map file
 //	RETURN VALUES: 0 if OK, 1 if KO
-int	parse_file(t_config *config)
+int	parse_file(t_data *data)
 {
 	int	i;
 	int	count;
 
 	i = -1;
 	count = 0;
-	while (config->file[++i])
-		count += get_textures(config, config->file[i]);
+	while (data->config.file[++i])
+		count += get_textures(&data->config, data->config.file[i]);
 	if (count != MAP_ARGS)
 		return (1);
 	i = 0;
-	while (config->file[MAP_ARGS][i] && isspace(config->file[MAP_ARGS][i]))
+	while (data->config.file[MAP_ARGS][i] && isspace(data->config.file[MAP_ARGS][i]))
 		i++;
-	if (config->file[MAP_ARGS][i] != '1')
+	if (data->config.file[MAP_ARGS][i] != '1')
 		return (1);
-	if (get_map(config, &config->file[MAP_ARGS]) != 0)
+	if (get_map(data, &data->config.file[MAP_ARGS]) != 0)
 		return (1);
 	return (0);
 }
 
 //	Reads the map file and stores it in memmory
 //	RETURN VALUES: 0 if OK, 1 if KO
-int	validate_input(t_config *config, char *filename)
+int	validate_input(t_data *data, char *filename)
 {
 	int		fd;
 	char	*file;
@@ -100,13 +100,13 @@ int	validate_input(t_config *config, char *filename)
 		return (1);
 	if (read(fd, file, BUFFER_SIZE) <= 0)
 		return (1);
-	config->file = ft_split(file, '\n');
+	data->config.file = ft_split(file, '\n');
 	free(file);
 	
-	for (int i = 0; config->file[i]; i++)		//	impresión del mapa para debuggear
-		ft_putstr_fd(config->file[i], 1), ft_putchar_fd('\n', 1);
+	for (int i = 0; data->config.file[i]; i++)
+		ft_putstr_fd(data->config.file[i], 1), ft_putchar_fd('\n', 1);
 	
-	if (parse_file(config) != 0)
+	if (parse_file(data) != 0)
 		return (1);
 	return (0);
 }
