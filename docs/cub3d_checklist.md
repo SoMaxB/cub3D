@@ -2,32 +2,32 @@
 
 ## 1. Diseño y Análisis
 - [ ] **Definir Especificaciones**
-  - [ ] Requisitos funcionales y no funcionales
+  - [x] Requisitos funcionales y no funcionales
   - [ ] Lista de controles y eventos (WASD, flechas, ESC, etc.)
   - [ ] Comportamiento esperado del ray-casting
   - [ ] Especificaciones de formato del archivo .cub
 - [ ] **Planificación de la Arquitectura**
-  - [ ] Diagrama de flujo general del programa
+  - [x] Diagrama de flujo general del programa
   - [ ] Estructura modular: parsing, ray-casting, renderizado, eventos
   - [ ] Definir estructuras de datos principales (mapa, jugador, texturas)
 - [ ] **Análisis de Casos de Uso**
-  - [ ] Ejemplos de archivos .cub válidos e inválidos
-  - [ ] Escenarios de error (texturas inexistentes, mapas abiertos, etc.)
+  - [x] Ejemplos de archivos .cub válidos e inválidos
+  - [x] Escenarios de error (texturas inexistentes, mapas abiertos, etc.)
   - [ ] Testing con diferentes configuraciones de mapa
 
 ## 2. Configuración del Proyecto
-- [ ] Inicializar repositorio Git
-- [ ] Configurar Makefile con reglas obligatorias (all, clean, fclean, re, bonus)
-- [ ] Configurar flags de compilación (-Wall, -Wextra, -Werror)
+- [x] Inicializar repositorio Git
+- [x] Configurar Makefile con reglas obligatorias (all, clean, fclean, re, bonus)
+- [x] Configurar flags de compilación (-Wall, -Wextra, -Werror)
 - [ ] Configurar enlace con libft, miniLibX y libmath (-lm)
 - [ ] Establecer estructura de directorios
-- [ ] Crear documentación inicial (README)
+- [x] Crear documentación inicial (README)
 
 ## 3. Configuración de miniLibX
-- [ ] **Instalación y Configuración**
-  - [ ] Instalar miniLibX en el sistema o compilar desde fuentes
-  - [ ] Verificar compatibilidad y funciones disponibles
-  - [ ] Crear programa de test básico (ventana + pixel)
+- [x] **Instalación y Configuración**
+  - [x] Instalar miniLibX en el sistema o compilar desde fuentes
+  - [x] Verificar compatibilidad y funciones disponibles
+  - [x] Crear programa de test básico (ventana + pixel)
 - [ ] **Funciones Básicas**
   - [ ] Inicialización: `mlx_init()`
   - [ ] Ventana: `mlx_new_window()`
@@ -37,17 +37,17 @@
 
 ## 4. Implementación del Parser
 - [ ] **Diseño del Parser**
-  - [ ] Estructura para almacenar información del .cub
+  - [x] Estructura para almacenar información del .cub
   - [ ] Enum para tipos de elementos (texturas, colores, mapa)
 - [ ] **Parsing de Texturas**
-  - [ ] Identificar líneas NO, SO, WE, EA
+  - [x] Identificar líneas NO, SO, WE, EA
   - [ ] Validar formato: identificador + ruta
   - [ ] Verificar que los archivos existen
   - [ ] Almacenar rutas en estructura
-- [ ] **Parsing de Colores**
-  - [ ] Identificar líneas F (floor) y C (ceiling)
-  - [ ] Validar formato RGB: R,G,B (0-255)
-  - [ ] Convertir a formato interno (int o struct)
+- [x] **Parsing de Colores**
+  - [x] Identificar líneas F (floor) y C (ceiling)
+  - [x] Validar formato RGB: R,G,B (0-255)
+  - [x] Convertir a formato interno (int o struct)
 - [ ] **Parsing de Mapa**
   - [ ] Identificar inicio del mapa (después de texturas/colores)
   - [ ] Leer líneas hasta EOF
@@ -62,10 +62,10 @@
   - [ ] Archivos con errores (elementos faltantes, formato incorrecto)
 
 ## 5. Validación del Mapa
-- [ ] **Análisis Básico**
-  - [ ] Verificar caracteres válidos (0, 1, N, S, E, W, espacios)
-  - [ ] Encontrar posición inicial del jugador (N, S, E, W)
-  - [ ] Verificar que hay exactamente una posición inicial
+- [x] **Análisis Básico**
+  - [x] Verificar caracteres válidos (0, 1, N, S, E, W, espacios)
+  - [x] Encontrar posición inicial del jugador (N, S, E, W)
+  - [x] Verificar que hay exactamente una posición inicial
 - [ ] **Validación de Cierre**
   - [ ] Implementar flood-fill o algoritmo similar
   - [ ] Verificar que todos los espacios accesibles están rodeados de muros
