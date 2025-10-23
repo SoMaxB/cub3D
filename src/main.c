@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 19:48:03 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/10/23 00:19:16 by labia-fe         ###   ########.fr       */
+/*   Updated: 2025/10/23 20:39:58 by labia-fe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,7 @@ int	key_hook(int keycode, t_data *data)
 }
 
 //	Ahora con contador de FPS (y no SPF)
+//	RETURN VALUES: 0 always.
 int	joe_mama(t_data *data)
 {
 	static int fps = 0;
