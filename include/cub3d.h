@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 19:43:04 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/10/23 01:10:56 by labia-fe         ###   ########.fr       */
+/*   Updated: 2025/10/23 19:22:06 by labia-fe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,8 +32,12 @@
 # define V_RES 1080
 # define W_NAME "joe"
 
-# define H_MINIMAP 300
-# define V_MINIMAP 300
+# define H_MINIMAP 168
+# define V_MINIMAP 168
+# define MINIMAP_PIXEL 8
+# define MINIMAP_WHITE 0xFFFFFF
+# define MINIMAP_RED 0xFF0000
+# define MINIMAP_DARK_GREY 0x404040
 
 typedef struct player
 {
@@ -77,13 +81,13 @@ typedef struct data
 	t_config		config;
 	t_player		player;
 	t_map			map;
-
 } t_data;
 
 //	GRAPHIC FUNCTIONS
 
 void	draw_image(t_data *data);
 void	draw_minimap(t_data *data);
+void	draw_minimap_pixel(t_data *data, int screen_x, int screen_y);
 void	draw_pixel(t_data *data, int x, int y, int color);
 
 //	MLX FUNCTIONS

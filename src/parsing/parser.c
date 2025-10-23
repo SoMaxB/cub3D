@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/15 19:15:08 by jorbarro          #+#    #+#             */
-/*   Updated: 2025/10/23 00:19:16 by labia-fe         ###   ########.fr       */
+/*   Updated: 2025/10/23 20:26:52 by labia-fe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,14 +85,14 @@ int	parse_file(t_data *data)
 	return (0);
 }
 
-//	Reads the map file and stores it in memmory
+//	Reads the map file and stores it in memory
 //	RETURN VALUES: 0 if OK, 1 if KO
 int	validate_input(t_data *data, char *filename)
 {
 	int		fd;
 	char	*file;
 
-	file = malloc((sizeof(char) * BUFFER_SIZE));
+	file = ft_calloc(BUFFER_SIZE, sizeof(char));
 	if (!file)
 		return (1);
 	fd = open(filename, O_RDONLY);
