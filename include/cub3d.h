@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 19:43:04 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/10/23 19:22:06 by labia-fe         ###   ########.fr       */
+/*   Updated: 2025/10/24 22:46:35 by jorbarro         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,10 +57,16 @@ typedef struct config
 {
 	char			**file;
 	
-	char			*no_texture;
-	char			*so_texture;
-	char			*we_texture;
-	char			*ea_texture;
+	char			*no_texture;	// Ruta al archivo .xpm (string)
+	char			*so_texture;	// Ruta al archivo .xpm (string)
+	char			*we_texture;	// Ruta al archivo .xpm (string)
+	char			*ea_texture;	// Ruta al archivo .xpm (string)
+	
+	void			*no_img;		// Imagen cargada en memoria (puntero MLX)
+	void			*so_img;		// Imagen cargada en memoria (puntero MLX)
+	void			*we_img;		// Imagen cargada en memoria (puntero MLX)
+	void			*ea_img;		// Imagen cargada en memoria (puntero MLX)
+	
 	int				f_color;
 	int				c_color;
 } t_config;
@@ -105,6 +111,7 @@ int		flood_fill(t_data *data, int y, int x);
 
 void	free_mtrx(char	**mtrx);
 int		load_textures(t_data *data);
+void	destroy_textures(t_data *data);
 int		close_protocol(t_data *data);
 
 #endif

@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/16 15:05:46 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/10/23 01:04:38 by labia-fe         ###   ########.fr       */
+/*   Updated: 2025/10/24 22:48:23 by jorbarro         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,16 +26,24 @@ void	free_mtrx(char	**mtrx)
 	}
 	free(mtrx);
 }
+
 //	Handles the window close event and frees resources
 int	close_protocol(t_data *data)
 {
 	mlx_loop_end(data->mlx);
+	destroy_textures(data);
 	if (data->img)
 		mlx_destroy_image(data->mlx, data->img);
-	mlx_destroy_window(data->mlx, data->window);
-	mlx_destroy_display(data->mlx);
-	free(data->mlx);
-	free(data->fps_count);
-	free_mtrx(data->config.file);
+	if (data->window)
+		mlx_destroy_window(data->mlx, data->window);
+	if (data->mlx)
+	{
+		mlx_destroy_display(data->mlx);
+		free(data->mlx);
+	}
+	if (data->fps_count)
+		free(data->fps_count);
+	if (data->config.file)
+		free_mtrx(data->config.file);
 	return (exit(0), 0);
 }
