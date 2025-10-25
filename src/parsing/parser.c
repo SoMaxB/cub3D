@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/15 19:15:08 by jorbarro          #+#    #+#             */
-/*   Updated: 2025/10/23 20:26:52 by labia-fe         ###   ########.fr       */
+/*   Updated: 2025/10/24 23:01:27 by jorbarro         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,7 +76,8 @@ int	parse_file(t_data *data)
 	if (count != MAP_ARGS)
 		return (1);
 	i = 0;
-	while (data->config.file[MAP_ARGS][i] && isspace(data->config.file[MAP_ARGS][i]))
+	while (data->config.file[MAP_ARGS][i] 
+		&& isspace(data->config.file[MAP_ARGS][i]))
 		i++;
 	if (data->config.file[MAP_ARGS][i] != '1')
 		return (1);
@@ -102,10 +103,8 @@ int	validate_input(t_data *data, char *filename)
 		return (1);
 	data->config.file = ft_split(file, '\n');
 	free(file);
-	
 	for (int i = 0; data->config.file[i]; i++)
 		ft_putstr_fd(data->config.file[i], 1), ft_putchar_fd('\n', 1);
-	
 	if (parse_file(data) != 0)
 		return (1);
 	return (0);
