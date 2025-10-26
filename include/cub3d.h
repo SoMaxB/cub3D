@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 19:43:04 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/10/24 22:46:35 by jorbarro         ###   ########.fr       */
+/*   Updated: 2025/10/26 21:14:29 by labia-fe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,11 +39,30 @@
 # define MINIMAP_RED 0xFF0000
 # define MINIMAP_DARK_GREY 0x404040
 
+//	Auxiliary struct for minimap calculations
+typedef struct minimap
+{
+	int				map_x;
+	int				map_y;
+	int				screen_x;
+	int				screen_y;
+} t_minimap;
+
+typedef struct camera
+{
+	double			plane_x;
+	double			plane_y;
+} t_camera;
+
 typedef struct player
 {
 	int				x;
 	int				y;
+	int				dir_x;
+	int				dir_y;
 	char			orientation;
+
+	t_camera		camera;
 } t_player;
 
 typedef struct map
@@ -104,12 +123,13 @@ int		key_hook(int keycode, t_data *data);
 //	PARSE FUNCTIONS
 
 int		get_map(t_data *data, char **file);
-int		validate_input(t_data *data, char *filename);
 int		flood_fill(t_data *data, int y, int x);
+int		validate_input(t_data *data, char *filename);
 
 //	MANAGEMENT FUNCTIONS
 
 void	free_mtrx(char	**mtrx);
+void	init_data(t_data *data);
 int		load_textures(t_data *data);
 void	destroy_textures(t_data *data);
 int		close_protocol(t_data *data);

@@ -3,8 +3,8 @@ SO textures/south.xpm
 WE textures/west.xpm
 EA textures/east.xpm
 
-F 120,130,50
-C 125,30,14
+C 125,130,243
+F 10,30,20
 
 111111111
 100000001

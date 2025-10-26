@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/16 15:44:56 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/10/23 00:19:16 by labia-fe         ###   ########.fr       */
+/*   Updated: 2025/10/26 19:44:00 by labia-fe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,8 +16,8 @@
 //	RETURN VALUES: 0 if OK, 1 if KO
 static int	validate_map_chars(char **map)
 {
-	int		i;
-	int		j;
+	int	i;
+	int	j;
 
 	i = 0;
 	while (map[i])
@@ -25,10 +25,9 @@ static int	validate_map_chars(char **map)
 		j = 0;
 		while (map[i][j])
 		{
-			if (map[i][j] != '0' && map[i][j] != '1' && 
-				map[i][j] != 'N' && map[i][j] != 'S' && 
-				map[i][j] != 'E' && map[i][j] != 'W' && 
-				map[i][j] != ' ')
+			if (map[i][j] != '0' && map[i][j] != '1' && map[i][j] != 'N'
+				&& map[i][j] != 'S' && map[i][j] != 'E' && map[i][j] != 'W'
+				&& map[i][j] != ' ')
 				return (1);
 			j++;
 		}
@@ -40,8 +39,8 @@ static int	validate_map_chars(char **map)
 //	Auxiliary function for find_player()
 static void	find_player_aux(t_data *data, int i, int j, int *player_count)
 {
-	if (data->map.grid[i][j] == 'N' || data->map.grid[i][j] == 'S' ||
-		data->map.grid[i][j] == 'E' || data->map.grid[i][j] == 'W')
+	if (data->map.grid[i][j] == 'N' || data->map.grid[i][j] == 'S'
+		|| data->map.grid[i][j] == 'E' || data->map.grid[i][j] == 'W')
 	{
 		*player_count += 1;
 		data->player.x = j;
@@ -54,9 +53,9 @@ static void	find_player_aux(t_data *data, int i, int j, int *player_count)
 //	RETURN VALUES: 0 if OK, 1 if KO
 static int	find_player(t_data *data)
 {
-	int		i;
-	int		j;
-	int		player_count;
+	int	i;
+	int	j;
+	int	player_count;
 
 	i = 0;
 	player_count = 0;
@@ -80,8 +79,8 @@ static int	find_player(t_data *data)
 //	Calculates map dimensions
 static void	calculate_map_size(t_data *data)
 {
-	int		i;
-	int		current_width;
+	int	i;
+	int	current_width;
 
 	data->map.height = 0;
 	data->map.width = 0;

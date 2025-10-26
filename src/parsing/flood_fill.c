@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 20:18:28 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/10/23 00:19:16 by labia-fe         ###   ########.fr       */
+/*   Updated: 2025/10/26 19:44:11 by labia-fe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,8 @@
 
 static int	flood_fill_recursive(t_data *data, int y, int x)
 {
-	if (x < 0 || x >= data->map.width || y < 0 || y >= data->map.height || data->map.grid[y][x] == ' ' || !data->map.grid[y][x])
+	if (x < 0 || x >= data->map.width || y < 0 || y >= data->map.height
+		|| data->map.grid[y][x] == ' ' || !data->map.grid[y][x])
 		return (1);
 	if (data->map.grid[y][x] == '1' || data->map.grid[y][x] == 'X')
 		return (0);
@@ -22,10 +23,9 @@ static int	flood_fill_recursive(t_data *data, int y, int x)
 	{
 		data->map.grid[y][x] = 'X';
 	}
-	if (flood_fill_recursive(data, y + 1, x) ||
-			flood_fill_recursive(data, y - 1, x) ||
-			flood_fill_recursive(data, y, x + 1) ||
-			flood_fill_recursive(data, y, x - 1))
+	if (flood_fill_recursive(data, y + 1, x) || flood_fill_recursive(data, y
+			- 1, x) || flood_fill_recursive(data, y, x + 1)
+		|| flood_fill_recursive(data, y, x - 1))
 		return (1);
 	return (0);
 }
@@ -54,7 +54,7 @@ static void	restore_map(t_data *data)
 //	RETURN VALUES: 0 if OK, 1 if KO
 int	flood_fill(t_data *data, int y, int x)
 {
-	int result;
+	int	result;
 
 	result = flood_fill_recursive(data, y, x);
 	restore_map(data);
