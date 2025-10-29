@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 19:43:04 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/10/26 21:14:29 by labia-fe         ###   ########.fr       */
+/*   Updated: 2025/10/29 07:16:29 by jorbarro         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,8 +21,8 @@
 # include <unistd.h>
 # include <sys/time.h>
 # include <X11/keysym.h>
-# include <../src/libft/libft.h>
-# include <../minilibx-linux/mlx.h>
+# include "../src/libft/libft.h"
+# include "../minilibx-linux/mlx.h"
 
 # define MAP_ARGS 6
 # define SPRITE_SIZE 128
@@ -56,10 +56,10 @@ typedef struct camera
 
 typedef struct player
 {
-	int				x;
-	int				y;
-	int				dir_x;
-	int				dir_y;
+	double				x;
+	double				y;
+	double				dir_x;
+	double				dir_y;
 	char			orientation;
 
 	t_camera		camera;
@@ -125,6 +125,16 @@ int		key_hook(int keycode, t_data *data);
 int		get_map(t_data *data, char **file);
 int		flood_fill(t_data *data, int y, int x);
 int		validate_input(t_data *data, char *filename);
+
+//	PLAYER FUNCTIONS
+
+void	init_player(t_player *player);
+void	move_forward(t_data *data);
+void	move_backward(t_data *data);
+void	move_left(t_data *data);
+void	move_right(t_data *data);
+void	rotate_left(t_data *data);
+void	rotate_right(t_data *data);
 
 //	MANAGEMENT FUNCTIONS
 
