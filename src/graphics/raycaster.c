@@ -1,0 +1,118 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   raycaster.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/10/26 21:06:32 by labia-fe          #+#    #+#             */
+/*   Updated: 2025/10/29 18:36:26 by labia-fe         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../../include/cub3d.h"
+
+//	Perform DDA to find wall hit
+static void	perform_dda(t_data *data)
+{
+	while (data->rc.hit == 0)
+	{
+		if (data->rc.side_dist_x < data->rc.side_dist_y)
+		{
+			data->rc.side_dist_x += data->rc.delta_dist_x;
+			data->rc.map_x += data->rc.step_x;
+			data->rc.side = 0;
+		}
+		else
+		{
+			data->rc.side_dist_y += data->rc.delta_dist_y;
+			data->rc.map_y += data->rc.step_y;
+			data->rc.side = 1;
+		}
+		if (data->rc.map_y < 0 || data->rc.map_y >= data->map.height
+			|| data->rc.map_x < 0 || data->rc.map_x >= data->map.width)
+		{
+			data->rc.hit = 1;
+			break ;
+		}
+		if (data->map.grid[data->rc.map_y][data->rc.map_x] != '0')
+			data->rc.hit = 1;
+	}
+}
+
+//	Calculate perpendicular wall distance and line height
+static void	compute_distance_and_line(t_data *data)
+{
+	if (data->rc.side == 0)
+	{
+		if (data->rc.ray_dir_x == 0.0)
+			data->rc.perp_wall_dist = 1e-6;
+		else
+			data->rc.perp_wall_dist = (data->rc.map_x - data->player.pos_x + (1
+						- data->rc.step_x) / 2.0) / data->rc.ray_dir_x;
+	}
+	else
+	{
+		if (data->rc.ray_dir_y == 0.0)
+			data->rc.perp_wall_dist = 1e-6;
+		else
+			data->rc.perp_wall_dist = (data->rc.map_y - data->player.pos_y + (1
+						- data->rc.step_y) / 2.0) / data->rc.ray_dir_y;
+	}
+	if (data->rc.perp_wall_dist <= 0.0)
+		data->rc.perp_wall_dist = 1e-6;
+	data->rc.line_height = (int)(V_RES / data->rc.perp_wall_dist);
+	data->rc.draw_start = -data->rc.line_height / 2 + V_RES / 2;
+	if (data->rc.draw_start < 0)
+		data->rc.draw_start = 0;
+	data->rc.draw_end = data->rc.line_height / 2 + V_RES / 2;
+	if (data->rc.draw_end >= V_RES)
+		data->rc.draw_end = V_RES - 1;
+}
+
+//	Apply distance-based shading and draw the vertical wall slice
+static void	shade_and_draw(t_data *data, int x)
+{
+	double	shade;
+	int		y;
+
+	shade = 1.0 / (1.0 + data->rc.perp_wall_dist * 0.08);
+	if (shade < 0.0)
+		shade = 0.0;
+	if (shade > 1.0)
+		shade = 1.0;
+	data->rc.intensity = (int)(shade * 255.0);
+	if (data->rc.side == 1)
+		data->rc.intensity = (int)(data->rc.intensity * 0.7);
+	if (data->rc.intensity < 0)
+		data->rc.intensity = 0;
+	if (data->rc.intensity > 255)
+		data->rc.intensity = 255;
+	data->rc.color = (data->rc.intensity << 16) | (data->rc.intensity << 8)
+		| data->rc.intensity;
+	y = data->rc.draw_start;
+	while (y <= data->rc.draw_end)
+	{
+		draw_pixel(data, x, y, data->rc.color);
+		y++;
+	}
+}
+
+//	Render a single frame using DDA, walls are white and darken with distance
+void	render_frame(t_data *data)
+{
+	int	x;
+
+	if (!data || !data->map.grid)
+		return ;
+	x = 0;
+	while (x < H_RES)
+	{
+		init_ray_direction_and_delta(data, x);
+		init_step_and_side_dist(data);
+		perform_dda(data);
+		compute_distance_and_line(data);
+		shade_and_draw(data, x);
+		x++;
+	}
+}

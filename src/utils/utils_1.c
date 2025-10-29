@@ -6,16 +6,14 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/16 15:05:46 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/10/26 21:30:32 by labia-fe         ###   ########.fr       */
+/*   Updated: 2025/10/29 19:03:23 by labia-fe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../include/cub3d.h"
 
-
-
-//	Frees an array of allocated pointers 
-void	free_mtrx(char	**mtrx)
+//	Frees an array of allocated pointers
+void	free_mtrx(char **mtrx)
 {
 	size_t	i;
 
@@ -33,7 +31,7 @@ void	free_mtrx(char	**mtrx)
 void	init_data(t_data *data)
 {
 	if (!data)
-		return;
+		return ;
 	ft_bzero(data, sizeof(*data));
 	data->mlx = NULL;
 	data->window = NULL;
