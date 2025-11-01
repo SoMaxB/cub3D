@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/15 00:34:01 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/10/26 19:45:29 by labia-fe         ###   ########.fr       */
+/*   Updated: 2025/10/29 18:59:37 by labia-fe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,24 @@ void	draw_pixel(t_data *data, int x, int y, int color)
 
 	dst = data->addr + (y * data->line_length + x * (data->bits_per_pixel / 8));
 	*(unsigned int *)dst = color;
+}
+
+static void	draw_minimap(t_data *data)
+{
+	int	i;
+	int	j;
+
+	j = (V_RES / 50) + 1;
+	while (j > (V_RES / 50) && j < ((V_RES / 50) + V_MINIMAP))
+	{
+		i = (H_RES / 50) + 1;
+		while (i > (H_RES / 50) && i <= ((H_RES / 50) + H_MINIMAP))
+		{
+			draw_minimap_pixel(data, i, j);
+			i++;
+		}
+		j++;
+	}
 }
 
 void	draw_image(t_data *data)
@@ -33,7 +51,7 @@ void	draw_image(t_data *data)
 		{
 			if (i > (H_RES / 50) && i < ((H_RES / 50) + H_MINIMAP) && j > (V_RES
 					/ 50) && j < ((V_RES / 50) + V_MINIMAP))
-				draw_minimap_pixel(data, i, j);
+				i += H_MINIMAP - 1;
 			else if (j > (V_RES / 2))
 				draw_pixel(data, i, j, data->config.f_color);
 			else
@@ -42,5 +60,7 @@ void	draw_image(t_data *data)
 		}
 		j++;
 	}
+	render_frame(data);
+	draw_minimap(data);
 	mlx_put_image_to_window(data->mlx, data->window, data->img, 0, 0);
 }

@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 19:48:03 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/10/29 07:20:49 by jorbarro         ###   ########.fr       */
+/*   Updated: 2025/11/02 00:10:43 by jorbarro         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,6 +73,9 @@ int	init_mlx(t_data *data)
 			close_protocol(data), 1);
 	data->addr = mlx_get_data_addr(data->img, &data->bits_per_pixel,
 			&data->line_length, &data->endian);
+	if (init_raycaster(data) != 0)
+		return (ft_putstr_fd("Error\nRaycaster init failed\n", 2),
+			close_protocol(data), 1);
 	mlx_hook(data->window, 17, 0, close_protocol, data);
 	mlx_loop_hook(data->mlx, joe_mama, data);
 	mlx_key_hook(data->window, key_hook, data);

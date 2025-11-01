@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 19:43:04 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/10/29 07:16:29 by jorbarro         ###   ########.fr       */
+/*   Updated: 2025/11/02 00:10:22 by jorbarro         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,6 +48,29 @@ typedef struct minimap
 	int				screen_y;
 } t_minimap;
 
+typedef struct s_raycast
+{
+	double  camera_x;
+	double  ray_dir_x;
+	double  ray_dir_y;
+	int     map_x;
+	int     map_y;
+	double  delta_dist_x;
+	double  delta_dist_y;
+	int     step_x;
+	int     step_y;
+	double  side_dist_x;
+	double  side_dist_y;
+	int     hit;
+	int     side;
+	double  perp_wall_dist;
+	int     line_height;
+	int     draw_start;
+	int     draw_end;
+	int     intensity;
+	int     color;
+}   t_raycast;
+
 typedef struct camera
 {
 	double			plane_x;
@@ -56,10 +79,12 @@ typedef struct camera
 
 typedef struct player
 {
-	double				x;
-	double				y;
-	double				dir_x;
-	double				dir_y;
+	int				x;
+	int				y;
+	double			pos_x;
+	double			pos_y;
+	double			dir_x;
+	double			dir_y;
 	char			orientation;
 
 	t_camera		camera;
@@ -75,17 +100,17 @@ typedef struct map
 typedef struct config
 {
 	char			**file;
-	
+
 	char			*no_texture;	// Ruta al archivo .xpm (string)
 	char			*so_texture;	// Ruta al archivo .xpm (string)
 	char			*we_texture;	// Ruta al archivo .xpm (string)
 	char			*ea_texture;	// Ruta al archivo .xpm (string)
-	
+
 	void			*no_img;		// Imagen cargada en memoria (puntero MLX)
 	void			*so_img;		// Imagen cargada en memoria (puntero MLX)
 	void			*we_img;		// Imagen cargada en memoria (puntero MLX)
 	void			*ea_img;		// Imagen cargada en memoria (puntero MLX)
-	
+
 	int				f_color;
 	int				c_color;
 } t_config;
@@ -94,7 +119,7 @@ typedef struct data
 {
 	void			*mlx;
 	void			*window;
-	
+
 	void			*img;
 	char			*addr;
 	int				bits_per_pixel;
@@ -106,19 +131,23 @@ typedef struct data
 	t_config		config;
 	t_player		player;
 	t_map			map;
+	t_raycast		rc;
 } t_data;
 
 //	GRAPHIC FUNCTIONS
 
 void	draw_image(t_data *data);
-void	draw_minimap(t_data *data);
+void	render_frame(t_data *data);
+void	init_step_and_side_dist(t_data *data);
+void	init_ray_direction_and_delta(t_data *data, int x);
 void	draw_minimap_pixel(t_data *data, int screen_x, int screen_y);
 void	draw_pixel(t_data *data, int x, int y, int color);
 
 //	MLX FUNCTIONS
 
-int		init_mlx(t_data *data);
-int		key_hook(int keycode, t_data *data);
+int	init_mlx(t_data *data);
+int	init_raycaster(t_data *data);
+int	key_hook(int keycode, t_data *data);
 
 //	PARSE FUNCTIONS
 
