@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 19:48:03 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/10/29 15:25:31 by labia-fe         ###   ########.fr       */
+/*   Updated: 2025/11/02 00:19:08 by jorbarro         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,18 @@ int	key_hook(int keycode, t_data *data)
 {
 	if (keycode == XK_Escape)
 		close_protocol(data);
+	else if (keycode == XK_w || keycode == XK_W)
+		move_forward(data);
+	else if (keycode == XK_s || keycode == XK_S)
+		move_backward(data);
+	else if (keycode == XK_a || keycode == XK_A)
+		move_left(data);
+	else if (keycode == XK_d || keycode == XK_D)
+		move_right(data);
+	else if (keycode == XK_Left)
+		rotate_left(data);
+	else if (keycode == XK_Right)
+		rotate_right(data);
 	return (0);
 }
 
