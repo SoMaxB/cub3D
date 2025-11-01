@@ -6,14 +6,11 @@
 /*   By: jorbarro <jorbarro@student.42madrid.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/29 06:35:43 by jorbarro          #+#    #+#             */
-/*   Updated: 2025/10/29 07:00:37 by jorbarro         ###   ########.fr       */
+/*   Updated: 2025/11/02 00:00:26 by jorbarro         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../include/cub3d.h"
-
-#define MOVE_SPEED 0.05
-#define COLLISION_MARGIN 0.3
 
 //	Checks if a position is a valid walkable space
 //	RETURN VALUES: 1 if walkable, 0 if wall or invalid
@@ -59,12 +56,12 @@ void	move_forward(t_data *data)
 	double	new_x;
 	double	new_y;
 
-	new_x = data->player.x + data->player.dir_x * MOVE_SPEED;
-	new_y = data->player.y + data->player.dir_y * MOVE_SPEED;
+	new_x = data->player.pos_x + data->player.dir_x * MOVE_SPEED;
+	new_y = data->player.pos_y + data->player.dir_y * MOVE_SPEED;
 	if (check_collision(data, new_x, new_y))
 	{
-		data->player.x = new_x;
-		data->player.y = new_y;
+		data->player.pos_x = new_x;
+		data->player.pos_y = new_y;
 	}
 }
 
@@ -75,12 +72,12 @@ void	move_backward(t_data *data)
 	double	new_x;
 	double	new_y;
 
-	new_x = data->player.x - data->player.dir_x * MOVE_SPEED;
-	new_y = data->player.y - data->player.dir_y * MOVE_SPEED;
+	new_x = data->player.pos_x - data->player.dir_x * MOVE_SPEED;
+	new_y = data->player.pos_y - data->player.dir_y * MOVE_SPEED;
 	if (check_collision(data, new_x, new_y))
 	{
-		data->player.x = new_x;
-		data->player.y = new_y;
+		data->player.pos_x = new_x;
+		data->player.pos_y = new_y;
 	}
 }
 
@@ -91,12 +88,12 @@ void	move_left(t_data *data)
 	double	new_x;
 	double	new_y;
 
-	new_x = data->player.x - data->player.dir_y * MOVE_SPEED;
-	new_y = data->player.y + data->player.dir_x * MOVE_SPEED;
+	new_x = data->player.pos_x - data->player.dir_y * MOVE_SPEED;
+	new_y = data->player.pos_y + data->player.dir_x * MOVE_SPEED;
 	if (check_collision(data, new_x, new_y))
 	{
-		data->player.x = new_x;
-		data->player.y = new_y;
+		data->player.pos_x = new_x;
+		data->player.pos_y = new_y;
 	}
 }
 
@@ -107,11 +104,11 @@ void	move_right(t_data *data)
 	double	new_x;
 	double	new_y;
 
-	new_x = data->player.x + data->player.dir_y * MOVE_SPEED;
-	new_y = data->player.y - data->player.dir_x * MOVE_SPEED;
+	new_x = data->player.pos_x + data->player.dir_y * MOVE_SPEED;
+	new_y = data->player.pos_y - data->player.dir_x * MOVE_SPEED;
 	if (check_collision(data, new_x, new_y))
 	{
-		data->player.x = new_x;
-		data->player.y = new_y;
+		data->player.pos_x = new_x;
+		data->player.pos_y = new_y;
 	}
 }
