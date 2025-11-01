@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 19:48:03 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/11/02 00:10:43 by jorbarro         ###   ########.fr       */
+/*   Updated: 2025/11/02 00:19:08 by jorbarro         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -94,7 +94,6 @@ int	main(int ac, char **av)
 	if (validate_input(&data, av[1]) != 0)
 		return (ft_putstr_fd("Error\nFailed to read config file.\n", 2),
 			close_protocol(&data), 1);
-	init_player(&data.player);
 	if (init_mlx(&data) != 0)
 		return (ft_putstr_fd("Error\nMLX initialization failed.\n", 2),
 			close_protocol(&data), 1);

@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 19:43:04 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/11/02 00:10:22 by jorbarro         ###   ########.fr       */
+/*   Updated: 2025/11/02 00:24:33 by jorbarro         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,14 @@
 # define MINIMAP_RED 0xFF0000
 # define MINIMAP_DARK_GREY 0x404040
 
+//	Movement and rotation constants
+
+# define MOVE_SPEED 0.05
+# define ROT_SPEED 0.05
+# define COLLISION_MARGIN 0.3
+
 //	Auxiliary struct for minimap calculations
+
 typedef struct minimap
 {
 	int				map_x;
@@ -155,15 +162,17 @@ int		get_map(t_data *data, char **file);
 int		flood_fill(t_data *data, int y, int x);
 int		validate_input(t_data *data, char *filename);
 
-//	PLAYER FUNCTIONS
+//	PLAYER MOVEMENT FUNCTIONS
 
-void	init_player(t_player *player);
-void	move_forward(t_data *data);
-void	move_backward(t_data *data);
-void	move_left(t_data *data);
-void	move_right(t_data *data);
-void	rotate_left(t_data *data);
-void	rotate_right(t_data *data);
+void				move_forward(t_data *data);
+void				move_backward(t_data *data);
+void				move_left(t_data *data);
+void				move_right(t_data *data);
+
+//	PLAYER ROTATION FUNCTIONS
+
+void				rotate_left(t_data *data);
+void				rotate_right(t_data *data);
 
 //	MANAGEMENT FUNCTIONS
 
