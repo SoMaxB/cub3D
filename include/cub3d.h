@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 19:43:04 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/11/05 00:56:24 by jorbarro         ###   ########.fr       */
+/*   Updated: 2025/11/05 02:30:06 by labia-fe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,8 +41,8 @@
 
 //	Movement and rotation constants
 
-# define MOVE_SPEED 0.5
-# define ROT_SPEED 0.05
+# define MOVE_SPEED 0.05
+# define ROT_SPEED 0.03
 # define COLLISION_MARGIN 0.3
 
 //	Auxiliary struct for minimap calculations

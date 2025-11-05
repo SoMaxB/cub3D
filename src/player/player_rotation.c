@@ -3,16 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   player_rotation.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jorbarro <jorbarro@student.42madrid.com>   +#+  +:+       +#+        */
+/*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/29 07:14:55 by jorbarro          #+#    #+#             */
-/*   Updated: 2025/10/29 07:15:01 by jorbarro         ###   ########.fr       */
+/*   Updated: 2025/11/05 02:29:45 by labia-fe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../include/cub3d.h"
-
-#define ROT_SPEED 0.05
 
 //	Rotates player and camera to the right (clockwise)
 //	Uses rotation matrix: [cos -sin] [x]
