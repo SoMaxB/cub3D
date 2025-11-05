@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 19:43:04 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/11/02 00:24:33 by jorbarro         ###   ########.fr       */
+/*   Updated: 2025/11/05 00:56:24 by jorbarro         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,7 @@
 
 //	Movement and rotation constants
 
-# define MOVE_SPEED 0.05
+# define MOVE_SPEED 0.5
 # define ROT_SPEED 0.05
 # define COLLISION_MARGIN 0.3
 
@@ -97,6 +97,16 @@ typedef struct player
 	t_camera		camera;
 } t_player;
 
+typedef struct s_keys
+{
+	int				w;
+	int				a;
+	int				s;
+	int				d;
+	int				left;
+	int				right;
+} t_keys;
+
 typedef struct map
 {
 	char			**grid;
@@ -139,6 +149,7 @@ typedef struct data
 	t_player		player;
 	t_map			map;
 	t_raycast		rc;
+	t_keys			keys;
 } t_data;
 
 //	GRAPHIC FUNCTIONS

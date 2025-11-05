@@ -6,7 +6,7 @@
 /*   By: jorbarro <jorbarro@student.42madrid.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/29 06:35:43 by jorbarro          #+#    #+#             */
-/*   Updated: 2025/11/02 00:00:26 by jorbarro         ###   ########.fr       */
+/*   Updated: 2025/11/05 00:10:00 by jorbarro         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,8 +88,8 @@ void	move_left(t_data *data)
 	double	new_x;
 	double	new_y;
 
-	new_x = data->player.pos_x - data->player.dir_y * MOVE_SPEED;
-	new_y = data->player.pos_y + data->player.dir_x * MOVE_SPEED;
+	new_x = data->player.pos_x + data->player.dir_y * MOVE_SPEED;
+	new_y = data->player.pos_y - data->player.dir_x * MOVE_SPEED;
 	if (check_collision(data, new_x, new_y))
 	{
 		data->player.pos_x = new_x;
@@ -104,8 +104,8 @@ void	move_right(t_data *data)
 	double	new_x;
 	double	new_y;
 
-	new_x = data->player.pos_x + data->player.dir_y * MOVE_SPEED;
-	new_y = data->player.pos_y - data->player.dir_x * MOVE_SPEED;
+	new_x = data->player.pos_x - data->player.dir_y * MOVE_SPEED;
+	new_y = data->player.pos_y + data->player.dir_x * MOVE_SPEED;
 	if (check_collision(data, new_x, new_y))
 	{
 		data->player.pos_x = new_x;

@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/16 15:05:46 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/10/29 19:03:23 by labia-fe         ###   ########.fr       */
+/*   Updated: 2025/11/05 01:01:07 by jorbarro         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,6 +47,12 @@ void	init_data(t_data *data)
 	data->config.so_img = NULL;
 	data->config.ea_img = NULL;
 	data->config.we_img = NULL;
+	data->keys.w = 0;
+	data->keys.a = 0;
+	data->keys.s = 0;
+	data->keys.d = 0;
+	data->keys.left = 0;
+	data->keys.right = 0;
 }
 
 //	Handles the window close event and frees resources
