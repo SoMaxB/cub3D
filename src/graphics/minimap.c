@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/23 18:10:22 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/11/05 02:32:35 by labia-fe         ###   ########.fr       */
+/*   Updated: 2025/11/05 05:20:58 by jorbarro         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,9 +23,9 @@ static void	screen_to_map_coords(t_data *data, t_minimap *minimap)
 	minimap_y = minimap->screen_y - (V_RES / 50);
 	center_x = H_MINIMAP / 2;
 	center_y = V_MINIMAP / 2;
-	minimap->map_x = (int)data->player.x + (minimap_x - center_x)
+	minimap->map_x = (int)data->player.pos_x + (minimap_x - center_x)
 		/ MINIMAP_PIXEL;
-	minimap->map_y = (int)data->player.y + (minimap_y - center_y)
+	minimap->map_y = (int)data->player.pos_y + (minimap_y - center_y)
 		/ MINIMAP_PIXEL;
 }
 
