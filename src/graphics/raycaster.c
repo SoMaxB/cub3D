@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/26 21:06:32 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/10/29 18:36:26 by labia-fe         ###   ########.fr       */
+/*   Updated: 2025/11/07 05:57:16 by jorbarro         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,7 +71,7 @@ static void	compute_distance_and_line(t_data *data)
 }
 
 //	Apply distance-based shading and draw the vertical wall slice
-static void	shade_and_draw(t_data *data, int x)
+/*static void	shade_and_draw(t_data *data, int x)
 {
 	double	shade;
 	int		y;
@@ -96,6 +96,34 @@ static void	shade_and_draw(t_data *data, int x)
 		draw_pixel(data, x, y, data->rc.color);
 		y++;
 	}
+}*/
+
+//	Draw textured vertical wall slice
+static void	draw_textured_wall(t_data *data, int x)
+{
+	char	*texture;
+	int		y;
+	int		tex_y;
+	int		color;
+
+	texture = select_texture(data);
+	calculate_wall_x(data);
+	calculate_tex_x(data);
+	data->rc.step = (double)SPRITE_SIZE / data->rc.line_height;
+	data->rc.tex_pos = (data->rc.draw_start - V_RES / 2 + data->rc.line_height
+			/ 2) * data->rc.step;
+	y = data->rc.draw_start;
+	while (y <= data->rc.draw_end)
+	{
+		tex_y = (int)data->rc.tex_pos & (SPRITE_SIZE - 1);
+		data->rc.tex_pos += data->rc.step;
+		color = get_texture_pixel(texture, data->config.tex_line_len,
+				data->rc.tex_x, tex_y);
+		if (data->rc.side == 1)
+			color = (color >> 1) & 0x7F7F7F;
+		draw_pixel(data, x, y, color);
+		y++;
+	}
 }
 
 //	Render a single frame using DDA, walls are white and darken with distance
@@ -112,7 +140,8 @@ void	render_frame(t_data *data)
 		init_step_and_side_dist(data);
 		perform_dda(data);
 		compute_distance_and_line(data);
-		shade_and_draw(data, x);
+		//shade_and_draw(data, x);
+		draw_textured_wall(data, x);
 		x++;
 	}
 }
