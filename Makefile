@@ -20,6 +20,7 @@ SRCS		=	$(SRC_DIR)/main.c \
 				${SRC_DIR}/parsing/parser.c \
 				${SRC_DIR}/parsing/parser_map.c \
 				${SRC_DIR}/parsing/flood_fill.c \
+				${SRC_DIR}/graphics/textures.c \
 				${SRC_DIR}/graphics/minimap.c \
 				${SRC_DIR}/graphics/raycaster.c \
 				${SRC_DIR}/graphics/draw_image.c \

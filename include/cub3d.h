@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 19:43:04 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/11/05 02:30:06 by labia-fe         ###   ########.fr       */
+/*   Updated: 2025/11/07 05:54:24 by jorbarro         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,6 +76,10 @@ typedef struct s_raycast
 	int     draw_end;
 	int     intensity;
 	int     color;
+	double  wall_x;      // Posición exacta donde golpea el rayo
+    int     tex_x;       // Coordenada X en la textura
+    double  step;        // Cuánto avanzar en textura por píxel
+    double  tex_pos;     // Posición actual en textura (Y)
 }   t_raycast;
 
 typedef struct camera
@@ -130,6 +134,16 @@ typedef struct config
 
 	int				f_color;
 	int				c_color;
+	char			*no_addr;   // Dirección de datos de textura NORTE
+    char			*so_addr;   // Dirección de datos de textura SUR
+    char			*ea_addr;   // Dirección de datos de textura ESTE
+    char			*we_addr;   // Dirección de datos de textura OESTE
+    
+    int				tex_width;  // Ancho de textura (debería ser SPRITE_SIZE)
+    int				tex_height; // Alto de textura (debería ser SPRITE_SIZE)
+    int				tex_bpp;    // Bits por píxel
+    int				tex_line_len; // Longitud de línea
+    int				tex_endian; // Endianness
 } t_config;
 
 typedef struct data
@@ -160,6 +174,10 @@ void	init_step_and_side_dist(t_data *data);
 void	init_ray_direction_and_delta(t_data *data, int x);
 void	draw_minimap_pixel(t_data *data, int screen_x, int screen_y);
 void	draw_pixel(t_data *data, int x, int y, int color);
+char	*select_texture(t_data *data);
+void	calculate_wall_x(t_data *data);
+void	calculate_tex_x(t_data *data);
+int		get_texture_pixel(char *tex_addr, int tex_line_len, int x, int y);
 
 //	MLX FUNCTIONS
 
