@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 19:48:03 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/11/05 01:00:06 by jorbarro         ###   ########.fr       */
+/*   Updated: 2025/11/08 19:48:15 by labia-fe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,28 +67,6 @@ void	process_movement(t_data *data)
 		rotate_right(data);
 }
 
-//	Loop principal - ahora procesa el movimiento antes de dibujar
-int	joe_mama(t_data *data)
-{
-	static int		fps = 0;
-	struct timeval	cur;
-
-	process_movement(data);
-	draw_image(data);
-	fps++;
-	gettimeofday(&cur, NULL);
-	if (cur.tv_sec > data->start_time.tv_sec)
-	{
-		free(data->fps_count);
-		data->start_time.tv_sec = cur.tv_sec;
-		data->fps_count = ft_itoa(fps);
-		fps = 0;
-	}
-	mlx_string_put(data->mlx, data->window, 1870, 47, 0xFFFFFF,
-		data->fps_count);
-	return (0);
-}
-
 //	Initializes the MLX library and related structures
 int	init_mlx(t_data *data)
 {
@@ -113,7 +91,7 @@ int	init_mlx(t_data *data)
 	mlx_hook(data->window, 17, 0, close_protocol, data);
 	mlx_hook(data->window, 2, 1L << 0, key_press, data);
 	mlx_hook(data->window, 3, 1L << 1, key_release, data);
-	mlx_loop_hook(data->mlx, joe_mama, data);
+	mlx_loop_hook(data->mlx, draw_loop, data);
 	return (0);
 }
 

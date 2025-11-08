@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/16 15:44:56 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/10/26 19:44:00 by labia-fe         ###   ########.fr       */
+/*   Updated: 2025/11/08 18:32:59 by labia-fe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,6 +46,7 @@ static void	find_player_aux(t_data *data, int i, int j, int *player_count)
 		data->player.x = j;
 		data->player.y = i;
 		data->player.orientation = data->map.grid[i][j];
+		data->map.grid[i][j] = '0';
 	}
 }
 

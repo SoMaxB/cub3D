@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 19:43:04 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/11/07 05:54:24 by jorbarro         ###   ########.fr       */
+/*   Updated: 2025/11/08 20:15:14 by labia-fe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,7 @@
 
 # define H_MINIMAP 168
 # define V_MINIMAP 168
-# define MINIMAP_PIXEL 8
+# define MINIMAP_PIXEL 10
 # define MINIMAP_WHITE 0xFFFFFF
 # define MINIMAP_RED 0xFF0000
 # define MINIMAP_DARK_GREY 0x404040
@@ -168,22 +168,23 @@ typedef struct data
 
 //	GRAPHIC FUNCTIONS
 
+int		draw_loop(t_data *data);
 void	draw_image(t_data *data);
 void	render_frame(t_data *data);
+char	*select_texture(t_data *data);
+void	calculate_tex_x(t_data *data);
+void	calculate_wall_x(t_data *data);
 void	init_step_and_side_dist(t_data *data);
+void	draw_pixel(t_data *data, int x, int y, int color);
 void	init_ray_direction_and_delta(t_data *data, int x);
 void	draw_minimap_pixel(t_data *data, int screen_x, int screen_y);
-void	draw_pixel(t_data *data, int x, int y, int color);
-char	*select_texture(t_data *data);
-void	calculate_wall_x(t_data *data);
-void	calculate_tex_x(t_data *data);
 int		get_texture_pixel(char *tex_addr, int tex_line_len, int x, int y);
 
 //	MLX FUNCTIONS
 
-int	init_mlx(t_data *data);
-int	init_raycaster(t_data *data);
-int	key_hook(int keycode, t_data *data);
+int		init_mlx(t_data *data);
+int		init_raycaster(t_data *data);
+int		key_hook(int keycode, t_data *data);
 
 //	PARSE FUNCTIONS
 
@@ -193,22 +194,24 @@ int		validate_input(t_data *data, char *filename);
 
 //	PLAYER MOVEMENT FUNCTIONS
 
-void				move_forward(t_data *data);
-void				move_backward(t_data *data);
-void				move_left(t_data *data);
-void				move_right(t_data *data);
+void	move_left(t_data *data);
+void	move_right(t_data *data);
+void	move_forward(t_data *data);
+void	move_backward(t_data *data);
+void	process_movement(t_data *data);
+int		is_walkable(t_data *data, double x, double y);
 
 //	PLAYER ROTATION FUNCTIONS
 
-void				rotate_left(t_data *data);
-void				rotate_right(t_data *data);
+void	rotate_left(t_data *data);
+void	rotate_right(t_data *data);
 
 //	MANAGEMENT FUNCTIONS
 
 void	free_mtrx(char	**mtrx);
 void	init_data(t_data *data);
 int		load_textures(t_data *data);
-void	destroy_textures(t_data *data);
 int		close_protocol(t_data *data);
+void	destroy_textures(t_data *data);
 
 #endif

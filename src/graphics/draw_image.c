@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/15 00:34:01 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/10/29 18:59:37 by labia-fe         ###   ########.fr       */
+/*   Updated: 2025/11/08 19:48:25 by labia-fe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,4 +63,27 @@ void	draw_image(t_data *data)
 	render_frame(data);
 	draw_minimap(data);
 	mlx_put_image_to_window(data->mlx, data->window, data->img, 0, 0);
+}
+
+//	Loop principal - ahora procesa el movimiento antes de dibujar
+//	RETURN VALUE: always 0
+int	draw_loop(t_data *data)
+{
+	static int		fps = 0;
+	struct timeval	cur;
+
+	process_movement(data);
+	draw_image(data);
+	fps++;
+	gettimeofday(&cur, NULL);
+	if (cur.tv_sec > data->start_time.tv_sec)
+	{
+		free(data->fps_count);
+		data->start_time.tv_sec = cur.tv_sec;
+		data->fps_count = ft_itoa(fps);
+		fps = 0;
+	}
+	mlx_string_put(data->mlx, data->window, 1870, 47, 0xFFFFFF,
+		data->fps_count);
+	return (0);
 }
