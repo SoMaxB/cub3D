@@ -20,12 +20,15 @@ SRCS		=	$(SRC_DIR)/main.c \
 				${SRC_DIR}/parsing/parser.c \
 				${SRC_DIR}/parsing/parser_map.c \
 				${SRC_DIR}/parsing/flood_fill.c \
+				${SRC_DIR}/graphics/textures.c \
 				${SRC_DIR}/graphics/minimap.c \
 				${SRC_DIR}/graphics/raycaster.c \
 				${SRC_DIR}/graphics/draw_image.c \
 				${SRC_DIR}/graphics/raycaster_utils.c \
 				${SRC_DIR}/utils/utils_1.c \
 				${SRC_DIR}/utils/utils_textures.c \
+				${SRC_DIR}/player/player_movement.c \
+				${SRC_DIR}/player/player_rotation.c \
 
 OBJS		=	$(SRCS:$(SRC_DIR)/%.c=$(OBJ_DIR)/%.o)
 

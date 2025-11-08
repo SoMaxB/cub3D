@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 19:43:04 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/10/29 19:00:54 by labia-fe         ###   ########.fr       */
+/*   Updated: 2025/11/08 20:15:14 by labia-fe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,8 +21,8 @@
 # include <unistd.h>
 # include <sys/time.h>
 # include <X11/keysym.h>
-# include <../src/libft/libft.h>
-# include <../minilibx-linux/mlx.h>
+# include "../src/libft/libft.h"
+# include "../minilibx-linux/mlx.h"
 
 # define MAP_ARGS 6
 # define SPRITE_SIZE 128
@@ -34,12 +34,19 @@
 
 # define H_MINIMAP 168
 # define V_MINIMAP 168
-# define MINIMAP_PIXEL 8
+# define MINIMAP_PIXEL 10
 # define MINIMAP_WHITE 0xFFFFFF
 # define MINIMAP_RED 0xFF0000
 # define MINIMAP_DARK_GREY 0x404040
 
+//	Movement and rotation constants
+
+# define MOVE_SPEED 0.05
+# define ROT_SPEED 0.03
+# define COLLISION_MARGIN 0.3
+
 //	Auxiliary struct for minimap calculations
+
 typedef struct minimap
 {
 	int				map_x;
@@ -69,6 +76,10 @@ typedef struct s_raycast
 	int     draw_end;
 	int     intensity;
 	int     color;
+	double  wall_x;      // Posición exacta donde golpea el rayo
+    int     tex_x;       // Coordenada X en la textura
+    double  step;        // Cuánto avanzar en textura por píxel
+    double  tex_pos;     // Posición actual en textura (Y)
 }   t_raycast;
 
 typedef struct camera
@@ -89,6 +100,16 @@ typedef struct player
 
 	t_camera		camera;
 } t_player;
+
+typedef struct s_keys
+{
+	int				w;
+	int				a;
+	int				s;
+	int				d;
+	int				left;
+	int				right;
+} t_keys;
 
 typedef struct map
 {
@@ -113,6 +134,16 @@ typedef struct config
 
 	int				f_color;
 	int				c_color;
+	char			*no_addr;   // Dirección de datos de textura NORTE
+    char			*so_addr;   // Dirección de datos de textura SUR
+    char			*ea_addr;   // Dirección de datos de textura ESTE
+    char			*we_addr;   // Dirección de datos de textura OESTE
+    
+    int				tex_width;  // Ancho de textura (debería ser SPRITE_SIZE)
+    int				tex_height; // Alto de textura (debería ser SPRITE_SIZE)
+    int				tex_bpp;    // Bits por píxel
+    int				tex_line_len; // Longitud de línea
+    int				tex_endian; // Endianness
 } t_config;
 
 typedef struct data
@@ -132,22 +163,28 @@ typedef struct data
 	t_player		player;
 	t_map			map;
 	t_raycast		rc;
+	t_keys			keys;
 } t_data;
 
 //	GRAPHIC FUNCTIONS
 
+int		draw_loop(t_data *data);
 void	draw_image(t_data *data);
 void	render_frame(t_data *data);
+char	*select_texture(t_data *data);
+void	calculate_tex_x(t_data *data);
+void	calculate_wall_x(t_data *data);
 void	init_step_and_side_dist(t_data *data);
+void	draw_pixel(t_data *data, int x, int y, int color);
 void	init_ray_direction_and_delta(t_data *data, int x);
 void	draw_minimap_pixel(t_data *data, int screen_x, int screen_y);
-void	draw_pixel(t_data *data, int x, int y, int color);
+int		get_texture_pixel(char *tex_addr, int tex_line_len, int x, int y);
 
 //	MLX FUNCTIONS
 
-int	init_mlx(t_data *data);
-int	init_raycaster(t_data *data);
-int	key_hook(int keycode, t_data *data);
+int		init_mlx(t_data *data);
+int		init_raycaster(t_data *data);
+int		key_hook(int keycode, t_data *data);
 
 //	PARSE FUNCTIONS
 
@@ -155,12 +192,26 @@ int		get_map(t_data *data, char **file);
 int		flood_fill(t_data *data, int y, int x);
 int		validate_input(t_data *data, char *filename);
 
+//	PLAYER MOVEMENT FUNCTIONS
+
+void	move_left(t_data *data);
+void	move_right(t_data *data);
+void	move_forward(t_data *data);
+void	move_backward(t_data *data);
+void	process_movement(t_data *data);
+int		is_walkable(t_data *data, double x, double y);
+
+//	PLAYER ROTATION FUNCTIONS
+
+void	rotate_left(t_data *data);
+void	rotate_right(t_data *data);
+
 //	MANAGEMENT FUNCTIONS
 
 void	free_mtrx(char	**mtrx);
 void	init_data(t_data *data);
 int		load_textures(t_data *data);
-void	destroy_textures(t_data *data);
 int		close_protocol(t_data *data);
+void	destroy_textures(t_data *data);
 
 #endif
