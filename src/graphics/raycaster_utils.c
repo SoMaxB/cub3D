@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/29 18:30:49 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/10/29 19:17:04 by labia-fe         ###   ########.fr       */
+/*   Updated: 2025/11/09 16:56:21 by labia-fe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -102,7 +102,7 @@ int	init_raycaster(t_data *data)
 		return (1);
 	if (init_player(data) != 0)
 		return (1);
-	data->player.camera.plane_x = -data->player.dir_y * 0.66;
-	data->player.camera.plane_y = data->player.dir_x * 0.66;
+	data->player.camera.plane_x = -data->player.dir_y * FOV;
+	data->player.camera.plane_y = data->player.dir_x * FOV;
 	return (0);
 }

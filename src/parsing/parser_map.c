@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/16 15:44:56 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/11/08 18:32:59 by labia-fe         ###   ########.fr       */
+/*   Updated: 2025/11/09 16:44:09 by labia-fe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ static int	validate_map_chars(char **map)
 			if (map[i][j] != '0' && map[i][j] != '1' && map[i][j] != 'N'
 				&& map[i][j] != 'S' && map[i][j] != 'E' && map[i][j] != 'W'
 				&& map[i][j] != ' ')
-				return (1);
+				return (ft_putstr_fd("Error\n", 2), 1);
 			j++;
 		}
 		i++;
@@ -104,11 +104,14 @@ int	get_map(t_data *data, char **file)
 		return (1);
 	data->map.grid = file;
 	if (validate_map_chars(data->map.grid) != 0)
-		return (1);
+		return (ft_putstr_fd("⚠️ Map characters\n", 2), 1);
 	calculate_map_size(data);
 	if (find_player(data) != 0)
-		return (1);
+		return (ft_putstr_fd("⚠️ Player\n", 2), 1);
+	if (check_walls(data) != 0)
+		return (ft_putstr_fd("⚠️ Map walls\n", 2), 1);
 	if (flood_fill(data, data->player.y, data->player.x) != 0)
-		return (1);
+		return (ft_putstr_fd("⚠️ Flood Fill\n", 2), 1);
+	ft_putstr_fd("✅ Map is good 👍\n", 1);
 	return (0);
 }

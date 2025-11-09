@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 19:43:04 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/11/09 02:56:49 by jorbarro         ###   ########.fr       */
+/*   Updated: 2025/11/09 17:05:57 by labia-fe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,9 +28,17 @@
 # define SPRITE_SIZE 128
 # define BUFFER_SIZE 10240
 
+# ifndef FOV
+#  define FOV 0.70
+# endif
+
+//	Window constants
+
 # define H_RES 1920
 # define V_RES 1080
 # define W_NAME "joe"
+
+//	Minimap constants
 
 # define H_MINIMAP 168
 # define V_MINIMAP 168
@@ -41,7 +49,7 @@
 
 //	Movement and rotation constants
 
-# define MOVE_SPEED 0.05
+# define MOVE_SPEED 0.09
 # define ROT_SPEED 0.03
 # define COLLISION_MARGIN 0.3
 
@@ -188,6 +196,7 @@ int		key_hook(int keycode, t_data *data);
 
 //	PARSE FUNCTIONS
 
+int		check_walls(t_data *data);
 int		get_map(t_data *data, char **file);
 int		flood_fill(t_data *data, int y, int x);
 int		validate_input(t_data *data, char *filename);
