@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 19:43:04 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/11/08 20:15:14 by labia-fe         ###   ########.fr       */
+/*   Updated: 2025/11/09 02:56:49 by jorbarro         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -205,6 +205,8 @@ int		is_walkable(t_data *data, double x, double y);
 
 void	rotate_left(t_data *data);
 void	rotate_right(t_data *data);
+void	rotate_player(t_data *data, double angle);
+int		mouse_move(int x, int y, t_data *data);
 
 //	MANAGEMENT FUNCTIONS
 
