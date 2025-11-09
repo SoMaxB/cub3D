@@ -27,6 +27,7 @@ SRCS		=	$(SRC_DIR)/main.c \
 				${SRC_DIR}/graphics/raycaster_utils.c \
 				${SRC_DIR}/utils/utils_1.c \
 				${SRC_DIR}/utils/utils_textures.c \
+				${SRC_DIR}/player/mouse_move.c \
 				${SRC_DIR}/player/player_movement.c \
 				${SRC_DIR}/player/player_rotation.c \
 

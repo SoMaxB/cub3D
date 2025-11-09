@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 19:48:03 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/11/08 19:48:15 by labia-fe         ###   ########.fr       */
+/*   Updated: 2025/11/09 03:00:05 by jorbarro         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -91,6 +91,8 @@ int	init_mlx(t_data *data)
 	mlx_hook(data->window, 17, 0, close_protocol, data);
 	mlx_hook(data->window, 2, 1L << 0, key_press, data);
 	mlx_hook(data->window, 3, 1L << 1, key_release, data);
+	mlx_hook(data->window, 6, 1L << 6, mouse_move, data);
+	mlx_mouse_hide(data->mlx, data->window);
 	mlx_loop_hook(data->mlx, draw_loop, data);
 	return (0);
 }
