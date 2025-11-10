@@ -6,7 +6,7 @@
 /*   By: jorbarro <jorbarro@student.42madrid.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 01:02:09 by jorbarro          #+#    #+#             */
-/*   Updated: 2025/11/09 03:00:40 by jorbarro         ###   ########.fr       */
+/*   Updated: 2025/11/10 19:22:39 by jorbarro         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@ int mouse_move(int x, int y, t_data *data)
 	else if (rot_amount < 0)
 		rotate_player(data, -rot_amount * -1);
 	last_x = x;
-	if (x < 100 || x > H_RES - 100)
+	if (x < H_RES / 2 || x > H_RES / 2)
 	{
 		mlx_mouse_move(data->mlx, data->window, H_RES / 2, V_RES / 2);
 		last_x = H_RES / 2;
