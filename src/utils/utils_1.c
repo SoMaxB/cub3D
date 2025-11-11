@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/16 15:05:46 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/11/05 01:01:07 by jorbarro         ###   ########.fr       */
+/*   Updated: 2025/11/11 02:32:20 by jorbarro         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,6 +53,9 @@ void	init_data(t_data *data)
 	data->keys.d = 0;
 	data->keys.left = 0;
 	data->keys.right = 0;
+	data->game_state = STATE_START_SCREEN;
+	data->countdown = 3;
+	data->countdown_timer = 1.0;
 }
 
 //	Handles the window close event and frees resources
