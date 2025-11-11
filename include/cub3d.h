@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 19:43:04 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/11/11 12:42:52 by jorbarro         ###   ########.fr       */
+/*   Updated: 2025/11/11 15:22:46 by jorbarro         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,9 +39,21 @@
 # define W_NAME "joe"
 
 // Game states
+
 # define STATE_START_SCREEN 0
 # define STATE_COUNTDOWN 1
 # define STATE_PLAYING 2
+
+//	Kart sprite framestruct
+
+# define KART_FRAME_STRAIGHT 0
+# define KART_FRAME_LEFT 1
+# define KART_FRAME_RIGHT 2
+# define KART_FRAMES 3
+
+//	Chroma key color
+
+# define CHROMA_KEY 0x00FF00
 
 //	Minimap constants
 
@@ -68,6 +80,17 @@ typedef struct minimap
 	int				screen_x;
 	int				screen_y;
 }					t_minimap;
+
+typedef struct s_kart
+{
+	void	*frames[KART_FRAMES];		// Array de imágenes (recto, izq, der)
+	char	*frame_addr[KART_FRAMES];	// Direcciones de datos
+	int		width;						// Ancho de la imagen
+	int		height;						// Alto de la imagen
+	int		current_frame;				// Frame actual a mostrar
+	int		pos_x;						// Posición X en pantalla
+	int		pos_y;						// Posición Y en pantalla
+}	t_kart;
 
 typedef struct s_raycast
 {
@@ -182,6 +205,8 @@ typedef struct data
 	int				game_state;
 	int				countdown;
 	double			countdown_timer;
+
+	t_kart			kart;
 }					t_data;
 
 // SCREEN FUNCTIONS
@@ -232,6 +257,13 @@ void				rotate_left(t_data *data);
 void				rotate_right(t_data *data);
 void				rotate_player(t_data *data, double angle);
 int					mouse_move(int x, int y, t_data *data);
+
+//	KART SPRITE FUNCTIONS
+
+int					load_kart_sprites(t_data *data);
+void				draw_kart_sprite(t_data *data);
+void				update_kart_frame(t_data *data);
+void				destroy_kart_sprites(t_data *data);
 
 //	MANAGEMENT FUNCTIONS
 
