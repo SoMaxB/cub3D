@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 19:43:04 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/11/09 17:05:57 by labia-fe         ###   ########.fr       */
+/*   Updated: 2025/11/13 16:53:47 by labia-fe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -200,6 +200,7 @@ int		check_walls(t_data *data);
 int		get_map(t_data *data, char **file);
 int		flood_fill(t_data *data, int y, int x);
 int		validate_input(t_data *data, char *filename);
+int		check_extension(const char *filename, const char *extension);
 
 //	PLAYER MOVEMENT FUNCTIONS
 

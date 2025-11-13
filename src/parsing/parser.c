@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/15 19:15:08 by jorbarro          #+#    #+#             */
-/*   Updated: 2025/10/26 21:26:47 by labia-fe         ###   ########.fr       */
+/*   Updated: 2025/11/13 16:57:45 by labia-fe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -124,6 +124,8 @@ int	validate_input(t_data *data, char *filename)
 	int		fd;
 	char	*file;
 
+	if (!check_extension(filename, ".cub"))
+		return (ft_putstr_fd("⚠️  Invalid file extension\n", 2), 1);
 	file = ft_calloc(BUFFER_SIZE, sizeof(char));
 	if (!file)
 		return (1);
