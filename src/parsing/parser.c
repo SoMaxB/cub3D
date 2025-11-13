@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/15 19:15:08 by jorbarro          #+#    #+#             */
-/*   Updated: 2025/11/13 16:57:45 by labia-fe         ###   ########.fr       */
+/*   Updated: 2025/11/13 17:23:43 by labia-fe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -105,6 +105,8 @@ int	parse_file(t_data *data)
 	while (data->config.file[++i])
 		count += get_textures(&data->config, data->config.file[i]);
 	if (count != MAP_ARGS)
+		return (1);
+	if (!data->config.file[MAP_ARGS])
 		return (1);
 	i = 0;
 	while (data->config.file[MAP_ARGS][i]
