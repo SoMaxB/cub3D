@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 19:43:04 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/11/11 15:22:46 by jorbarro         ###   ########.fr       */
+/*   Updated: 2025/11/18 06:13:08 by jorbarro         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,8 @@
 # ifndef FOV
 #  define FOV 0.70
 # endif
+
+# define ANIM_SPEED 30
 
 //	Window constants
 
@@ -71,6 +73,16 @@
 # define COLLISION_MARGIN 0.3
 # define MOUSE_SENSITITY 0.002
 
+//	Nueva estructura para lista enlazada de texturas (animaciones)
+
+typedef struct s_texture_node
+{
+	char					*path;
+	void					*img;
+	char					*addr;
+	struct s_texture_node	*next;
+}	t_texture_node;
+
 //	Auxiliary struct for minimap calculations
 
 typedef struct minimap
@@ -83,14 +95,14 @@ typedef struct minimap
 
 typedef struct s_kart
 {
-	void	*frames[KART_FRAMES];		// Array de imágenes (recto, izq, der)
-	char	*frame_addr[KART_FRAMES];	// Direcciones de datos
-	int		width;						// Ancho de la imagen
-	int		height;						// Alto de la imagen
-	int		current_frame;				// Frame actual a mostrar
-	int		pos_x;						// Posición X en pantalla
-	int		pos_y;						// Posición Y en pantalla
-}	t_kart;
+	void *frames[KART_FRAMES];     // Array de imágenes (recto, izq, der)
+	char *frame_addr[KART_FRAMES]; // Direcciones de datos
+	int width;                     // Ancho de la imagen
+	int height;                    // Alto de la imagen
+	int current_frame;             // Frame actual a mostrar
+	int pos_x;                     // Posición X en pantalla
+	int pos_y;                     // Posición Y en pantalla
+}					t_kart;
 
 typedef struct s_raycast
 {
@@ -159,28 +171,30 @@ typedef struct config
 {
 	char			**file;
 
-	char *no_texture; // Ruta al archivo .xpm (string)
-	char *so_texture; // Ruta al archivo .xpm (string)
-	char *we_texture; // Ruta al archivo .xpm (string)
-	char *ea_texture; // Ruta al archivo .xpm (string)
+	//	Listas enlazadas de texturas para animaciones
+	t_texture_node	*no_textures;
+	t_texture_node	*so_textures;
+	t_texture_node	*we_textures;
+	t_texture_node	*ea_textures;
 
-	void *no_img; // Imagen cargada en memoria (puntero MLX)
-	void *so_img; // Imagen cargada en memoria (puntero MLX)
-	void *we_img; // Imagen cargada en memoria (puntero MLX)
-	void *ea_img; // Imagen cargada en memoria (puntero MLX)
+	//	Punteros a la textura actual de cada dirección
+	t_texture_node	*current_no;
+	t_texture_node	*current_so;
+	t_texture_node	*current_we;
+	t_texture_node	*current_ea;
+
+	//	Variables de control de animación
+	int				anim_frame;
+	int				anim_speed;
 
 	int				f_color;
 	int				c_color;
-	char *no_addr; // Dirección de datos de textura NORTE
-	char *so_addr; // Dirección de datos de textura SUR
-	char *ea_addr; // Dirección de datos de textura ESTE
-	char *we_addr; // Dirección de datos de textura OESTE
 
-	int tex_width;    // Ancho de textura (debería ser SPRITE_SIZE)
-	int tex_height;   // Alto de textura (debería ser SPRITE_SIZE)
-	int tex_bpp;      // Bits por píxel
-	int tex_line_len; // Longitud de línea
-	int tex_endian;   // Endianness
+	int				tex_width;
+	int				tex_height;
+	int				tex_bpp;
+	int				tex_line_len;
+	int				tex_endian;
 }					t_config;
 
 typedef struct data
@@ -265,12 +279,24 @@ void				draw_kart_sprite(t_data *data);
 void				update_kart_frame(t_data *data);
 void				destroy_kart_sprites(t_data *data);
 
+
+//	TEXTURE MANAGEMENT FUNCTIONS
+
+int		load_textures(t_data *data);
+void	destroy_textures(t_data *data);
+void	update_animation(t_data *data);
+
+//	TEXTURE LIST FUNCTIONS (nuevas para animaciones)
+
+t_texture_node	*create_texture_node(char *path);
+int				add_texture_to_list(t_texture_node **list, char *path);
+void			free_texture_list(void *mlx, t_texture_node *list);
+int				load_texture_list(t_data *data, t_texture_node *list);
+
 //	MANAGEMENT FUNCTIONS
 
-void				free_mtrx(char **mtrx);
-void				init_data(t_data *data);
-int					load_textures(t_data *data);
-int					close_protocol(t_data *data);
-void				destroy_textures(t_data *data);
+void	free_mtrx(char **mtrx);
+void	init_data(t_data *data);
+int		close_protocol(t_data *data);
 
 #endif

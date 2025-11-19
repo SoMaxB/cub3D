@@ -6,117 +6,121 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 21:43:33 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/11/08 19:53:15 by labia-fe         ###   ########.fr       */
+/*   Updated: 2025/11/18 06:24:02 by jorbarro         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../include/cub3d.h"
 
-//	Removes trailing whitespace from texture path
-//	RETURN VALUES: void
-static void	trim_texture_path(char *path)
-{
-	int	len;
-
-	if (!path)
-		return ;
-	len = ft_strlen(path);
-	while (len > 0 && (path[len - 1] == ' ' || path[len - 1] == '\t' || path[len
-				- 1] == '\n' || path[len - 1] == '\r'))
-	{
-		path[len - 1] = '\0';
-		len--;
-	}
-}
-
-//	Loads a single texture and validates it
-//	RETURN VALUES: 0 if OK, 1 if KO
-static int	load_single_texture(t_data *data, char *path, void **img)
-{
-	int	w;
-	int	h;
-
-	if (!path || !*path)
-		return (ft_putstr_fd("Error\nEmpty texture path\n", 2), 1);
-	trim_texture_path(path);
-	*img = mlx_xpm_file_to_image(data->mlx, path, &w, &h);
-	if (!*img)
-	{
-		ft_putstr_fd("Error\nFailed to load texture: ", 2);
-		ft_putstr_fd(path, 2);
-		return (ft_putstr_fd("\n", 2), 1);
-	}
-	if (w != SPRITE_SIZE || h != SPRITE_SIZE)
-	{
-		ft_putstr_fd("Error\nTexture must be ", 2);
-		ft_putnbr_fd(SPRITE_SIZE, 2);
-		ft_putstr_fd("x", 2);
-		ft_putnbr_fd(SPRITE_SIZE, 2);
-		ft_putstr_fd(" pixels: ", 2);
-		ft_putstr_fd(path, 2);
-		ft_putstr_fd("\n", 2);
-		return (mlx_destroy_image(data->mlx, *img), *img = NULL, 1);
-	}
-	return (0);
-}
-
-//	Destroys all loaded textures
+//	Destroys all loaded texture lists
 //	RETURN VALUES: void
 void	destroy_textures(t_data *data)
 {
-	if (data->mlx && data->config.no_img)
-		mlx_destroy_image(data->mlx, data->config.no_img);
-	if (data->mlx && data->config.so_img)
-		mlx_destroy_image(data->mlx, data->config.so_img);
-	if (data->mlx && data->config.ea_img)
-		mlx_destroy_image(data->mlx, data->config.ea_img);
-	if (data->mlx && data->config.we_img)
-		mlx_destroy_image(data->mlx, data->config.we_img);
-	data->config.no_img = NULL;
-	data->config.so_img = NULL;
-	data->config.ea_img = NULL;
-	data->config.we_img = NULL;
+	if (!data)
+		return ;
+	if (data->config.no_textures)
+		free_texture_list(data->mlx, data->config.no_textures);
+	if (data->config.so_textures)
+		free_texture_list(data->mlx, data->config.so_textures);
+	if (data->config.ea_textures)
+		free_texture_list(data->mlx, data->config.ea_textures);
+	if (data->config.we_textures)
+		free_texture_list(data->mlx, data->config.we_textures);
+	data->config.no_textures = NULL;
+	data->config.so_textures = NULL;
+	data->config.ea_textures = NULL;
+	data->config.we_textures = NULL;
+	data->config.current_no = NULL;
+	data->config.current_so = NULL;
+	data->config.current_ea = NULL;
+	data->config.current_we = NULL;
 }
 
-//	Loads all textures from XPM files
+//	Counts textures in a list
+//	RETURN VALUES: number of textures
+static int	count_textures(t_texture_node *list)
+{
+	int				count;
+	t_texture_node	*current;
+
+	count = 0;
+	current = list;
+	while (current)
+	{
+		count++;
+		current = current->next;
+	}
+	return (count);
+}
+
+//	Prints information about loaded textures
+//	RETURN VALUES: void
+static void	print_texture_info(t_data *data)
+{
+	printf("✅ Textures loaded successfully (%dx%d).\n", SPRITE_SIZE,
+		SPRITE_SIZE);
+	printf("   NO: %d frame(s)\n", count_textures(data->config.no_textures));
+	printf("   SO: %d frame(s)\n", count_textures(data->config.so_textures));
+	printf("   EA: %d frame(s)\n", count_textures(data->config.ea_textures));
+	printf("   WE: %d frame(s)\n", count_textures(data->config.we_textures));
+	if (count_textures(data->config.no_textures) > 1
+		|| count_textures(data->config.so_textures) > 1
+		|| count_textures(data->config.ea_textures) > 1
+		|| count_textures(data->config.we_textures) > 1)
+		printf("   Animation speed: %d frames\n", data->config.anim_speed);
+}
+
+//	Loads all texture lists from XPM files
 //	RETURN VALUES: 0 if OK, 1 if KO
 int	load_textures(t_data *data)
 {
-	data->config.no_img = NULL;
-	data->config.so_img = NULL;
-	data->config.ea_img = NULL;
-	data->config.we_img = NULL;
-	if (load_single_texture(data, data->config.no_texture,
-			&data->config.no_img) != 0)
-		return (destroy_textures(data), 1);
-	if (load_single_texture(data, data->config.so_texture,
-			&data->config.so_img) != 0)
-		return (destroy_textures(data), 1);
-	if (load_single_texture(data, data->config.ea_texture,
-			&data->config.ea_img) != 0)
-		return (destroy_textures(data), 1);
-	if (load_single_texture(data, data->config.we_texture,
-			&data->config.we_img) != 0)
-		return (destroy_textures(data), 1);
-	data->config.no_addr = mlx_get_data_addr(data->config.no_img,
-			&data->config.tex_bpp, &data->config.tex_line_len,
-			&data->config.tex_endian);
-	data->config.so_addr = mlx_get_data_addr(data->config.so_img,
-			&data->config.tex_bpp, &data->config.tex_line_len,
-			&data->config.tex_endian);
-	data->config.ea_addr = mlx_get_data_addr(data->config.ea_img,
-			&data->config.tex_bpp, &data->config.tex_line_len,
-			&data->config.tex_endian);
-	data->config.we_addr = mlx_get_data_addr(data->config.we_img,
-			&data->config.tex_bpp, &data->config.tex_line_len,
-			&data->config.tex_endian);
+	if (!data || !data->mlx)
+		return (1);
 	data->config.tex_width = SPRITE_SIZE;
 	data->config.tex_height = SPRITE_SIZE;
-	printf("✅ Textures loaded successfully (%dx%d).\n", SPRITE_SIZE,
-		SPRITE_SIZE);
-	printf("   NO: %s\n", data->config.no_texture);
-	printf("   SO: %s\n", data->config.so_texture);
-	printf("   EA: %s\n", data->config.ea_texture);
-	printf("   WE: %s\n", data->config.we_texture);
+	if (load_texture_list(data, data->config.no_textures) != 0)
+		return (destroy_textures(data), 1);
+	if (load_texture_list(data, data->config.so_textures) != 0)
+		return (destroy_textures(data), 1);
+	if (load_texture_list(data, data->config.ea_textures) != 0)
+		return (destroy_textures(data), 1);
+	if (load_texture_list(data, data->config.we_textures) != 0)
+		return (destroy_textures(data), 1);
+	data->config.current_no = data->config.no_textures;
+	data->config.current_so = data->config.so_textures;
+	data->config.current_ea = data->config.ea_textures;
+	data->config.current_we = data->config.we_textures;
+	print_texture_info(data);
 	return (0);
+}
+
+//	Updates animation frames by cycling to next texture in each list
+//	RETURN VALUES: void
+void	update_animation(t_data *data)
+{
+	static int	call_count = 0;
+
+	if (!data)
+		return ;
+	call_count++;
+	if (data->config.current_no && data->config.current_no->next)
+	{
+		data->config.current_no = data->config.current_no->next;
+	}
+	else if (data->config.current_no)
+	{
+		data->config.current_no = data->config.no_textures;
+	}
+	if (data->config.current_so && data->config.current_so->next)
+		data->config.current_so = data->config.current_so->next;
+	else if (data->config.current_so)
+		data->config.current_so = data->config.so_textures;
+	if (data->config.current_ea && data->config.current_ea->next)
+		data->config.current_ea = data->config.current_ea->next;
+	else if (data->config.current_ea)
+		data->config.current_ea = data->config.ea_textures;
+	if (data->config.current_we && data->config.current_we->next)
+		data->config.current_we = data->config.current_we->next;
+	else if (data->config.current_we)
+		data->config.current_we = data->config.we_textures;
 }

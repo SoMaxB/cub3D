@@ -6,7 +6,7 @@
 /*   By: jorbarro <jorbarro@student.42madrid.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/11 15:41:41 by jorbarro          #+#    #+#             */
-/*   Updated: 2025/11/11 16:22:39 by jorbarro         ###   ########.fr       */
+/*   Updated: 2025/11/18 23:35:18 by jorbarro         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,12 +24,11 @@ int	load_kart_sprites(t_data *data)
 	paths[KART_FRAME_STRAIGHT] = "./textures/back.xpm";
 	paths[KART_FRAME_LEFT] = "./textures/left.xpm";
 	paths[KART_FRAME_RIGHT] = "./textures/right.xpm";
-	
 	i = 0;
 	while (i < KART_FRAMES)
 	{
-		data->kart.frames[i] = mlx_xpm_file_to_image(data->mlx,
-			paths[i], &w, &h);
+		data->kart.frames[i] = mlx_xpm_file_to_image(data->mlx, paths[i], &w,
+				&h);
 		if (!data->kart.frames[i])
 		{
 			ft_putstr_fd("Error\nFailed to load kart sprite: ", 2);
@@ -38,19 +37,16 @@ int	load_kart_sprites(t_data *data)
 			return (1);
 		}
 		data->kart.frame_addr[i] = mlx_get_data_addr(data->kart.frames[i],
-			&data->config.tex_bpp,
-			&data->config.tex_line_len,
-			&data->config.tex_endian);
+				&data->config.tex_bpp, &data->config.tex_line_len,
+				&data->config.tex_endian);
 		i++;
 	}
 	data->kart.width = w;
 	data->kart.height = h;
 	data->kart.current_frame = KART_FRAME_STRAIGHT;
-	
 	// Posicionar en la parte inferior central de la pantalla
 	data->kart.pos_x = (H_RES - w) / 2;
-	data->kart.pos_y = V_RES - h - 50;  // 50 píxeles desde abajo
-	
+	data->kart.pos_y = V_RES - h; //  píxeles desde abajo
 	printf("✅ Kart sprites loaded (%dx%d)\n", w, h);
 	return (0);
 }
@@ -61,8 +57,8 @@ static int	get_kart_pixel(t_data *data, int frame, int x, int y)
 	char	*pixel;
 	int		color;
 
-	pixel = data->kart.frame_addr[frame]
-		+ (y * data->config.tex_line_len + x * (data->config.tex_bpp / 8));
+	pixel = data->kart.frame_addr[frame] + (y * data->config.tex_line_len + x
+			* (data->config.tex_bpp / 8));
 	color = *(unsigned int *)pixel;
 	return (color);
 }
@@ -85,15 +81,13 @@ void	draw_kart_sprite(t_data *data)
 		while (x < data->kart.width)
 		{
 			color = get_kart_pixel(data, data->kart.current_frame, x, y);
-			
 			// Solo dibujar si NO es chroma key (verde)
 			if (color != CHROMA_KEY && (color & 0x00FFFFFF) != CHROMA_KEY)
 			{
 				screen_x = data->kart.pos_x + x;
 				screen_y = data->kart.pos_y + y;
-				
-				if (screen_x >= 0 && screen_x < H_RES
-					&& screen_y >= 0 && screen_y < V_RES)
+				if (screen_x >= 0 && screen_x < H_RES && screen_y >= 0
+					&& screen_y < V_RES)
 					draw_pixel(data, screen_x, screen_y, color);
 			}
 			x++;
@@ -106,13 +100,12 @@ void	draw_kart_sprite(t_data *data)
 void	update_kart_frame(t_data *data)
 {
 	static int	frame_delay = 0;
-	
+
 	// Pequeño delay para evitar cambios demasiado rápidos
 	frame_delay++;
 	if (frame_delay < 3)
 		return ;
 	frame_delay = 0;
-	
 	// Cambiar frame según teclas presionadas
 	if (data->keys.a || data->keys.left)
 		data->kart.current_frame = KART_FRAME_LEFT;

@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/15 00:34:01 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/11/11 15:45:28 by jorbarro         ###   ########.fr       */
+/*   Updated: 2025/11/19 09:07:45 by jorbarro         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,7 +62,7 @@ void	draw_image(t_data *data)
 	}
 	render_frame(data);
 	draw_minimap(data);
-	draw_kart_sprite(data);
+	//draw_kart_sprite(data);
 	mlx_put_image_to_window(data->mlx, data->window, data->img, 0, 0);
 }
 
@@ -102,6 +102,12 @@ int	draw_loop(t_data *data)
 	else if (data->game_state == STATE_PLAYING)
 	{
 		process_movement(data);
+		data->config.anim_frame++;
+		if (data->config.anim_frame >= data->config.anim_speed)
+		{
+			data->config.anim_frame = 0;
+			update_animation(data);
+		}
 		update_kart_frame(data);
 		draw_image(data);
 	}
