@@ -65,6 +65,8 @@ void	process_movement(t_data *data)
 		rotate_left(data);
 	if (data->keys.right)
 		rotate_right(data);
+	/* integrate velocity, apply friction and handle collisions */
+	update_player_physics(data);
 }
 
 //	Initializes the MLX library and related structures

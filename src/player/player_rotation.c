@@ -19,12 +19,18 @@ void	rotate_player(t_data *data, double angle)
 {
 	double	old_dir_x;
 	double	old_plane_x;
+	double	old_vel_x;
 
 	old_dir_x = data->player.dir_x;
 	data->player.dir_x = data->player.dir_x * cos(angle)
 		- data->player.dir_y * sin(angle);
 	data->player.dir_y = old_dir_x * sin(angle) + data->player.dir_y
 		* cos(angle);
+	/* Rotate velocity vector so momentum follows facing direction */
+	old_vel_x = data->player.vel_x;
+	data->player.vel_x = data->player.vel_x * cos(angle)
+		- data->player.vel_y * sin(angle);
+	data->player.vel_y = old_vel_x * sin(angle) + data->player.vel_y * cos(angle);
 	old_plane_x = data->player.camera.plane_x;
 	data->player.camera.plane_x = data->player.camera.plane_x * cos(angle)
 		- data->player.camera.plane_y * sin(angle);
