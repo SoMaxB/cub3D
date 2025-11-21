@@ -6,23 +6,23 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 19:43:04 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/11/13 16:53:47 by labia-fe         ###   ########.fr       */
+/*   Updated: 2025/11/21 05:52:15 by jorbarro         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef CUB3D_H
 # define CUB3D_H
 
-# include <math.h>
-# include <fcntl.h>
-# include <stdio.h>
-# include <ctype.h>
-# include <stdlib.h>
-# include <unistd.h>
-# include <sys/time.h>
-# include <X11/keysym.h>
-# include "../src/libft/libft.h"
 # include "../minilibx-linux/mlx.h"
+# include "../src/libft/libft.h"
+# include <X11/keysym.h>
+# include <ctype.h>
+# include <fcntl.h>
+# include <math.h>
+# include <stdio.h>
+# include <stdlib.h>
+# include <sys/time.h>
+# include <unistd.h>
 
 # define MAP_ARGS 6
 # define SPRITE_SIZE 128
@@ -32,11 +32,30 @@
 #  define FOV 0.70
 # endif
 
+# define ANIM_SPEED 30
+
 //	Window constants
 
 # define H_RES 1920
 # define V_RES 1080
 # define W_NAME "joe"
+
+// Game states
+
+# define STATE_START_SCREEN 0
+# define STATE_COUNTDOWN 1
+# define STATE_PLAYING 2
+
+//	Kart sprite framestruct
+
+# define KART_FRAME_STRAIGHT 0
+# define KART_FRAME_LEFT 1
+# define KART_FRAME_RIGHT 2
+# define KART_FRAMES 3
+
+//	Chroma key color
+
+# define CHROMA_KEY 0x00FF00
 
 //	Minimap constants
 
@@ -52,6 +71,17 @@
 # define MOVE_SPEED 0.09
 # define ROT_SPEED 0.03
 # define COLLISION_MARGIN 0.3
+# define MOUSE_SENSITITY 0.002
+
+//	Nueva estructura para lista enlazada de texturas (animaciones)
+
+typedef struct s_texture_node
+{
+	char					*path;
+	void					*img;
+	char					*addr;
+	struct s_texture_node	*next;
+}	t_texture_node;
 
 //	Auxiliary struct for minimap calculations
 
@@ -61,40 +91,51 @@ typedef struct minimap
 	int				map_y;
 	int				screen_x;
 	int				screen_y;
-} t_minimap;
+}					t_minimap;
+
+typedef struct s_kart
+{
+	void *frames[KART_FRAMES];     // Array de imágenes (recto, izq, der)
+	char *frame_addr[KART_FRAMES]; // Direcciones de datos
+	int width;                     // Ancho de la imagen
+	int height;                    // Alto de la imagen
+	int current_frame;             // Frame actual a mostrar
+	int pos_x;                     // Posición X en pantalla
+	int pos_y;                     // Posición Y en pantalla
+}					t_kart;
 
 typedef struct s_raycast
 {
-	double  camera_x;
-	double  ray_dir_x;
-	double  ray_dir_y;
-	int     map_x;
-	int     map_y;
-	double  delta_dist_x;
-	double  delta_dist_y;
-	int     step_x;
-	int     step_y;
-	double  side_dist_x;
-	double  side_dist_y;
-	int     hit;
-	int     side;
-	double  perp_wall_dist;
-	int     line_height;
-	int     draw_start;
-	int     draw_end;
-	int     intensity;
-	int     color;
-	double  wall_x;      // Posición exacta donde golpea el rayo
-    int     tex_x;       // Coordenada X en la textura
-    double  step;        // Cuánto avanzar en textura por píxel
-    double  tex_pos;     // Posición actual en textura (Y)
-}   t_raycast;
+	double			camera_x;
+	double			ray_dir_x;
+	double			ray_dir_y;
+	int				map_x;
+	int				map_y;
+	double			delta_dist_x;
+	double			delta_dist_y;
+	int				step_x;
+	int				step_y;
+	double			side_dist_x;
+	double			side_dist_y;
+	int				hit;
+	int				side;
+	double			perp_wall_dist;
+	int				line_height;
+	int				draw_start;
+	int				draw_end;
+	int				intensity;
+	int				color;
+	double wall_x;  // Posición exacta donde golpea el rayo
+	int tex_x;      // Coordenada X en la textura
+	double step;    // Cuánto avanzar en textura por píxel
+	double tex_pos; // Posición actual en textura (Y)
+}					t_raycast;
 
 typedef struct camera
 {
 	double			plane_x;
 	double			plane_y;
-} t_camera;
+}					t_camera;
 
 typedef struct player
 {
@@ -107,7 +148,7 @@ typedef struct player
 	char			orientation;
 
 	t_camera		camera;
-} t_player;
+}					t_player;
 
 typedef struct s_keys
 {
@@ -117,42 +158,44 @@ typedef struct s_keys
 	int				d;
 	int				left;
 	int				right;
-} t_keys;
+}					t_keys;
 
 typedef struct map
 {
 	char			**grid;
 	int				width;
 	int				height;
-} t_map;
+}					t_map;
 
 typedef struct config
 {
 	char			**file;
 
-	char			*no_texture;	// Ruta al archivo .xpm (string)
-	char			*so_texture;	// Ruta al archivo .xpm (string)
-	char			*we_texture;	// Ruta al archivo .xpm (string)
-	char			*ea_texture;	// Ruta al archivo .xpm (string)
+	//	Listas enlazadas de texturas para animaciones
+	t_texture_node	*no_textures;
+	t_texture_node	*so_textures;
+	t_texture_node	*we_textures;
+	t_texture_node	*ea_textures;
 
-	void			*no_img;		// Imagen cargada en memoria (puntero MLX)
-	void			*so_img;		// Imagen cargada en memoria (puntero MLX)
-	void			*we_img;		// Imagen cargada en memoria (puntero MLX)
-	void			*ea_img;		// Imagen cargada en memoria (puntero MLX)
+	//	Punteros a la textura actual de cada dirección
+	t_texture_node	*current_no;
+	t_texture_node	*current_so;
+	t_texture_node	*current_we;
+	t_texture_node	*current_ea;
+
+	//	Variables de control de animación
+	int				anim_frame;
+	int				anim_speed;
 
 	int				f_color;
 	int				c_color;
-	char			*no_addr;   // Dirección de datos de textura NORTE
-    char			*so_addr;   // Dirección de datos de textura SUR
-    char			*ea_addr;   // Dirección de datos de textura ESTE
-    char			*we_addr;   // Dirección de datos de textura OESTE
-    
-    int				tex_width;  // Ancho de textura (debería ser SPRITE_SIZE)
-    int				tex_height; // Alto de textura (debería ser SPRITE_SIZE)
-    int				tex_bpp;    // Bits por píxel
-    int				tex_line_len; // Longitud de línea
-    int				tex_endian; // Endianness
-} t_config;
+
+	int				tex_width;
+	int				tex_height;
+	int				tex_bpp;
+	int				tex_line_len;
+	int				tex_endian;
+}					t_config;
 
 typedef struct data
 {
@@ -172,27 +215,39 @@ typedef struct data
 	t_map			map;
 	t_raycast		rc;
 	t_keys			keys;
-} t_data;
+
+	int				game_state;
+	int				countdown;
+	double			countdown_timer;
+
+	t_kart			kart;
+}					t_data;
+
+// SCREEN FUNCTIONS
+void				draw_start_screen(t_data *data);
+void				draw_countdown_screen(t_data *data);
 
 //	GRAPHIC FUNCTIONS
 
-int		draw_loop(t_data *data);
-void	draw_image(t_data *data);
-void	render_frame(t_data *data);
-char	*select_texture(t_data *data);
-void	calculate_tex_x(t_data *data);
-void	calculate_wall_x(t_data *data);
-void	init_step_and_side_dist(t_data *data);
-void	draw_pixel(t_data *data, int x, int y, int color);
-void	init_ray_direction_and_delta(t_data *data, int x);
-void	draw_minimap_pixel(t_data *data, int screen_x, int screen_y);
-int		get_texture_pixel(char *tex_addr, int tex_line_len, int x, int y);
+int					draw_loop(t_data *data);
+void				draw_image(t_data *data);
+void				render_frame(t_data *data);
+char				*select_texture(t_data *data);
+void				calculate_tex_x(t_data *data);
+void				calculate_wall_x(t_data *data);
+void				init_step_and_side_dist(t_data *data);
+void				draw_pixel(t_data *data, int x, int y, int color);
+void				init_ray_direction_and_delta(t_data *data, int x);
+void				draw_minimap_pixel(t_data *data, int screen_x,
+						int screen_y);
+int					get_texture_pixel(char *tex_addr, int tex_line_len, int x,
+						int y);
 
 //	MLX FUNCTIONS
 
-int		init_mlx(t_data *data);
-int		init_raycaster(t_data *data);
-int		key_hook(int keycode, t_data *data);
+int					init_mlx(t_data *data);
+int					init_raycaster(t_data *data);
+int					key_hook(int keycode, t_data *data);
 
 //	PARSE FUNCTIONS
 
@@ -204,26 +259,45 @@ int		check_extension(const char *filename, const char *extension);
 
 //	PLAYER MOVEMENT FUNCTIONS
 
-void	move_left(t_data *data);
-void	move_right(t_data *data);
-void	move_forward(t_data *data);
-void	move_backward(t_data *data);
-void	process_movement(t_data *data);
-int		is_walkable(t_data *data, double x, double y);
+void				move_left(t_data *data);
+void				move_right(t_data *data);
+void				move_forward(t_data *data);
+void				move_backward(t_data *data);
+void				process_movement(t_data *data);
+int					is_walkable(t_data *data, double x, double y);
 
 //	PLAYER ROTATION FUNCTIONS
 
-void	rotate_left(t_data *data);
-void	rotate_right(t_data *data);
-void	rotate_player(t_data *data, double angle);
-int		mouse_move(int x, int y, t_data *data);
+void				rotate_left(t_data *data);
+void				rotate_right(t_data *data);
+void				rotate_player(t_data *data, double angle);
+int					mouse_move(int x, int y, t_data *data);
+
+//	KART SPRITE FUNCTIONS
+
+int					load_kart_sprites(t_data *data);
+void				draw_kart_sprite(t_data *data);
+void				update_kart_frame(t_data *data);
+void				destroy_kart_sprites(t_data *data);
+
+
+//	TEXTURE MANAGEMENT FUNCTIONS
+
+int		load_textures(t_data *data);
+void	destroy_textures(t_data *data);
+void	update_animation(t_data *data);
+
+//	TEXTURE LIST FUNCTIONS (nuevas para animaciones)
+
+t_texture_node	*create_texture_node(char *path);
+int				add_texture_to_list(t_texture_node **list, char *path);
+void			free_texture_list(void *mlx, t_texture_node *list);
+int				load_texture_list(t_data *data, t_texture_node *list);
 
 //	MANAGEMENT FUNCTIONS
 
-void	free_mtrx(char	**mtrx);
+void	free_mtrx(char **mtrx);
 void	init_data(t_data *data);
-int		load_textures(t_data *data);
 int		close_protocol(t_data *data);
-void	destroy_textures(t_data *data);
 
 #endif

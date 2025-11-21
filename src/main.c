@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 19:48:03 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/11/10 19:25:54 by jorbarro         ###   ########.fr       */
+/*   Updated: 2025/11/11 15:43:47 by jorbarro         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,19 @@ int	key_press(int keycode, t_data *data)
 {
 	if (keycode == XK_Escape)
 		close_protocol(data);
+	if (data->game_state == STATE_START_SCREEN)
+	{
+		if (keycode == XK_space)
+		{
+			data->game_state = STATE_COUNTDOWN;
+			data->countdown = 3;
+			data->countdown_timer = 1.0;
+		}
+		return (0);
+	}
+	// Solo permitir movimiento cuando estamos jugando
+	if (data->game_state != STATE_PLAYING)
+		return (0);
 	else if (keycode == XK_w || keycode == XK_W)
 		data->keys.w = 1;
 	else if (keycode == XK_s || keycode == XK_S)
@@ -74,6 +87,8 @@ int	init_mlx(t_data *data)
 	if (!data->mlx)
 		return (ft_putstr_fd("Error\nMLX initialization failed\n", 2), 1);
 	if (load_textures(data) != 0)
+		return (close_protocol(data), 1);
+	if (load_kart_sprites(data) != 0)
 		return (close_protocol(data), 1);
 	data->window = mlx_new_window(data->mlx, H_RES, V_RES, W_NAME);
 	if (!data->window)

@@ -6,7 +6,7 @@
 /*   By: jorbarro <jorbarro@student.42madrid.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 05:51:03 by jorbarro          #+#    #+#             */
-/*   Updated: 2025/11/07 05:51:31 by jorbarro         ###   ########.fr       */
+/*   Updated: 2025/11/18 03:31:52 by jorbarro         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,23 +25,37 @@ int	get_texture_pixel(char *tex_addr, int tex_line_len, int x, int y)
 }
 
 //	Selects the correct texture based on ray direction and side
+//	Now uses current_* pointers from animation system
 //	RETURN VALUES: pointer to texture data
 char	*select_texture(t_data *data)
 {
 	if (data->rc.side == 0)
 	{
 		if (data->rc.ray_dir_x > 0)
-			return (data->config.ea_addr);
+		{
+			if (data->config.current_ea)
+				return (data->config.current_ea->addr);
+		}
 		else
-			return (data->config.we_addr);
+		{
+			if (data->config.current_we)
+				return (data->config.current_we->addr);
+		}
 	}
 	else
 	{
 		if (data->rc.ray_dir_y > 0)
-			return (data->config.so_addr);
+		{
+			if (data->config.current_so)
+				return (data->config.current_so->addr);
+		}
 		else
-			return (data->config.no_addr);
+		{
+			if (data->config.current_no)
+				return (data->config.current_no->addr);
+		}
 	}
+	return (NULL);
 }
 
 //	Calculates wall_x (exact hit point on the wall)
