@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/15 19:15:08 by jorbarro          #+#    #+#             */
-/*   Updated: 2025/11/21 05:54:43 by jorbarro         ###   ########.fr       */
+/*   Updated: 2025/11/21 06:12:19 by jorbarro         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -159,7 +159,6 @@ static int	is_empty_line(char *line)
 int	parse_file(t_data *data)
 {
 	int	i;
-	int	j;
 	int	result;
 
 	i = -1;
@@ -175,19 +174,10 @@ int	parse_file(t_data *data)
 	}
 	if (validate_required_elements(&data->config) != 0)
 		return (1);
-	if (!data->config.file[MAP_ARGS])
-		return (1);
-	i = 0;
-	while (data->config.file[MAP_ARGS][i]
-		&& isspace(data->config.file[MAP_ARGS][i]))
+	while (data->config.file[i] && is_empty_line(data->config.file[i]))
 		i++;
-	if (data->config.file[MAP_ARGS][i] != '1')
-		return (1);
-	j = 0;
-	while (data->config.file[i][j] && isspace(data->config.file[i][j]))
-		j++;
-	if (data->config.file[i][j] != '1')
-		return (1);
+	if (!data->config.file[i])
+		return (ft_putstr_fd("Error\nNo map found\n", 2), 1);
 	if (get_map(data, &data->config.file[i]) != 0)
 		return (1);
 	return (0);
@@ -207,11 +197,14 @@ int	validate_input(t_data *data, char *filename)
 		return (1);
 	fd = open(filename, O_RDONLY);
 	if (fd < 0)
-		return (1);
+		return (free(file), 1);
 	if (read(fd, file, BUFFER_SIZE) <= 0)
-		return (1);
+		return (close(fd), free(file), 1);
+	close(fd);
 	data->config.file = ft_split(file, '\n');
 	free(file);
+	if (!data->config.file)
+		return (1);
 	if (parse_file(data) != 0)
 		return (1);
 	return (0);
