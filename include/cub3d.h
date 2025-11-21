@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 19:43:04 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/11/18 06:13:08 by jorbarro         ###   ########.fr       */
+/*   Updated: 2025/11/21 05:52:15 by jorbarro         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -251,10 +251,11 @@ int					key_hook(int keycode, t_data *data);
 
 //	PARSE FUNCTIONS
 
-int					check_walls(t_data *data);
-int					get_map(t_data *data, char **file);
-int					flood_fill(t_data *data, int y, int x);
-int					validate_input(t_data *data, char *filename);
+int		check_walls(t_data *data);
+int		get_map(t_data *data, char **file);
+int		flood_fill(t_data *data, int y, int x);
+int		validate_input(t_data *data, char *filename);
+int		check_extension(const char *filename, const char *extension);
 
 //	PLAYER MOVEMENT FUNCTIONS
 

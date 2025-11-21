@@ -6,21 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/15 19:15:08 by jorbarro          #+#    #+#             */
-/*   Updated: 2025/11/18 05:15:19 by jorbarro         ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
-
-#include "../../include/cub3d.h"
-
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   parser.c                                           :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/10/15 19:15:08 by jorbarro          #+#    #+#             */
-/*   Updated: 2025/11/18 XX:XX:XX by labia-fe         ###   ########.fr       */
+/*   Updated: 2025/11/21 05:54:43 by jorbarro         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -189,7 +175,13 @@ int	parse_file(t_data *data)
 	}
 	if (validate_required_elements(&data->config) != 0)
 		return (1);
-	if (!data->config.file[i])
+	if (!data->config.file[MAP_ARGS])
+		return (1);
+	i = 0;
+	while (data->config.file[MAP_ARGS][i]
+		&& isspace(data->config.file[MAP_ARGS][i]))
+		i++;
+	if (data->config.file[MAP_ARGS][i] != '1')
 		return (1);
 	j = 0;
 	while (data->config.file[i][j] && isspace(data->config.file[i][j]))
@@ -208,6 +200,8 @@ int	validate_input(t_data *data, char *filename)
 	int		fd;
 	char	*file;
 
+	if (!check_extension(filename, ".cub"))
+		return (ft_putstr_fd("⚠️  Invalid file extension\n", 2), 1);
 	file = ft_calloc(BUFFER_SIZE, sizeof(char));
 	if (!file)
 		return (1);
