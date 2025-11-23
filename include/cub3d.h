@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 19:43:04 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/11/16 18:58:02 by labia-fe         ###   ########.fr       */
+/*   Updated: 2025/11/23 04:02:45 by jorbarro         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -101,6 +101,14 @@ typedef struct minimap
 	int				screen_y;
 }					t_minimap;
 
+typedef struct s_door
+{
+	int				x;	// Posicion en el mapa 
+	int				y;
+	int				is_open; // 0 = cerrada, 1 = abierta
+	float			open_progress; // para animación (0.0 a 1.0)
+}	t_door;
+
 typedef struct s_kart
 {
 	void *frames[KART_FRAMES];     // Array de imágenes (recto, izq, der)
@@ -126,6 +134,7 @@ typedef struct s_raycast
 	double			side_dist_x;
 	double			side_dist_y;
 	int				hit;
+	int				hit_door;
 	int				side;
 	double			perp_wall_dist;
 	int				line_height;
@@ -169,6 +178,7 @@ typedef struct s_keys
 	int				d;
 	int				left;
 	int				right;
+	int				e;
 }					t_keys;
 
 typedef struct map
@@ -187,12 +197,14 @@ typedef struct config
 	t_texture_node	*so_textures;
 	t_texture_node	*we_textures;
 	t_texture_node	*ea_textures;
+	t_texture_node	*door_textures;
 
 	//	Punteros a la textura actual de cada dirección
 	t_texture_node	*current_no;
 	t_texture_node	*current_so;
 	t_texture_node	*current_we;
 	t_texture_node	*current_ea;
+	t_texture_node	*current_door;
 
 	//	Variables de control de animación
 	int				anim_frame;
@@ -231,6 +243,8 @@ typedef struct data
 	int				countdown;
 	double			countdown_timer;
 
+	t_door			*doors; // array dinámico de puertas
+	int				door_count; // número total de puertas
 	t_kart			kart;
 }					t_data;
 
@@ -295,21 +309,24 @@ void				destroy_kart_sprites(t_data *data);
 
 //	TEXTURE MANAGEMENT FUNCTIONS
 
-int		load_textures(t_data *data);
-void	destroy_textures(t_data *data);
-void	update_animation(t_data *data);
+int					load_textures(t_data *data);
+void				destroy_textures(t_data *data);
+void				update_animation(t_data *data);
 
 //	TEXTURE LIST FUNCTIONS (nuevas para animaciones)
 
-t_texture_node	*create_texture_node(char *path);
-int				add_texture_to_list(t_texture_node **list, char *path);
-void			free_texture_list(void *mlx, t_texture_node *list);
-int				load_texture_list(t_data *data, t_texture_node *list);
+t_texture_node		*create_texture_node(char *path);
+int					add_texture_to_list(t_texture_node **list, char *path);
+void				free_texture_list(void *mlx, t_texture_node *list);
+int					load_texture_list(t_data *data, t_texture_node *list);
+
+// DOOR INTERACTION
+void				interact_with_door(t_data *data);
 
 //	MANAGEMENT FUNCTIONS
 
-void	free_mtrx(char **mtrx);
-void	init_data(t_data *data);
-int		close_protocol(t_data *data);
+void				free_mtrx(char **mtrx);
+void				init_data(t_data *data);
+int					close_protocol(t_data *data);
 
 #endif
