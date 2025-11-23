@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 19:43:04 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/11/21 05:52:15 by jorbarro         ###   ########.fr       */
+/*   Updated: 2025/11/16 18:58:02 by labia-fe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -83,6 +83,14 @@ typedef struct s_texture_node
 	struct s_texture_node	*next;
 }	t_texture_node;
 
+//	Momentum / acceleration constants
+//	MOVE_ACCEL: amount of velocity added per frame while input is pressed
+//	FRICTION: multiplier applied to velocity when no input (0..1), lower = more drag
+//	MAX_SPEED: maximum player linear speed (world units per frame)
+# define MOVE_ACCEL 0.003
+# define FRICTION 0.98
+# define MAX_SPEED 0.25
+
 //	Auxiliary struct for minimap calculations
 
 typedef struct minimap
@@ -148,7 +156,10 @@ typedef struct player
 	char			orientation;
 
 	t_camera		camera;
-}					t_player;
+	/* velocity for simple momentum / acceleration */
+	double			vel_x;
+	double			vel_y;
+} t_player;
 
 typedef struct s_keys
 {
@@ -259,12 +270,13 @@ int		check_extension(const char *filename, const char *extension);
 
 //	PLAYER MOVEMENT FUNCTIONS
 
-void				move_left(t_data *data);
-void				move_right(t_data *data);
-void				move_forward(t_data *data);
-void				move_backward(t_data *data);
-void				process_movement(t_data *data);
-int					is_walkable(t_data *data, double x, double y);
+void	move_left(t_data *data);
+void	move_right(t_data *data);
+void	move_forward(t_data *data);
+void	move_backward(t_data *data);
+void	process_movement(t_data *data);
+void	update_player_physics(t_data *data);
+int		is_walkable(t_data *data, double x, double y);
 
 //	PLAYER ROTATION FUNCTIONS
 
