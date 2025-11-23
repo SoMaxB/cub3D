@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/16 15:05:46 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/11/05 01:01:07 by jorbarro         ###   ########.fr       */
+/*   Updated: 2025/11/18 03:14:13 by jorbarro         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,20 +39,25 @@ void	init_data(t_data *data)
 	data->addr = NULL;
 	data->fps_count = NULL;
 	data->config.file = NULL;
-	data->config.no_texture = NULL;
-	data->config.so_texture = NULL;
-	data->config.ea_texture = NULL;
-	data->config.we_texture = NULL;
-	data->config.no_img = NULL;
-	data->config.so_img = NULL;
-	data->config.ea_img = NULL;
-	data->config.we_img = NULL;
+	data->config.no_textures = NULL;
+	data->config.so_textures = NULL;
+	data->config.ea_textures = NULL;
+	data->config.we_textures = NULL;
+	data->config.current_no = NULL;
+	data->config.current_so = NULL;
+	data->config.current_ea = NULL;
+	data->config.current_we = NULL;
+	data->config.anim_frame = 0;
+	data->config.anim_speed = ANIM_SPEED;
 	data->keys.w = 0;
 	data->keys.a = 0;
 	data->keys.s = 0;
 	data->keys.d = 0;
 	data->keys.left = 0;
 	data->keys.right = 0;
+	data->game_state = STATE_START_SCREEN;
+	data->countdown = 3;
+	data->countdown_timer = 1.0;
 }
 
 //	Handles the window close event and frees resources
@@ -62,6 +67,7 @@ int	close_protocol(t_data *data)
 		return (0);
 	if (data->mlx)
 		mlx_loop_end(data->mlx);
+	destroy_kart_sprites(data);
 	destroy_textures(data);
 	if (data->img)
 		mlx_destroy_image(data->mlx, data->img);

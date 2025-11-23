@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/15 00:34:01 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/11/08 19:48:25 by labia-fe         ###   ########.fr       */
+/*   Updated: 2025/11/19 09:07:45 by jorbarro         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,20 +62,56 @@ void	draw_image(t_data *data)
 	}
 	render_frame(data);
 	draw_minimap(data);
+	//draw_kart_sprite(data);
 	mlx_put_image_to_window(data->mlx, data->window, data->img, 0, 0);
 }
 
-//	Loop principal - ahora procesa el movimiento antes de dibujar
+//	Main loop - handles game states
 //	RETURN VALUE: always 0
 int	draw_loop(t_data *data)
 {
 	static int		fps = 0;
 	struct timeval	cur;
+	static double	last_time = 0;
+	double			current_time;
+	double			delta_time;
 
-	process_movement(data);
-	draw_image(data);
-	fps++;
 	gettimeofday(&cur, NULL);
+	current_time = cur.tv_sec + cur.tv_usec / 1000000.0;
+	if (last_time == 0)
+		last_time = current_time;
+	delta_time = current_time - last_time;
+	last_time = current_time;
+	if (data->game_state == STATE_START_SCREEN)
+		draw_start_screen(data);
+	else if (data->game_state == STATE_COUNTDOWN)
+	{
+		process_movement(data);
+		draw_image(data);
+		draw_countdown_screen(data);
+		data->countdown_timer -= delta_time;
+		if (data->countdown_timer <= 0)
+		{
+			data->countdown--;
+			if (data->countdown < 0)
+				data->game_state = STATE_PLAYING;
+			else
+				data->countdown_timer = 1.0;
+		}
+	}
+	else if (data->game_state == STATE_PLAYING)
+	{
+		process_movement(data);
+		data->config.anim_frame++;
+		if (data->config.anim_frame >= data->config.anim_speed)
+		{
+			data->config.anim_frame = 0;
+			update_animation(data);
+		}
+		update_kart_frame(data);
+		draw_image(data);
+	}
+	fps++;
 	if (cur.tv_sec > data->start_time.tv_sec)
 	{
 		free(data->fps_count);

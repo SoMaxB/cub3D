@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/15 19:15:08 by jorbarro          #+#    #+#             */
-/*   Updated: 2025/11/13 17:23:43 by labia-fe         ###   ########.fr       */
+/*   Updated: 2025/11/21 06:12:19 by jorbarro         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,13 +29,13 @@ static int	validate_color_format(char *line)
 	{
 		if (!(ft_isdigit(line[i]) || line[i] == ','
 				|| isspace((unsigned char)line[i])))
-			return (ft_putstr_fd("Error\\nInvalid color format\\n", 2), -1);
+			return (ft_putstr_fd("Error\nInvalid color format\n", 2), -1);
 		if (line[i] == ',')
 			comma_count++;
 		i++;
 	}
 	if (comma_count != 2)
-		return (ft_putstr_fd("Error\\nInvalid color format\\n", 2), -1);
+		return (ft_putstr_fd("Error\nInvalid color format\n", 2), -1);
 	return (0);
 }
 
@@ -64,20 +64,14 @@ int	format_color_value(char *line)
 	return (result);
 }
 
-//	Scans a string to find the textures and colors
-//	RETURN VALUES:  0 if not found, 1 if found, 2 if error
-static int	get_textures(t_config *config, char *line)
+//	Helper function to handle color parsing
+//	RETURN VALUES: 0 if not found, 1 if found, 2 if error
+static int	get_colors(t_config *config, char *line)
 {
-	if (ft_strnstr(line, "NO ", 3))
-		return (config->no_texture = line + 3, 1);
-	else if (ft_strnstr(line, "SO ", 3))
-		return (config->so_texture = line + 3, 1);
-	else if (ft_strnstr(line, "EA ", 3))
-		return (config->ea_texture = line + 3, 1);
-	else if (ft_strnstr(line, "WE ", 3))
-		return (config->we_texture = line + 3, 1);
-	else if (ft_strnstr(line, "F ", 2))
+	if (ft_strnstr(line, "F ", 2))
 	{
+		if (config->f_color != 0)
+			return (0);
 		config->f_color = format_color_value(line + 2);
 		if (config->f_color < 0)
 			return (2);
@@ -85,6 +79,8 @@ static int	get_textures(t_config *config, char *line)
 	}
 	else if (ft_strnstr(line, "C ", 2))
 	{
+		if (config->c_color != 0)
+			return (0);
 		config->c_color = format_color_value(line + 2);
 		if (config->c_color < 0)
 			return (2);
@@ -93,28 +89,96 @@ static int	get_textures(t_config *config, char *line)
 	return (0);
 }
 
+//	Scans a string to find the textures and colors
+//	Now adds textures to linked lists instead of storing single string
+//	RETURN VALUES:  0 if not found, 1 if found, 2 if error
+static int	get_textures(t_config *config, char *line)
+{
+	if (ft_strnstr(line, "NO ", 3))
+	{
+		if (add_texture_to_list(&config->no_textures, line + 3) != 0)
+			return (2);
+		return (1);
+	}
+	else if (ft_strnstr(line, "SO ", 3))
+	{
+		if (add_texture_to_list(&config->so_textures, line + 3) != 0)
+			return (2);
+		return (1);
+	}
+	else if (ft_strnstr(line, "EA ", 3))
+	{
+		if (add_texture_to_list(&config->ea_textures, line + 3) != 0)
+			return (2);
+		return (1);
+	}
+	else if (ft_strnstr(line, "WE ", 3))
+	{
+		if (add_texture_to_list(&config->we_textures, line + 3) != 0)
+			return (2);
+		return (1);
+	}
+	return (get_colors(config, line));
+}
+
+//	Counts minimum required elements (at least 1 texture per direction)
+//	RETURN VALUES: 0 if all required elements exist, 1 if missing elements
+static int	validate_required_elements(t_config *config)
+{
+	if (!config->no_textures)
+		return (ft_putstr_fd("Error\nMissing NO texture\n", 2), 1);
+	if (!config->so_textures)
+		return (ft_putstr_fd("Error\nMissing SO texture\n", 2), 1);
+	if (!config->ea_textures)
+		return (ft_putstr_fd("Error\nMissing EA texture\n", 2), 1);
+	if (!config->we_textures)
+		return (ft_putstr_fd("Error\nMissing WE texture\n", 2), 1);
+	return (0);
+}
+
+//	Checks if a line is empty or only whitespace
+//	RETURN VALUES: 1 if empty, 0 if not
+static int	is_empty_line(char *line)
+{
+	int	i;
+
+	if (!line)
+		return (1);
+	i = 0;
+	while (line[i])
+	{
+		if (!isspace((unsigned char)line[i]))
+			return (0);
+		i++;
+	}
+	return (1);
+}
+
 //	Checks the contents of the map file
 //	RETURN VALUES: 0 if OK, 1 if KO
 int	parse_file(t_data *data)
 {
 	int	i;
-	int	count;
+	int	result;
 
 	i = -1;
-	count = 0;
 	while (data->config.file[++i])
-		count += get_textures(&data->config, data->config.file[i]);
-	if (count != MAP_ARGS)
+	{
+		if (is_empty_line(data->config.file[i]))
+			continue ;
+		result = get_textures(&data->config, data->config.file[i]);
+		if (result == 2)
+			return (1);
+		if (result == 0)
+			break ;
+	}
+	if (validate_required_elements(&data->config) != 0)
 		return (1);
-	if (!data->config.file[MAP_ARGS])
-		return (1);
-	i = 0;
-	while (data->config.file[MAP_ARGS][i]
-		&& isspace(data->config.file[MAP_ARGS][i]))
+	while (data->config.file[i] && is_empty_line(data->config.file[i]))
 		i++;
-	if (data->config.file[MAP_ARGS][i] != '1')
-		return (1);
-	if (get_map(data, &data->config.file[MAP_ARGS]) != 0)
+	if (!data->config.file[i])
+		return (ft_putstr_fd("Error\nNo map found\n", 2), 1);
+	if (get_map(data, &data->config.file[i]) != 0)
 		return (1);
 	return (0);
 }
@@ -133,11 +197,14 @@ int	validate_input(t_data *data, char *filename)
 		return (1);
 	fd = open(filename, O_RDONLY);
 	if (fd < 0)
-		return (1);
+		return (free(file), 1);
 	if (read(fd, file, BUFFER_SIZE) <= 0)
-		return (1);
+		return (close(fd), free(file), 1);
+	close(fd);
 	data->config.file = ft_split(file, '\n');
 	free(file);
+	if (!data->config.file)
+		return (1);
 	if (parse_file(data) != 0)
 		return (1);
 	return (0);
