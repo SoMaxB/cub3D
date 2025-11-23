@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/15 19:15:08 by jorbarro          #+#    #+#             */
-/*   Updated: 2025/11/21 06:12:19 by jorbarro         ###   ########.fr       */
+/*   Updated: 2025/11/23 13:46:53 by jorbarro         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -115,6 +115,12 @@ static int	get_textures(t_config *config, char *line)
 	else if (ft_strnstr(line, "WE ", 3))
 	{
 		if (add_texture_to_list(&config->we_textures, line + 3) != 0)
+			return (2);
+		return (1);
+	}
+	else if (ft_strnstr(line, "DO ", 3))
+	{
+		if (add_texture_to_list(&config->door_textures, line + 3) != 0)
 			return (2);
 		return (1);
 	}

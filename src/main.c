@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 19:48:03 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/11/11 15:43:47 by jorbarro         ###   ########.fr       */
+/*   Updated: 2025/11/22 13:02:03 by jorbarro         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,6 +42,8 @@ int	key_press(int keycode, t_data *data)
 		data->keys.left = 1;
 	else if (keycode == XK_Right)
 		data->keys.right = 1;
+	else if (keycode == XK_e || keycode == XK_E)
+		data->keys.e = 1;
 	return (0);
 }
 
@@ -60,6 +62,11 @@ int	key_release(int keycode, t_data *data)
 		data->keys.left = 0;
 	else if (keycode == XK_Right)
 		data->keys.right = 0;
+	else if (keycode == XK_e || keycode == XK_E)
+	{
+		data->keys.e = 0;
+		interact_with_door(data);  // Activar al soltar la tecla
+	}
 	return (0);
 }
 

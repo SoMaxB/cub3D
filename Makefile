@@ -34,6 +34,7 @@ SRCS		=	$(SRC_DIR)/main.c \
 				${SRC_DIR}/player/mouse_move.c \
 				${SRC_DIR}/player/player_movement.c \
 				${SRC_DIR}/player/player_rotation.c \
+				${SRC_DIR}/player/door_interaction.c \
 
 OBJS		=	$(SRCS:$(SRC_DIR)/%.c=$(OBJ_DIR)/%.o)
 

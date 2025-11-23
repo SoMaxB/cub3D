@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/29 07:14:55 by jorbarro          #+#    #+#             */
-/*   Updated: 2025/11/09 02:50:45 by jorbarro         ###   ########.fr       */
+/*   Updated: 2025/11/22 12:57:17 by jorbarro         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,8 +56,10 @@ void	rotate_left(t_data *data)
 //	RETURN VALUES: 1 if walkable, 0 if wall or invalid
 int	is_walkable(t_data *data, double x, double y)
 {
-	int	map_x;
-	int	map_y;
+	int		map_x;
+	int		map_y;
+	int		i;
+	char	tile;
 
 	map_x = (int)x;
 	map_y = (int)y;
@@ -68,7 +70,23 @@ int	is_walkable(t_data *data, double x, double y)
 		return (0);
 	if (map_x >= (int)ft_strlen(data->map.grid[map_y]))
 		return (0);
-	if (data->map.grid[map_y][map_x] == '1')
+	tile = data->map.grid[map_y][map_x];
+	if (tile == '1')
 		return (0);
+	// NUEVO: Comprobar puertas cerradas
+	if (tile == 'D')
+	{
+		i = -1;
+		while (++i < data->door_count)
+		{
+			if (data->doors[i].x == map_x && data->doors[i].y == map_y)
+			{
+				if (data->doors[i].is_open)
+					return (1);  // Puerta abierta = walkable
+				else
+					return (0);  // Puerta cerrada = muro
+			}
+		}
+	}
 	return (1);
 }

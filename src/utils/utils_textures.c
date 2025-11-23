@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 21:43:33 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/11/18 06:24:02 by jorbarro         ###   ########.fr       */
+/*   Updated: 2025/11/23 03:58:46 by jorbarro         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,14 +26,18 @@ void	destroy_textures(t_data *data)
 		free_texture_list(data->mlx, data->config.ea_textures);
 	if (data->config.we_textures)
 		free_texture_list(data->mlx, data->config.we_textures);
+	if (data->config.door_textures)
+		free_texture_list(data->mlx, data->config.door_textures);
 	data->config.no_textures = NULL;
 	data->config.so_textures = NULL;
 	data->config.ea_textures = NULL;
 	data->config.we_textures = NULL;
+	data->config.door_textures = NULL;
 	data->config.current_no = NULL;
 	data->config.current_so = NULL;
 	data->config.current_ea = NULL;
 	data->config.current_we = NULL;
+	data->config.current_door = NULL;
 }
 
 //	Counts textures in a list
@@ -63,10 +67,12 @@ static void	print_texture_info(t_data *data)
 	printf("   SO: %d frame(s)\n", count_textures(data->config.so_textures));
 	printf("   EA: %d frame(s)\n", count_textures(data->config.ea_textures));
 	printf("   WE: %d frame(s)\n", count_textures(data->config.we_textures));
+	printf("   DO: %d frame(s)\n", count_textures(data->config.door_textures));
 	if (count_textures(data->config.no_textures) > 1
 		|| count_textures(data->config.so_textures) > 1
 		|| count_textures(data->config.ea_textures) > 1
-		|| count_textures(data->config.we_textures) > 1)
+		|| count_textures(data->config.we_textures) > 1
+		|| count_textures(data->config.door_textures) > 1)
 		printf("   Animation speed: %d frames\n", data->config.anim_speed);
 }
 
@@ -86,10 +92,13 @@ int	load_textures(t_data *data)
 		return (destroy_textures(data), 1);
 	if (load_texture_list(data, data->config.we_textures) != 0)
 		return (destroy_textures(data), 1);
+	if (load_texture_list(data, data->config.door_textures) != 0)
+		return (destroy_textures(data), 1);
 	data->config.current_no = data->config.no_textures;
 	data->config.current_so = data->config.so_textures;
 	data->config.current_ea = data->config.ea_textures;
 	data->config.current_we = data->config.we_textures;
+	data->config.current_door = data->config.door_textures;
 	print_texture_info(data);
 	return (0);
 }

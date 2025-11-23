@@ -6,7 +6,7 @@
 /*   By: jorbarro <jorbarro@student.42madrid.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 05:51:03 by jorbarro          #+#    #+#             */
-/*   Updated: 2025/11/18 03:31:52 by jorbarro         ###   ########.fr       */
+/*   Updated: 2025/11/23 14:54:04 by jorbarro         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,6 +29,8 @@ int	get_texture_pixel(char *tex_addr, int tex_line_len, int x, int y)
 //	RETURN VALUES: pointer to texture data
 char	*select_texture(t_data *data)
 {
+	if (data->rc.hit_door)
+		return (data->config.current_door->addr);
 	if (data->rc.side == 0)
 	{
 		if (data->rc.ray_dir_x > 0)
