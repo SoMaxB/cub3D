@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/26 21:06:32 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/11/08 20:10:53 by labia-fe         ###   ########.fr       */
+/*   Updated: 2025/11/23 14:53:21 by jorbarro         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,10 @@
 //	Perform DDA to find wall hit
 static void	perform_dda(t_data *data)
 {
+	int		i;
+	char	tile;
+
+	data->rc.hit_door = 0;
 	while (data->rc.hit == 0)
 	{
 		if (data->rc.side_dist_x < data->rc.side_dist_y)
@@ -35,7 +39,30 @@ static void	perform_dda(t_data *data)
 			data->rc.hit = 1;
 			break ;
 		}
-		if (data->map.grid[data->rc.map_y][data->rc.map_x] != '0')
+		
+		tile = data->map.grid[data->rc.map_y][data->rc.map_x];
+		
+		// Comprobar puertas primero
+		if (tile == 'D')
+		{
+			i = -1;
+			while (++i < data->door_count)
+			{
+				if (data->doors[i].x == data->rc.map_x 
+					&& data->doors[i].y == data->rc.map_y)
+				{
+					if (!data->doors[i].is_open)  // Puerta cerrada
+					{
+						data->rc.hit_door = 1;
+						data->rc.hit = 1;
+					}
+					// Si está abierta, no hacer nada (dejar pasar el rayo)
+					break ;
+				}
+			}
+		}
+		// Solo bloquear si es pared (no puerta)
+		else if (tile == '1')
 			data->rc.hit = 1;
 	}
 }

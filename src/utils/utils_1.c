@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/16 15:05:46 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/11/18 03:14:13 by jorbarro         ###   ########.fr       */
+/*   Updated: 2025/11/23 03:49:21 by jorbarro         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,10 +43,12 @@ void	init_data(t_data *data)
 	data->config.so_textures = NULL;
 	data->config.ea_textures = NULL;
 	data->config.we_textures = NULL;
+	data->config.door_textures = NULL;
 	data->config.current_no = NULL;
 	data->config.current_so = NULL;
 	data->config.current_ea = NULL;
 	data->config.current_we = NULL;
+	data->config.current_door = NULL;
 	data->config.anim_frame = 0;
 	data->config.anim_speed = ANIM_SPEED;
 	data->keys.w = 0;
@@ -55,6 +57,9 @@ void	init_data(t_data *data)
 	data->keys.d = 0;
 	data->keys.left = 0;
 	data->keys.right = 0;
+	data->keys.e = 0;
+	data->doors = NULL;
+	data->door_count = 0;
 	data->game_state = STATE_START_SCREEN;
 	data->countdown = 3;
 	data->countdown_timer = 1.0;
@@ -87,5 +92,9 @@ int	close_protocol(t_data *data)
 	if (data->config.file)
 		free_mtrx(data->config.file);
 	data->config.file = NULL;
+	if (data->doors)
+		free(data->doors);
+	data->doors = NULL;
+	data->door_count = 0;
 	return (exit(0), 0);
 }
