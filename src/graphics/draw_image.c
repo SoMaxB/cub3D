@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/15 00:34:01 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/11/19 09:07:45 by jorbarro         ###   ########.fr       */
+/*   Updated: 2025/11/23 18:21:51 by labia-fe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -112,7 +112,7 @@ int	draw_loop(t_data *data)
 		draw_image(data);
 	}
 	fps++;
-	if (cur.tv_sec > data->start_time.tv_sec)
+	if (data->game_state == STATE_PLAYING && cur.tv_sec > data->start_time.tv_sec)
 	{
 		free(data->fps_count);
 		data->start_time.tv_sec = cur.tv_sec;

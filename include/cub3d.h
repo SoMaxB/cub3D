@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 19:43:04 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/11/23 04:02:45 by jorbarro         ###   ########.fr       */
+/*   Updated: 2025/11/23 18:03:03 by labia-fe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,8 +73,7 @@
 # define COLLISION_MARGIN 0.3
 # define MOUSE_SENSITITY 0.002
 
-//	Nueva estructura para lista enlazada de texturas (animaciones)
-
+//	Sprite animation structure
 typedef struct s_texture_node
 {
 	char					*path;
@@ -92,7 +91,6 @@ typedef struct s_texture_node
 # define MAX_SPEED 0.25
 
 //	Auxiliary struct for minimap calculations
-
 typedef struct minimap
 {
 	int				map_x;
@@ -142,10 +140,10 @@ typedef struct s_raycast
 	int				draw_end;
 	int				intensity;
 	int				color;
-	double wall_x;  // Posición exacta donde golpea el rayo
-	int tex_x;      // Coordenada X en la textura
-	double step;    // Cuánto avanzar en textura por píxel
-	double tex_pos; // Posición actual en textura (Y)
+	double			wall_x;		// Posición exacta donde golpea el rayo
+	int				tex_x;		// Coordenada X en la textura
+	double			step;		// Cuánto avanzar en textura por píxel
+	double			tex_pos;	// Posición actual en textura (Y)
 }					t_raycast;
 
 typedef struct camera
