@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 20:18:28 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/11/09 16:42:43 by labia-fe         ###   ########.fr       */
+/*   Updated: 2025/11/24 07:03:52 by jorbarro         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ static int	check_walls_lr(t_data *data)
 	int		j;
 	int		len;
 	char	*row;
-	
+
 	i = 0;
 	while (i < data->map.height && data->map.grid[i])
 	{
@@ -48,8 +48,8 @@ static int	check_walls_lr(t_data *data)
 //	RETURN VALUES: 0 if OK, 1 if KO
 int	check_walls(t_data *data)
 {
-	int j;
-	char *row;
+	int		j;
+	char	*row;
 
 	if (!data || !data->map.grid || data->map.height <= 0)
 		return (1);
@@ -78,7 +78,7 @@ int	check_walls(t_data *data)
 //	RETURN VALUES: 0 if OK, 1 if KO
 static int	flood_fill_recursive(t_data *data, int y, int x)
 {
-	size_t row_len;
+	size_t	row_len;
 
 	if (y < 0 || y >= data->map.height)
 		return (1);
@@ -95,7 +95,7 @@ static int	flood_fill_recursive(t_data *data, int y, int x)
 		data->map.grid[y][x] = 'X';
 	if (flood_fill_recursive(data, y + 1, x) || flood_fill_recursive(data, y
 			- 1, x) || flood_fill_recursive(data, y, x + 1)
-			|| flood_fill_recursive(data, y, x - 1))
+		|| flood_fill_recursive(data, y, x - 1))
 		return (1);
 	return (0);
 }

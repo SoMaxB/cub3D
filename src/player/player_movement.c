@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/29 06:35:43 by jorbarro          #+#    #+#             */
-/*   Updated: 2025/11/16 18:39:31 by labia-fe         ###   ########.fr       */
+/*   Updated: 2025/11/24 07:04:52 by jorbarro         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,10 +71,10 @@ void	move_right(t_data *data)
 //	Clamp velocity to MAX_SPEED
 static void	clamp_speed(t_data *data)
 {
-	double speed;
+	double	speed;
 
-	speed = sqrt(data->player.vel_x * data->player.vel_x
-			+ data->player.vel_y * data->player.vel_y);
+	speed = sqrt(data->player.vel_x * data->player.vel_x + data->player.vel_y
+			* data->player.vel_y);
 	if (speed > MAX_SPEED && speed > 0.0)
 	{
 		data->player.vel_x = (data->player.vel_x / speed) * MAX_SPEED;
@@ -85,8 +85,8 @@ static void	clamp_speed(t_data *data)
 //	Apply friction (when no input) and integrate velocity into position with collision
 void	update_player_physics(t_data *data)
 {
-	double new_x;
-	double new_y;
+	double	new_x;
+	double	new_y;
 
 	/* If no movement keys pressed, apply friction */
 	if (!data->keys.w && !data->keys.s && !data->keys.a && !data->keys.d)
@@ -98,10 +98,8 @@ void	update_player_physics(t_data *data)
 		if (fabs(data->player.vel_y) < 0.0005)
 			data->player.vel_y = 0.0;
 	}
-
 	/* Clamp speed to maximum */
 	clamp_speed(data);
-
 	/* Integrate velocity per axis and perform collision checks */
 	new_x = data->player.pos_x + data->player.vel_x;
 	new_y = data->player.pos_y + data->player.vel_y;
