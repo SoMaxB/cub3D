@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 19:48:03 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/11/22 13:02:03 by jorbarro         ###   ########.fr       */
+/*   Updated: 2025/11/24 05:08:56 by jorbarro         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,11 @@ int	key_press(int keycode, t_data *data)
 {
 	if (keycode == XK_Escape)
 		close_protocol(data);
+	if (keycode == XK_f || keycode == XK_F)
+	{
+		toggle_fyou_sprite(data);
+		return (0);
+	}
 	if (data->game_state == STATE_START_SCREEN)
 	{
 		if (keycode == XK_space)
@@ -98,6 +103,8 @@ int	init_mlx(t_data *data)
 	if (load_textures(data) != 0)
 		return (close_protocol(data), 1);
 	if (load_kart_sprites(data) != 0)
+		return (close_protocol(data), 1);
+	if (load_fyou_sprite(data) != 0)
 		return (close_protocol(data), 1);
 	data->window = mlx_new_window(data->mlx, H_RES, V_RES, W_NAME);
 	if (!data->window)
