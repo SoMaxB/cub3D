@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 21:43:33 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/11/23 18:18:34 by labia-fe         ###   ########.fr       */
+/*   Updated: 2025/11/24 04:00:05 by jorbarro         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -139,4 +139,8 @@ void	update_animation(t_data *data)
 		data->config.current_we = data->config.current_we->next;
 	else if (data->config.current_we)
 		data->config.current_we = data->config.we_textures;
+	if (data->config.current_door && data->config.current_door->next)
+		data->config.current_door = data->config.current_door->next;
+	else if (data->config.current_door)
+		data->config.current_door = data->config.door_textures;
 }

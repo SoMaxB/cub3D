@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 19:43:04 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/11/23 18:03:03 by labia-fe         ###   ########.fr       */
+/*   Updated: 2025/11/24 03:59:23 by jorbarro         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@
 #  define FOV 0.70
 # endif
 
-# define ANIM_SPEED 30
+# define ANIM_SPEED 80
 
 //	Window constants
 
@@ -68,8 +68,8 @@
 
 //	Movement and rotation constants
 
-# define MOVE_SPEED 0.09
-# define ROT_SPEED 0.03
+# define MOVE_SPEED 0.03
+# define ROT_SPEED 0.01
 # define COLLISION_MARGIN 0.3
 # define MOUSE_SENSITITY 0.002
 
