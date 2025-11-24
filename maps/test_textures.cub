@@ -1,0 +1,17 @@
+NO ./textures/nor.xpm
+NO ./textures/sou.xpm
+SO ./textures/sou.xpm
+WE ./textures/wes.xpm
+EA ./textures/eas.xpm
+DO ./textures/use.xpm
+DO ./textures/walls6.xpm
+DO ./textures/doore.xpm
+F 48,73,90
+C 94,123,143
+
+1111111111111111111111111
+1000000010000000001000001
+101N00001000000000D000001
+10000000D0000000001000001
+1111111110000000000000001
+        11111111111111111
