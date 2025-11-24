@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/15 00:34:01 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/11/23 18:21:51 by labia-fe         ###   ########.fr       */
+/*   Updated: 2025/11/24 05:07:22 by jorbarro         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,6 +63,7 @@ void	draw_image(t_data *data)
 	render_frame(data);
 	draw_minimap(data);
 	//draw_kart_sprite(data);
+	draw_fyou_sprite(data);
 	mlx_put_image_to_window(data->mlx, data->window, data->img, 0, 0);
 }
 
