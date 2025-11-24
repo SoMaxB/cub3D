@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 21:43:33 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/11/24 02:19:21 by jorbarro         ###   ########.fr       */
+/*   Updated: 2025/11/24 04:00:05 by jorbarro         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -92,13 +92,20 @@ int	load_textures(t_data *data)
 		return (destroy_textures(data), 1);
 	if (load_texture_list(data, data->config.we_textures) != 0)
 		return (destroy_textures(data), 1);
-	if (load_texture_list(data, data->config.door_textures) != 0)
-		return (destroy_textures(data), 1);
+	/* Door textures are optional. Only load them if defined in the map file. */
+	if (data->config.door_textures)
+	{
+		if (load_texture_list(data, data->config.door_textures) != 0)
+			return (destroy_textures(data), 1);
+		data->config.current_door = data->config.door_textures;
+	}
+	else
+		data->config.current_door = NULL;
 	data->config.current_no = data->config.no_textures;
 	data->config.current_so = data->config.so_textures;
 	data->config.current_ea = data->config.ea_textures;
 	data->config.current_we = data->config.we_textures;
-	data->config.current_door = data->config.door_textures;
+	/* current_door must be NULL when there are no door textures */
 	print_texture_info(data);
 	return (0);
 }

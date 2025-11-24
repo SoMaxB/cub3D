@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 19:43:04 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/11/24 03:54:48 by jorbarro         ###   ########.fr       */
+/*   Updated: 2025/11/24 03:59:23 by jorbarro         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,8 +73,7 @@
 # define COLLISION_MARGIN 0.3
 # define MOUSE_SENSITITY 0.002
 
-//	Nueva estructura para lista enlazada de texturas (animaciones)
-
+//	Sprite animation structure
 typedef struct s_texture_node
 {
 	char					*path;
@@ -83,8 +82,15 @@ typedef struct s_texture_node
 	struct s_texture_node	*next;
 }	t_texture_node;
 
-//	Auxiliary struct for minimap calculations
+//	Momentum / acceleration constants
+//	MOVE_ACCEL: amount of velocity added per frame while input is pressed
+//	FRICTION: multiplier applied to velocity when no input (0..1), lower = more drag
+//	MAX_SPEED: maximum player linear speed (world units per frame)
+# define MOVE_ACCEL 0.003
+# define FRICTION 0.98
+# define MAX_SPEED 0.25
 
+//	Auxiliary struct for minimap calculations
 typedef struct minimap
 {
 	int				map_x;
@@ -134,10 +140,10 @@ typedef struct s_raycast
 	int				draw_end;
 	int				intensity;
 	int				color;
-	double wall_x;  // Posición exacta donde golpea el rayo
-	int tex_x;      // Coordenada X en la textura
-	double step;    // Cuánto avanzar en textura por píxel
-	double tex_pos; // Posición actual en textura (Y)
+	double			wall_x;		// Posición exacta donde golpea el rayo
+	int				tex_x;		// Coordenada X en la textura
+	double			step;		// Cuánto avanzar en textura por píxel
+	double			tex_pos;	// Posición actual en textura (Y)
 }					t_raycast;
 
 typedef struct camera
@@ -157,7 +163,10 @@ typedef struct player
 	char			orientation;
 
 	t_camera		camera;
-}					t_player;
+	/* velocity for simple momentum / acceleration */
+	double			vel_x;
+	double			vel_y;
+} t_player;
 
 typedef struct s_keys
 {
@@ -273,12 +282,13 @@ int		check_extension(const char *filename, const char *extension);
 
 //	PLAYER MOVEMENT FUNCTIONS
 
-void				move_left(t_data *data);
-void				move_right(t_data *data);
-void				move_forward(t_data *data);
-void				move_backward(t_data *data);
-void				process_movement(t_data *data);
-int					is_walkable(t_data *data, double x, double y);
+void	move_left(t_data *data);
+void	move_right(t_data *data);
+void	move_forward(t_data *data);
+void	move_backward(t_data *data);
+void	process_movement(t_data *data);
+void	update_player_physics(t_data *data);
+int		is_walkable(t_data *data, double x, double y);
 
 //	PLAYER ROTATION FUNCTIONS
 
