@@ -1,15 +1,15 @@
 # cub3D - Checklist Completo
 
 ## 1. Diseño y Análisis
-- [ ] **Definir Especificaciones**
+- [x] **Definir Especificaciones**
   - [x] Requisitos funcionales y no funcionales
-  - [ ] Lista de controles y eventos (WASD, flechas, ESC, etc.)
-  - [ ] Comportamiento esperado del ray-casting
-  - [ ] Especificaciones de formato del archivo .cub
-- [ ] **Planificación de la Arquitectura**
+  - [x] Lista de controles y eventos (WASD, flechas, ESC, etc.)
+  - [x] Comportamiento esperado del ray-casting
+  - [x] Especificaciones de formato del archivo .cub
+- [x] **Planificación de la Arquitectura**
   - [x] Diagrama de flujo general del programa
-  - [ ] Estructura modular: parsing, ray-casting, renderizado, eventos
-  - [ ] Definir estructuras de datos principales (mapa, jugador, texturas)
+  - [x] Estructura modular: parsing, ray-casting, renderizado, eventos
+  - [x] Definir estructuras de datos principales (mapa, jugador, texturas)
 - [ ] **Análisis de Casos de Uso**
   - [x] Ejemplos de archivos .cub válidos e inválidos
   - [x] Escenarios de error (texturas inexistentes, mapas abiertos, etc.)
@@ -19,8 +19,8 @@
 - [x] Inicializar repositorio Git
 - [x] Configurar Makefile con reglas obligatorias (all, clean, fclean, re, bonus)
 - [x] Configurar flags de compilación (-Wall, -Wextra, -Werror)
-- [ ] Configurar enlace con libft, miniLibX y libmath (-lm)
-- [ ] Establecer estructura de directorios
+- [x] Configurar enlace con libft, miniLibX y libmath (-lm)
+- [x] Establecer estructura de directorios
 - [x] Crear documentación inicial (README)
 
 ## 3. Configuración de miniLibX
@@ -28,105 +28,105 @@
   - [x] Instalar miniLibX en el sistema o compilar desde fuentes
   - [x] Verificar compatibilidad y funciones disponibles
   - [x] Crear programa de test básico (ventana + pixel)
-- [ ] **Funciones Básicas**
-  - [ ] Inicialización: `mlx_init()`
-  - [ ] Ventana: `mlx_new_window()`
-  - [ ] Imagen: `mlx_new_image()`, `mlx_get_data_addr()`
-  - [ ] Eventos: `mlx_hook()`, `mlx_loop()`
-  - [ ] Cleanup: `mlx_destroy_image()`, `mlx_destroy_window()`
+- [x] **Funciones Básicas**
+  - [x] Inicialización: `mlx_init()`
+  - [x] Ventana: `mlx_new_window()`
+  - [x] Imagen: `mlx_new_image()`, `mlx_get_data_addr()`
+  - [x] Eventos: `mlx_hook()`, `mlx_loop()`
+  - [x] Cleanup: `mlx_destroy_image()`, `mlx_destroy_window()`
 
 ## 4. Implementación del Parser
-- [ ] **Diseño del Parser**
+- [x] **Diseño del Parser**
   - [x] Estructura para almacenar información del .cub
-  - [ ] Enum para tipos de elementos (texturas, colores, mapa)
-- [ ] **Parsing de Texturas**
+  - [x] Enum para tipos de elementos (texturas, colores, mapa)
+- [x] **Parsing de Texturas**
   - [x] Identificar líneas NO, SO, WE, EA
-  - [ ] Validar formato: identificador + ruta
-  - [ ] Verificar que los archivos existen
-  - [ ] Almacenar rutas en estructura
+  - [x] Validar formato: identificador + ruta
+  - [x] Verificar que los archivos existen
+  - [x] Almacenar rutas en estructura
 - [x] **Parsing de Colores**
   - [x] Identificar líneas F (floor) y C (ceiling)
   - [x] Validar formato RGB: R,G,B (0-255)
   - [x] Convertir a formato interno (int o struct)
-- [ ] **Parsing de Mapa**
-  - [ ] Identificar inicio del mapa (después de texturas/colores)
-  - [ ] Leer líneas hasta EOF
-  - [ ] Almacenar en array 2D o lista
-  - [ ] Manejar espacios y líneas vacías
-- [ ] **Validación y Errores**
-  - [ ] Detectar elementos duplicados o faltantes
-  - [ ] Validar orden de elementos (mapa al final)
-  - [ ] Mostrar "Error\n" + mensaje descriptivo
-- [ ] **Tests del Parser**
-  - [ ] Archivos válidos con diferentes configuraciones
-  - [ ] Archivos con errores (elementos faltantes, formato incorrecto)
+- [x] **Parsing de Mapa**
+  - [x] Identificar inicio del mapa (después de texturas/colores)
+  - [x] Leer líneas hasta EOF
+  - [x] Almacenar en array 2D o lista
+  - [x] Manejar espacios y líneas vacías
+- [x] **Validación y Errores**
+  - [x] Detectar elementos duplicados o faltantes
+  - [x] Validar orden de elementos (mapa al final)
+  - [x] Mostrar "Error\n" + mensaje descriptivo
+- [x] **Tests del Parser**
+  - [x] Archivos válidos con diferentes configuraciones
+  - [x] Archivos con errores (elementos faltantes, formato incorrecto)
 
 ## 5. Validación del Mapa
 - [x] **Análisis Básico**
   - [x] Verificar caracteres válidos (0, 1, N, S, E, W, espacios)
   - [x] Encontrar posición inicial del jugador (N, S, E, W)
   - [x] Verificar que hay exactamente una posición inicial
-- [ ] **Validación de Cierre**
-  - [ ] Implementar flood-fill o algoritmo similar
-  - [ ] Verificar que todos los espacios accesibles están rodeados de muros
-  - [ ] Detectar "agujeros" en los bordes del mapa
-- [ ] **Gestión de Espacios**
-  - [ ] Decidir cómo tratar espacios en el mapa
-  - [ ] Implementar lógica consistente para espacios
-- [ ] **Tests de Validación**
-  - [ ] Mapas válidos cerrados
-  - [ ] Mapas inválidos (abiertos, sin jugador, múltiples jugadores)
+- [x] **Validación de Cierre**
+  - [x] Implementar flood-fill o algoritmo similar
+  - [x] Verificar que todos los espacios accesibles están rodeados de muros
+  - [x] Detectar "agujeros" en los bordes del mapa
+- [x] **Gestión de Espacios**
+  - [x] Decidir cómo tratar espacios en el mapa
+  - [x] Implementar lógica consistente para espacios
+- [x] **Tests de Validación**
+  - [x] Mapas válidos cerrados
+  - [x] Mapas inválidos (abiertos, sin jugador, múltiples jugadores)
 
 ## 6. Sistema de Texturas
-- [ ] **Carga de Texturas**
-  - [ ] Usar `mlx_xpm_file_to_image()` o función equivalente
-  - [ ] Obtener datos de imagen con `mlx_get_data_addr()`
-  - [ ] Almacenar ancho, alto y datos de píxeles
-  - [ ] Manejar errores de carga
-- [ ] **Gestión de Texturas**
-  - [ ] Estructura para almacenar múltiples texturas
-  - [ ] Funciones para obtener píxeles de texturas
-  - [ ] Sistema de identificación por orientación (N, S, E, W)
-- [ ] **Tests de Texturas**
-  - [ ] Cargar texturas de diferentes formatos (.xpm recomendado)
-  - [ ] Verificar correcta carga y acceso a datos
+- [x] **Carga de Texturas**
+  - [x] Usar `mlx_xpm_file_to_image()` o función equivalente
+  - [x] Obtener datos de imagen con `mlx_get_data_addr()`
+  - [x] Almacenar ancho, alto y datos de píxeles
+  - [x] Manejar errores de carga
+- [x] **Gestión de Texturas**
+  - [x] Estructura para almacenar múltiples texturas
+  - [x] Funciones para obtener píxeles de texturas
+  - [x] Sistema de identificación por orientación (N, S, E, W)
+- [x] **Tests de Texturas**
+  - [x] Cargar texturas de diferentes formatos (.xpm recomendado)
+  - [x] Verificar correcta carga y acceso a datos
 
 ## 7. Inicialización del Jugador
-- [ ] **Estructura del Jugador**
-  - [ ] Posición (x, y) en coordenadas del mapa
-  - [ ] Vector de dirección (dirX, dirY)
-  - [ ] Plano de cámara (planeX, planeY)
-- [ ] **Configuración Inicial**
-  - [ ] Extraer posición del mapa (N, S, E, W)
-  - [ ] Configurar orientación inicial según carácter
-  - [ ] Calcular vectores de dirección y plano
-- [ ] **Funciones de Movimiento**
-  - [ ] Movimiento hacia adelante/atrás
-  - [ ] Movimiento lateral (strafing)
-  - [ ] Rotación izquierda/derecha
-  - [ ] Validación de límites del mapa
+- [x] **Estructura del Jugador**
+  - [x] Posición (x, y) en coordenadas del mapa
+  - [x] Vector de dirección (dirX, dirY)
+  - [x] Plano de cámara (planeX, planeY)
+- [x] **Configuración Inicial**
+  - [x] Extraer posición del mapa (N, S, E, W)
+  - [x] Configurar orientación inicial según carácter
+  - [x] Calcular vectores de dirección y plano
+- [x] **Funciones de Movimiento**
+  - [x] Movimiento hacia adelante/atrás
+  - [x] Movimiento lateral (strafing)
+  - [x] Rotación izquierda/derecha
+  - [x] Validación de límites del mapa
 
 ## 8. Motor de Ray-casting
-- [ ] **Algoritmo Básico**
-  - [ ] Configurar loop para cada columna de la pantalla
-  - [ ] Calcular dirección del rayo por columna
-  - [ ] Implementar algoritmo DDA (Digital Differential Analyzer)
-- [ ] **Detección de Intersecciones**
-  - [ ] Calcular paso del rayo en X e Y
-  - [ ] Avanzar el rayo hasta colisionar con muro
-  - [ ] Determinar qué lado del muro fue impactado
-- [ ] **Cálculo de Distancias**
-  - [ ] Calcular distancia perpendicular (evitar fish-eye)
-  - [ ] Calcular altura del muro en pantalla
-  - [ ] Determinar píxeles de inicio y fin del muro
-- [ ] **Aplicación de Texturas**
-  - [ ] Calcular coordenada de textura X
-  - [ ] Mapear altura del muro a coordenadas Y de textura
-  - [ ] Obtener color de píxel correspondiente
-- [ ] **Tests de Ray-casting**
-  - [ ] Verificar correcta detección de muros
-  - [ ] Comprobar perspectiva y distorsiones
-  - [ ] Testear con diferentes orientaciones
+- [x] **Algoritmo Básico**
+  - [x] Configurar loop para cada columna de la pantalla
+  - [x] Calcular dirección del rayo por columna
+  - [x] Implementar algoritmo DDA (Digital Differential Analyzer)
+- [x] **Detección de Intersecciones**
+  - [x] Calcular paso del rayo en X e Y
+  - [x] Avanzar el rayo hasta colisionar con muro
+  - [x] Determinar qué lado del muro fue impactado
+- [x] **Cálculo de Distancias**
+  - [x] Calcular distancia perpendicular (evitar fish-eye)
+  - [x] Calcular altura del muro en pantalla
+  - [x] Determinar píxeles de inicio y fin del muro
+- [x] **Aplicación de Texturas**
+  - [x] Calcular coordenada de textura X
+  - [x] Mapear altura del muro a coordenadas Y de textura
+  - [x] Obtener color de píxel correspondiente
+- [x] **Tests de Ray-casting**
+  - [x] Verificar correcta detección de muros
+  - [x] Comprobar perspectiva y distorsiones
+  - [x] Testear con diferentes orientaciones
 
 ## 9. Sistema de Renderizado
 - [ ] **Buffer de Imagen**
@@ -152,9 +152,9 @@
 ## 10. Sistema de Eventos
 - [ ] **Configuración de Eventos**
   - [ ] Configurar hooks de teclado con `mlx_hook()`
-  - [ ] Configurar evento de cierre de ventana
   - [ ] Configurar loop principal con `mlx_loop()`
 - [ ] **Eventos de Teclado**
+  - [ ] Configurar evento de cierre de ventana
   - [ ] Tecla W: mover hacia adelante
   - [ ] Tecla S: mover hacia atrás
   - [ ] Tecla A: mover hacia la izquierda
