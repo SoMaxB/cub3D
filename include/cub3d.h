@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 19:43:04 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/11/23 18:03:03 by labia-fe         ###   ########.fr       */
+/*   Updated: 2025/11/24 05:40:25 by jorbarro         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@
 #  define FOV 0.70
 # endif
 
-# define ANIM_SPEED 30
+# define ANIM_SPEED 80
 
 //	Window constants
 
@@ -68,8 +68,8 @@
 
 //	Movement and rotation constants
 
-# define MOVE_SPEED 0.09
-# define ROT_SPEED 0.03
+# define MOVE_SPEED 0.03
+# define ROT_SPEED 0.01
 # define COLLISION_MARGIN 0.3
 # define MOUSE_SENSITITY 0.002
 
@@ -117,6 +117,20 @@ typedef struct s_kart
 	int pos_x;                     // Posición X en pantalla
 	int pos_y;                     // Posición Y en pantalla
 }					t_kart;
+
+typedef struct s_fyou
+{
+	void	*img;
+	char	*addr;
+	int		width;
+	int		height;
+	int		bpp;
+	int		line_len;
+	int		endian;
+	int		is_visible;
+	int		pos_x;
+	int		pos_y;
+}	t_fyou;
 
 typedef struct s_raycast
 {
@@ -243,6 +257,7 @@ typedef struct data
 
 	t_door			*doors; // array dinámico de puertas
 	int				door_count; // número total de puertas
+	t_fyou			fyou;
 	t_kart			kart;
 }					t_data;
 
@@ -304,6 +319,11 @@ void				draw_kart_sprite(t_data *data);
 void				update_kart_frame(t_data *data);
 void				destroy_kart_sprites(t_data *data);
 
+//	FYOU SPRITE FUNCTIONS
+int		load_fyou_sprite(t_data *data);
+void	draw_fyou_sprite(t_data *data);
+void	toggle_fyou_sprite(t_data *data);
+void	destroy_fyou_sprite(t_data *data);
 
 //	TEXTURE MANAGEMENT FUNCTIONS
 

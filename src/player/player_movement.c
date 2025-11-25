@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/29 06:35:43 by jorbarro          #+#    #+#             */
-/*   Updated: 2025/11/16 18:39:31 by labia-fe         ###   ########.fr       */
+/*   Updated: 2025/11/25 01:57:30 by jorbarro         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,6 @@ static int	check_collision(t_data *data, double new_x, double new_y)
 //	RETURN VALUES: void
 void	move_forward(t_data *data)
 {
-	/* Apply forward acceleration to velocity */
 	data->player.vel_x += data->player.dir_x * MOVE_ACCEL;
 	data->player.vel_y += data->player.dir_y * MOVE_ACCEL;
 	return ;
@@ -42,7 +41,6 @@ void	move_forward(t_data *data)
 //	RETURN VALUES: void
 void	move_backward(t_data *data)
 {
-	/* Apply backward acceleration to velocity */
 	data->player.vel_x += -data->player.dir_x * MOVE_ACCEL;
 	data->player.vel_y += -data->player.dir_y * MOVE_ACCEL;
 	return ;
@@ -52,7 +50,6 @@ void	move_backward(t_data *data)
 //	RETURN VALUES: void
 void	move_left(t_data *data)
 {
-	/* Strafe left (perpendicular to direction) */
 	data->player.vel_x += data->player.dir_y * MOVE_ACCEL;
 	data->player.vel_y += -data->player.dir_x * MOVE_ACCEL;
 	return ;
@@ -62,7 +59,6 @@ void	move_left(t_data *data)
 //	RETURN VALUES: void
 void	move_right(t_data *data)
 {
-	/* Strafe right (perpendicular to direction) */
 	data->player.vel_x += -data->player.dir_y * MOVE_ACCEL;
 	data->player.vel_y += data->player.dir_x * MOVE_ACCEL;
 	return ;
@@ -71,10 +67,10 @@ void	move_right(t_data *data)
 //	Clamp velocity to MAX_SPEED
 static void	clamp_speed(t_data *data)
 {
-	double speed;
+	double	speed;
 
-	speed = sqrt(data->player.vel_x * data->player.vel_x
-			+ data->player.vel_y * data->player.vel_y);
+	speed = sqrt(data->player.vel_x * data->player.vel_x + data->player.vel_y
+			* data->player.vel_y);
 	if (speed > MAX_SPEED && speed > 0.0)
 	{
 		data->player.vel_x = (data->player.vel_x / speed) * MAX_SPEED;
@@ -82,13 +78,13 @@ static void	clamp_speed(t_data *data)
 	}
 }
 
-//	Apply friction (when no input) and integrate velocity into position with collision
+//	Apply friction (when no input) 
+//	and integrate velocity into position with collision
 void	update_player_physics(t_data *data)
 {
-	double new_x;
-	double new_y;
+	double	new_x;
+	double	new_y;
 
-	/* If no movement keys pressed, apply friction */
 	if (!data->keys.w && !data->keys.s && !data->keys.a && !data->keys.d)
 	{
 		data->player.vel_x *= FRICTION;
@@ -98,11 +94,7 @@ void	update_player_physics(t_data *data)
 		if (fabs(data->player.vel_y) < 0.0005)
 			data->player.vel_y = 0.0;
 	}
-
-	/* Clamp speed to maximum */
 	clamp_speed(data);
-
-	/* Integrate velocity per axis and perform collision checks */
 	new_x = data->player.pos_x + data->player.vel_x;
 	new_y = data->player.pos_y + data->player.vel_y;
 	if (check_collision(data, new_x, data->player.pos_y))
