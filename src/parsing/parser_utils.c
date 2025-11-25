@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/13 16:33:18 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/11/13 16:53:23 by labia-fe         ###   ########.fr       */
+/*   Updated: 2025/11/24 07:04:22 by jorbarro         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,8 @@ int	check_extension(const char *filename, const char *extension)
 	extension_len = ft_strlen(extension);
 	if (filename_len < extension_len)
 		return (0);
-	if (ft_strncmp(filename + filename_len - extension_len, extension, extension_len) == 0)
+	if (ft_strncmp(filename + filename_len - extension_len, extension,
+			extension_len) == 0)
 		return (1);
 	return (0);
 }
