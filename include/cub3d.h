@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 19:43:04 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/11/24 05:40:25 by jorbarro         ###   ########.fr       */
+/*   Updated: 2025/11/27 02:50:00 by jorbarro         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,6 +52,12 @@
 # define KART_FRAME_LEFT 1
 # define KART_FRAME_RIGHT 2
 # define KART_FRAMES 3
+
+//	Steering wheel frame constants
+# define WHEEL_FRAME_LEFT 0
+# define WHEEL_FRAME_STRAIGHT 1
+# define WHEEL_FRAME_RIGHT 2
+# define WHEEL_FRAMES 3
 
 //	Chroma key color
 
@@ -117,6 +123,20 @@ typedef struct s_kart
 	int pos_x;                     // Posición X en pantalla
 	int pos_y;                     // Posición Y en pantalla
 }					t_kart;
+
+typedef struct s_wheel
+{
+	void	*frames[WHEEL_FRAMES];
+	char	*frame_addr[WHEEL_FRAMES];
+	int		width;
+	int		height;
+	int		current_frame;
+	int		pos_x;
+	int		pos_y;
+	int		bpp;
+	int		line_len;
+	int		endian;
+}	t_wheel;
 
 typedef struct s_fyou
 {
@@ -259,6 +279,7 @@ typedef struct data
 	int				door_count; // número total de puertas
 	t_fyou			fyou;
 	t_kart			kart;
+	t_wheel			wheel;
 }					t_data;
 
 // SCREEN FUNCTIONS
@@ -297,6 +318,7 @@ int		check_extension(const char *filename, const char *extension);
 
 //	PLAYER MOVEMENT FUNCTIONS
 
+void	clamp_speed(t_data *data);
 void	move_left(t_data *data);
 void	move_right(t_data *data);
 void	move_forward(t_data *data);
@@ -318,6 +340,13 @@ int					load_kart_sprites(t_data *data);
 void				draw_kart_sprite(t_data *data);
 void				update_kart_frame(t_data *data);
 void				destroy_kart_sprites(t_data *data);
+
+//	STEERING WHEEL FUNCTIONS
+
+int		load_wheel_sprites(t_data *data);
+void	draw_wheel_sprite(t_data *data);
+void	update_wheel_frame(t_data *data);
+void	destroy_wheel_sprites(t_data *data);
 
 //	FYOU SPRITE FUNCTIONS
 int		load_fyou_sprite(t_data *data);

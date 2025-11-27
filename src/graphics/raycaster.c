@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/26 21:06:32 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/11/23 14:53:21 by jorbarro         ###   ########.fr       */
+/*   Updated: 2025/11/27 02:44:01 by jorbarro         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -156,6 +156,8 @@ static void	draw_textured_wall(t_data *data, int x)
 	int				tex_bpp_bytes;
 
 	texture = select_texture(data);
+	if (!texture)
+		return ;
 	tex_bpp_bytes = data->config.tex_bpp / 8;
 	calculate_wall_x(data);
 	calculate_tex_x(data);
