@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 19:43:04 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/11/24 05:40:25 by jorbarro         ###   ########.fr       */
+/*   Updated: 2025/11/27 15:25:27 by labia-fe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,7 @@
 
 # define H_RES 1920
 # define V_RES 1080
-# define W_NAME "joe"
+# define W_NAME "cub3d"
 
 // Game states
 
@@ -59,9 +59,9 @@
 
 //	Minimap constants
 
-# define H_MINIMAP 168
-# define V_MINIMAP 168
-# define MINIMAP_PIXEL 10
+# define H_MINIMAP 200
+# define V_MINIMAP 200
+# define MINIMAP_PIXEL 5
 # define MINIMAP_WHITE 0xFFFFFF
 # define MINIMAP_RED 0xFF0000
 # define MINIMAP_DARK_GREY 0x404040
@@ -69,9 +69,17 @@
 //	Movement and rotation constants
 
 # define MOVE_SPEED 0.03
-# define ROT_SPEED 0.01
+# define ROT_SPEED 0.015
 # define COLLISION_MARGIN 0.3
 # define MOUSE_SENSITITY 0.002
+
+//	Momentum / acceleration constants
+//	MOVE_ACCEL: amount of velocity added per frame while input is pressed
+//	FRICTION: multiplier applied to velocity when no input (0..1), lower = more drag
+//	MAX_SPEED: maximum player linear speed (world units per frame)
+# define MOVE_ACCEL 0.003
+# define FRICTION 0.98
+# define MAX_SPEED 0.25
 
 //	Sprite animation structure
 typedef struct s_texture_node
@@ -81,14 +89,6 @@ typedef struct s_texture_node
 	char					*addr;
 	struct s_texture_node	*next;
 }	t_texture_node;
-
-//	Momentum / acceleration constants
-//	MOVE_ACCEL: amount of velocity added per frame while input is pressed
-//	FRICTION: multiplier applied to velocity when no input (0..1), lower = more drag
-//	MAX_SPEED: maximum player linear speed (world units per frame)
-# define MOVE_ACCEL 0.003
-# define FRICTION 0.98
-# define MAX_SPEED 0.25
 
 //	Auxiliary struct for minimap calculations
 typedef struct minimap
@@ -101,35 +101,35 @@ typedef struct minimap
 
 typedef struct s_door
 {
-	int				x;	// Posicion en el mapa 
+	int				x;					// Posicion en el mapa 
 	int				y;
-	int				is_open; // 0 = cerrada, 1 = abierta
-	float			open_progress; // para animación (0.0 a 1.0)
+	int				is_open;			// 0 = cerrada, 1 = abierta
+	float			open_progress;		// para animación (0.0 a 1.0)
 }	t_door;
 
 typedef struct s_kart
 {
-	void *frames[KART_FRAMES];     // Array de imágenes (recto, izq, der)
-	char *frame_addr[KART_FRAMES]; // Direcciones de datos
-	int width;                     // Ancho de la imagen
-	int height;                    // Alto de la imagen
-	int current_frame;             // Frame actual a mostrar
-	int pos_x;                     // Posición X en pantalla
-	int pos_y;                     // Posición Y en pantalla
+	void			*frames[KART_FRAMES];		// Array de imágenes (recto, izq, der)
+	char			*frame_addr[KART_FRAMES];	// Direcciones de datos
+	int				width;						// Ancho de la imagen
+	int				height;						// Alto de la imagen
+	int				current_frame;				// Frame actual a mostrar
+	int				pos_x;						// Posición X en pantalla
+	int				pos_y;						// Posición Y en pantalla
 }					t_kart;
 
 typedef struct s_fyou
 {
-	void	*img;
-	char	*addr;
-	int		width;
-	int		height;
-	int		bpp;
-	int		line_len;
-	int		endian;
-	int		is_visible;
-	int		pos_x;
-	int		pos_y;
+	void			*img;
+	char			*addr;
+	int				width;
+	int				height;
+	int				bpp;
+	int				line_len;
+	int				endian;
+	int				is_visible;
+	int				pos_x;
+	int				pos_y;
 }	t_fyou;
 
 typedef struct s_raycast
@@ -232,6 +232,17 @@ typedef struct config
 	int				tex_endian;
 }					t_config;
 
+typedef struct s_printer
+{
+	void			*ascii[255];
+	void			*addr[255];
+	int				width;				// Ancho de la imagen
+	int				height;				// Alto de la imagen
+	int				ascii_bpp[255];
+	int				ascii_line_len[255];
+	int				ascii_endian[255];
+}					t_printer;
+
 typedef struct data
 {
 	void			*mlx;
@@ -255,9 +266,10 @@ typedef struct data
 	int				countdown;
 	double			countdown_timer;
 
-	t_door			*doors; // array dinámico de puertas
-	int				door_count; // número total de puertas
+	t_door			*doors;				// array dinámico de puertas
+	int				door_count;			// número total de puertas
 	t_fyou			fyou;
+	t_printer		printer;
 	t_kart			kart;
 }					t_data;
 
@@ -289,21 +301,21 @@ int					key_hook(int keycode, t_data *data);
 
 //	PARSE FUNCTIONS
 
-int		check_walls(t_data *data);
-int		get_map(t_data *data, char **file);
-int		flood_fill(t_data *data, int y, int x);
-int		validate_input(t_data *data, char *filename);
-int		check_extension(const char *filename, const char *extension);
+int					check_walls(t_data *data);
+int					get_map(t_data *data, char **file);
+int					flood_fill(t_data *data, int y, int x);
+int					validate_input(t_data *data, char *filename);
+int					check_extension(const char *filename, const char *extension);
 
 //	PLAYER MOVEMENT FUNCTIONS
 
-void	move_left(t_data *data);
-void	move_right(t_data *data);
-void	move_forward(t_data *data);
-void	move_backward(t_data *data);
-void	process_movement(t_data *data);
-void	update_player_physics(t_data *data);
-int		is_walkable(t_data *data, double x, double y);
+void				move_left(t_data *data);
+void				move_right(t_data *data);
+void				move_forward(t_data *data);
+void				move_backward(t_data *data);
+void				process_movement(t_data *data);
+void				update_player_physics(t_data *data);
+int					is_walkable(t_data *data, double x, double y);
 
 //	PLAYER ROTATION FUNCTIONS
 
@@ -320,10 +332,16 @@ void				update_kart_frame(t_data *data);
 void				destroy_kart_sprites(t_data *data);
 
 //	FYOU SPRITE FUNCTIONS
-int		load_fyou_sprite(t_data *data);
-void	draw_fyou_sprite(t_data *data);
-void	toggle_fyou_sprite(t_data *data);
-void	destroy_fyou_sprite(t_data *data);
+int					load_fyou_sprite(t_data *data);
+void				draw_fyou_sprite(t_data *data);
+void				toggle_fyou_sprite(t_data *data);
+void				destroy_fyou_sprite(t_data *data);
+
+//	PRINTER FUNCTIONS
+
+int					load_printer_textures(t_data *data);
+void				destroy_printer_textures(t_data *data);
+void				ft_countdown(t_data *data, int x, int y, const char *str);
 
 //	TEXTURE MANAGEMENT FUNCTIONS
 

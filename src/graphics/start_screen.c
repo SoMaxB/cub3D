@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   start_screen.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jorbarro <jorbarro@student.42madrid.com>   +#+  +:+       +#+        */
+/*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/11 04:23:00 by jorbarro          #+#    #+#             */
-/*   Updated: 2025/11/11 04:57:58 by jorbarro         ###   ########.fr       */
+/*   Updated: 2025/11/27 15:25:02 by labia-fe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -113,26 +113,15 @@ void	draw_countdown_screen(t_data *data)
 	int		center_x;
 	int		center_y;
 	char	*text;
-	int		color;
-	int		size;
 
-	center_x = H_RES / 2;
-	center_y = V_RES / 2;
+	center_x = H_RES / 2 - 100;
+	center_y = V_RES / 2 - 100;
 	if (data->countdown > 0)
 	{
 		text = ft_itoa(data->countdown);
-		color = 0xFFFF00;
+		ft_countdown(data, center_x, center_y - 50, text);
+		free(text);
 	}
 	else
-	{
-		text = ft_strdup("GO!");
-		color = 0x00FF00;
-	}
-	size = -1;
-	while (size++ < 3)
-	{
-		mlx_string_put(data->mlx, data->window, center_x - 20 + size,
-			center_y + size, color, text);
-	}
-	free(text);
+		ft_countdown(data, center_x, center_y - 50, "GO!");
 }

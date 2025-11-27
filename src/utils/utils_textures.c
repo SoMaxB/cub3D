@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 21:43:33 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/11/24 04:00:05 by jorbarro         ###   ########.fr       */
+/*   Updated: 2025/11/26 00:02:54 by labia-fe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -84,6 +84,7 @@ int	load_textures(t_data *data)
 		return (1);
 	data->config.tex_width = SPRITE_SIZE;
 	data->config.tex_height = SPRITE_SIZE;
+	load_printer_textures(data);
 	if (load_texture_list(data, data->config.no_textures) != 0)
 		return (destroy_textures(data), 1);
 	if (load_texture_list(data, data->config.so_textures) != 0)

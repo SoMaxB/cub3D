@@ -10,7 +10,7 @@ NC      := \033[0m
 NAME		=	cub3D
 
 CC			=	cc
-CFLAGS		=	-Wall -Wextra -Werror -I./include -I./minilibx-linux -I./src/libft -O3 #-fsanitize=address -g 
+CFLAGS		=	-Wall -Wextra -Werror -I./include -I./minilibx-linux -I./src/libft -O3 -fsanitize=address -g 
 LDFLAGS		=	-lm -L./minilibx-linux -lmlx -lXext -lX11 src/libft/libft.a
 
 SRC_DIR		=	src
@@ -30,6 +30,7 @@ SRCS		=	$(SRC_DIR)/main.c \
 				${SRC_DIR}/graphics/start_screen.c \
 				${SRC_DIR}/graphics/raycaster_utils.c \
 				${SRC_DIR}/utils/utils_1.c \
+				${SRC_DIR}/utils/ft_printer.c \
 				${SRC_DIR}/utils/texture_list.c \
 				${SRC_DIR}/utils/utils_textures.c \
 				${SRC_DIR}/player/mouse_move.c \
