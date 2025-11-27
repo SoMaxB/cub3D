@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/26 21:06:32 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/11/27 02:44:01 by jorbarro         ###   ########.fr       */
+/*   Updated: 2025/11/27 11:45:43 by jorbarro         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,19 +39,17 @@ static void	perform_dda(t_data *data)
 			data->rc.hit = 1;
 			break ;
 		}
-		
 		tile = data->map.grid[data->rc.map_y][data->rc.map_x];
-		
 		// Comprobar puertas primero
 		if (tile == 'D')
 		{
 			i = -1;
 			while (++i < data->door_count)
 			{
-				if (data->doors[i].x == data->rc.map_x 
+				if (data->doors[i].x == data->rc.map_x
 					&& data->doors[i].y == data->rc.map_y)
 				{
-					if (!data->doors[i].is_open)  // Puerta cerrada
+					if (!data->doors[i].is_open) // Puerta cerrada
 					{
 						data->rc.hit_door = 1;
 						data->rc.hit = 1;
@@ -100,8 +98,11 @@ static void	compute_distance_and_line(t_data *data)
 //	Apply distance-based shading and draw the vertical wall slice
 /*static void	shade_and_draw(t_data *data, int x)
 {
-	double	shade;
-	int		y;
+	double			shade;
+	int				y;
+	unsigned int	color;
+	int				tex_y;
+	int				y;
 
 	shade = 1.0 / (1.0 + data->rc.perp_wall_dist * 0.08);
 	if (shade < 0.0)
@@ -124,10 +125,9 @@ static void	compute_distance_and_line(t_data *data)
 		y++;
 	}
 }*/
-
 // Helper: perform per-pixel textured column draw
 static void	draw_texture_loop(t_data *data, char *texture, int tex_bpp_bytes,
-	char *dst)
+		char *dst)
 {
 	unsigned int	color;
 	int				tex_y;
@@ -138,8 +138,8 @@ static void	draw_texture_loop(t_data *data, char *texture, int tex_bpp_bytes,
 	{
 		tex_y = (int)data->rc.tex_pos & (SPRITE_SIZE - 1);
 		data->rc.tex_pos += data->rc.step;
-		color = *(unsigned int *)(texture + tex_y
-				* data->config.tex_line_len + data->rc.tex_x * tex_bpp_bytes);
+		color = *(unsigned int *)(texture + tex_y * data->config.tex_line_len
+				+ data->rc.tex_x * tex_bpp_bytes);
 		if (data->rc.side == 1)
 			color = (color >> 1) & 0x7F7F7F;
 		*(unsigned int *)dst = color;
@@ -151,9 +151,9 @@ static void	draw_texture_loop(t_data *data, char *texture, int tex_bpp_bytes,
 // Draw textured vertical wall slice (prepares values and delegates loop)
 static void	draw_textured_wall(t_data *data, int x)
 {
-	char			*texture;
-	char			*dst;
-	int				tex_bpp_bytes;
+	char	*texture;
+	char	*dst;
+	int		tex_bpp_bytes;
 
 	texture = select_texture(data);
 	if (!texture)
@@ -162,10 +162,10 @@ static void	draw_textured_wall(t_data *data, int x)
 	calculate_wall_x(data);
 	calculate_tex_x(data);
 	data->rc.step = (double)SPRITE_SIZE / data->rc.line_height;
-	data->rc.tex_pos = (data->rc.draw_start
-			- V_RES / 2 + data->rc.line_height / 2) * data->rc.step;
-	dst = data->addr + (data->rc.draw_start
-			* data->line_length + x * (data->bits_per_pixel / 8));
+	data->rc.tex_pos = (data->rc.draw_start - V_RES / 2 + data->rc.line_height
+			/ 2) * data->rc.step;
+	dst = data->addr + (data->rc.draw_start * data->line_length + x
+			* (data->bits_per_pixel / 8));
 	draw_texture_loop(data, texture, tex_bpp_bytes, dst);
 }
 
