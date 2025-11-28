@@ -26,7 +26,6 @@ SRCS		=	$(SRC_DIR)/main.c \
 				${SRC_DIR}/graphics/minimap.c \
 				${SRC_DIR}/graphics/raycaster.c \
 				${SRC_DIR}/graphics/draw_image.c \
-				${SRC_DIR}/graphics/kart_sprite.c \
 				${SRC_DIR}/graphics/start_screen.c \
 				${SRC_DIR}/graphics/raycaster_utils.c \
 				${SRC_DIR}/utils/utils_1.c \

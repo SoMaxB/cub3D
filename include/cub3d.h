@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 19:43:04 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/11/27 15:25:27 by labia-fe         ###   ########.fr       */
+/*   Updated: 2025/11/28 21:14:09 by labia-fe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,12 +46,12 @@
 # define STATE_COUNTDOWN 1
 # define STATE_PLAYING 2
 
-//	Kart sprite framestruct
+//	Steering wheel frame constants
 
-# define KART_FRAME_STRAIGHT 0
-# define KART_FRAME_LEFT 1
-# define KART_FRAME_RIGHT 2
-# define KART_FRAMES 3
+# define WHEEL_FRAME_LEFT 0
+# define WHEEL_FRAME_STRAIGHT 1
+# define WHEEL_FRAME_RIGHT 2
+# define WHEEL_FRAMES 3
 
 //	Chroma key color
 
@@ -106,17 +106,6 @@ typedef struct s_door
 	int				is_open;			// 0 = cerrada, 1 = abierta
 	float			open_progress;		// para animación (0.0 a 1.0)
 }	t_door;
-
-typedef struct s_kart
-{
-	void			*frames[KART_FRAMES];		// Array de imágenes (recto, izq, der)
-	char			*frame_addr[KART_FRAMES];	// Direcciones de datos
-	int				width;						// Ancho de la imagen
-	int				height;						// Alto de la imagen
-	int				current_frame;				// Frame actual a mostrar
-	int				pos_x;						// Posición X en pantalla
-	int				pos_y;						// Posición Y en pantalla
-}					t_kart;
 
 typedef struct s_fyou
 {
@@ -270,7 +259,6 @@ typedef struct data
 	int				door_count;			// número total de puertas
 	t_fyou			fyou;
 	t_printer		printer;
-	t_kart			kart;
 }					t_data;
 
 // SCREEN FUNCTIONS

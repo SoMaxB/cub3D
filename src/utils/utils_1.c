@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/16 15:05:46 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/11/28 20:56:12 by labia-fe         ###   ########.fr       */
+/*   Updated: 2025/11/28 21:14:39 by labia-fe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,6 @@ int	close_protocol(t_data *data)
 		return (0);
 	if (data->mlx)
 		mlx_loop_end(data->mlx);
-	destroy_kart_sprites(data);
 	destroy_fyou_sprite(data);
 	destroy_textures(data);
 	if (data->img)
