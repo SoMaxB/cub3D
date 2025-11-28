@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   steering_wheel.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jorbarro <jorbarro@student.42madrid.com>   +#+  +:+       +#+        */
+/*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/27 00:00:00 by jorbarro          #+#    #+#             */
-/*   Updated: 2025/11/27 11:28:00 by jorbarro         ###   ########.fr       */
+/*   Updated: 2025/11/28 21:23:31 by labia-fe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 

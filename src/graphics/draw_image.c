@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/15 00:34:01 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/11/28 10:42:18 by jorbarro         ###   ########.fr       */
+/*   Updated: 2025/11/28 21:22:39 by labia-fe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,14 +60,10 @@ void	draw_image(t_data *data)
 		}
 		j++;
 	}
-	if (data->game_state == STATE_PLAYING)
-	{
-		render_frame(data);
-		draw_minimap(data);
-		//draw_kart_sprite(data);
-		draw_wheel_sprite(data);
-		draw_fyou_sprite(data);
-	}
+	render_frame(data);
+	draw_minimap(data);
+	draw_wheel_sprite(data);
+	draw_fyou_sprite(data);
 	mlx_put_image_to_window(data->mlx, data->window, data->img, 0, 0);
 }
 
@@ -117,8 +113,7 @@ int	draw_loop(t_data *data)
 		draw_image(data);
 	}
 	fps++;
-	if (data->game_state == STATE_PLAYING
-		&& cur.tv_sec > data->start_time.tv_sec)
+	if (data->game_state == STATE_PLAYING && cur.tv_sec > data->start_time.tv_sec)
 	{
 		free(data->fps_count);
 		data->start_time.tv_sec = cur.tv_sec;

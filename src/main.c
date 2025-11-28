@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 19:48:03 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/11/28 10:41:57 by jorbarro         ###   ########.fr       */
+/*   Updated: 2025/11/28 21:21:54 by labia-fe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,8 +33,8 @@ int	key_press(int keycode, t_data *data)
 		return (0);
 	}
 	// Solo permitir movimiento cuando estamos jugando
-	//if (data->game_state != STATE_PLAYING)
-	//	return (0);
+	if (data->game_state != STATE_PLAYING)
+		return (0);
 	else if (keycode == XK_w || keycode == XK_W)
 		data->keys.w = 1;
 	else if (keycode == XK_s || keycode == XK_S)
@@ -70,7 +70,7 @@ int	key_release(int keycode, t_data *data)
 	else if (keycode == XK_e || keycode == XK_E)
 	{
 		data->keys.e = 0;
-		interact_with_door(data); // Activar al soltar la tecla
+		interact_with_door(data);  // Activar al soltar la tecla
 	}
 	return (0);
 }
