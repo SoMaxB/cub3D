@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 19:43:04 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/11/28 21:14:09 by labia-fe         ###   ########.fr       */
+/*   Updated: 2025/11/28 21:21:35 by labia-fe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -106,6 +106,20 @@ typedef struct s_door
 	int				is_open;			// 0 = cerrada, 1 = abierta
 	float			open_progress;		// para animación (0.0 a 1.0)
 }	t_door;
+
+typedef struct s_wheel
+{
+	void					*frames[WHEEL_FRAMES];
+	char					*frame_addr[WHEEL_FRAMES];
+	int						width;
+	int						height;
+	int						current_frame;
+	int						pos_x;
+	int						pos_y;
+	int						bpp;
+	int						line_len;
+	int						endian;
+}							t_wheel;
 
 typedef struct s_fyou
 {
@@ -258,6 +272,7 @@ typedef struct data
 	t_door			*doors;				// array dinámico de puertas
 	int				door_count;			// número total de puertas
 	t_fyou			fyou;
+	t_wheel			wheel;
 	t_printer		printer;
 }					t_data;
 
@@ -312,12 +327,12 @@ void				rotate_right(t_data *data);
 void				rotate_player(t_data *data, double angle);
 int					mouse_move(int x, int y, t_data *data);
 
-//	KART SPRITE FUNCTIONS
+//	STEERING WHEEL FUNCTIONS
 
-int					load_kart_sprites(t_data *data);
-void				draw_kart_sprite(t_data *data);
-void				update_kart_frame(t_data *data);
-void				destroy_kart_sprites(t_data *data);
+int					load_wheel_sprites(t_data *data);
+void				draw_wheel_sprite(t_data *data);
+void				update_wheel_frame(t_data *data);
+void				destroy_wheel_sprites(t_data *data);
 
 //	FYOU SPRITE FUNCTIONS
 int					load_fyou_sprite(t_data *data);

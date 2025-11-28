@@ -19,15 +19,17 @@ OBJ_DIR		=	obj
 SRCS		=	$(SRC_DIR)/main.c \
 				${SRC_DIR}/parsing/parser.c \
 				${SRC_DIR}/parsing/parser_map.c \
-				${SRC_DIR}/parsing/parser_utils.c \
 				${SRC_DIR}/parsing/flood_fill.c \
+				${SRC_DIR}/parsing/parser_utils.c \
 				${SRC_DIR}/graphics/fyou.c \
-				${SRC_DIR}/graphics/textures.c \
 				${SRC_DIR}/graphics/minimap.c \
+				${SRC_DIR}/graphics/textures.c \
 				${SRC_DIR}/graphics/raycaster.c \
 				${SRC_DIR}/graphics/draw_image.c \
 				${SRC_DIR}/graphics/start_screen.c \
+				${SRC_DIR}/graphics/steering_wheel.c \
 				${SRC_DIR}/graphics/raycaster_utils.c \
+				${SRC_DIR}/graphics/steering_wheel_help.c \
 				${SRC_DIR}/utils/utils_1.c \
 				${SRC_DIR}/utils/ft_printer.c \
 				${SRC_DIR}/utils/texture_list.c \
