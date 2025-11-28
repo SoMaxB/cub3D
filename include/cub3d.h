@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 19:43:04 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/11/28 21:21:35 by labia-fe         ###   ########.fr       */
+/*   Updated: 2025/11/29 00:07:23 by jorbarro         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -251,6 +251,7 @@ typedef struct data
 	void			*mlx;
 	void			*window;
 
+	void			*start_screen_img;
 	void			*img;
 	char			*addr;
 	int				bits_per_pixel;
