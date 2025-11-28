@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/16 15:44:56 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/11/28 11:02:12 by jorbarro         ###   ########.fr       */
+/*   Updated: 2025/11/23 13:41:46 by jorbarro         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,8 +30,7 @@ static int	validate_map_chars(char **map)
 				&& map[i][j] != 'S' && map[i][j] != 'E' && map[i][j] != 'W'
 				&& map[i][j] != 'D' && map[i][j] != ' ')
 			{
-				printf("DEBUG: Invalid char '%c' (ASCII %d) at pos [%d][%d]\n",
-					map[i][j], map[i][j], i, j);
+				printf("DEBUG: Invalid char '%c' (ASCII %d) at pos [%d][%d]\n", map[i][j], map[i][j], i, j);
 				return (ft_putstr_fd("Error\n", 2), 1);
 			}
 			j++;
@@ -175,14 +174,14 @@ int	get_map(t_data *data, char **file)
 		return (ft_putstr_fd("⚠️ Map walls\n", 2), 1);
 	if (flood_fill(data, data->player.y, data->player.x) != 0)
 		return (ft_putstr_fd("⚠️ Flood Fill\n", 2), 1);
-	if (init_doors(data) != 0)
+	if (init_doors(data) != 0)  // ← NUEVO: inicializar puertas
 		return (1);
 	if (data->door_count > 0 && !data->config.door_textures)
 	{
 		ft_putstr_fd("Error\nMap has doors but no DO texture defined\n", 2);
 		return (1);
 	}
-	if (data->door_count > 0)
+	if (data->door_count > 0)   // ← NUEVO: mensaje informativo
 	{
 		ft_putstr_fd("✅ Doors detected: ", 1);
 		ft_putnbr_fd(data->door_count, 1);
@@ -191,3 +190,4 @@ int	get_map(t_data *data, char **file)
 	ft_putstr_fd("✅ Map is good 👍\n", 1);
 	return (0);
 }
+

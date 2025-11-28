@@ -10,7 +10,7 @@ NC      := \033[0m
 NAME		=	cub3D
 
 CC			=	cc
-CFLAGS		=	-Wall -Wextra -Werror -I./include -I./minilibx-linux -I./src/libft -g #-O3 #-fsanitize=address -g 
+CFLAGS		=	-Wall -Wextra -Werror -I./include -I./minilibx-linux -I./src/libft -O3 #-fsanitize=address -g 
 LDFLAGS		=	-lm -L./minilibx-linux -lmlx -lXext -lX11 src/libft/libft.a
 
 SRC_DIR		=	src
@@ -19,23 +19,22 @@ OBJ_DIR		=	obj
 SRCS		=	$(SRC_DIR)/main.c \
 				${SRC_DIR}/parsing/parser.c \
 				${SRC_DIR}/parsing/parser_map.c \
-				${SRC_DIR}/parsing/parser_utils.c \
 				${SRC_DIR}/parsing/flood_fill.c \
+				${SRC_DIR}/parsing/parser_utils.c \
 				${SRC_DIR}/graphics/fyou.c \
-				${SRC_DIR}/graphics/fyou_help.c \
-				${SRC_DIR}/graphics/textures.c \
 				${SRC_DIR}/graphics/minimap.c \
+				${SRC_DIR}/graphics/textures.c \
 				${SRC_DIR}/graphics/raycaster.c \
 				${SRC_DIR}/graphics/draw_image.c \
 				${SRC_DIR}/graphics/start_screen.c \
-				${SRC_DIR}/graphics/raycaster_utils.c \
 				${SRC_DIR}/graphics/steering_wheel.c \
+				${SRC_DIR}/graphics/raycaster_utils.c \
 				${SRC_DIR}/graphics/steering_wheel_help.c \
 				${SRC_DIR}/utils/utils_1.c \
+				${SRC_DIR}/utils/ft_printer.c \
 				${SRC_DIR}/utils/texture_list.c \
 				${SRC_DIR}/utils/utils_textures.c \
 				${SRC_DIR}/player/mouse_move.c \
-				${SRC_DIR}/player/player_physics.c \
 				${SRC_DIR}/player/player_movement.c \
 				${SRC_DIR}/player/player_rotation.c \
 				${SRC_DIR}/player/door_interaction.c \
