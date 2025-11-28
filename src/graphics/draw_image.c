@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/15 00:34:01 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/11/27 02:56:34 by jorbarro         ###   ########.fr       */
+/*   Updated: 2025/11/28 10:42:18 by jorbarro         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -114,7 +114,6 @@ int	draw_loop(t_data *data)
 			update_animation(data);
 		}
 		update_wheel_frame(data);
-		update_kart_frame(data);
 		draw_image(data);
 	}
 	fps++;

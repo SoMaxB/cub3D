@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/16 15:44:56 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/11/27 11:39:07 by jorbarro         ###   ########.fr       */
+/*   Updated: 2025/11/28 11:02:12 by jorbarro         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -175,14 +175,14 @@ int	get_map(t_data *data, char **file)
 		return (ft_putstr_fd("⚠️ Map walls\n", 2), 1);
 	if (flood_fill(data, data->player.y, data->player.x) != 0)
 		return (ft_putstr_fd("⚠️ Flood Fill\n", 2), 1);
-	if (init_doors(data) != 0) // ← NUEVO: inicializar puertas
+	if (init_doors(data) != 0)
 		return (1);
 	if (data->door_count > 0 && !data->config.door_textures)
 	{
 		ft_putstr_fd("Error\nMap has doors but no DO texture defined\n", 2);
 		return (1);
 	}
-	if (data->door_count > 0) // ← NUEVO: mensaje informativo
+	if (data->door_count > 0)
 	{
 		ft_putstr_fd("✅ Doors detected: ", 1);
 		ft_putnbr_fd(data->door_count, 1);

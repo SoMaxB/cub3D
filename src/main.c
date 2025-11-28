@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 19:48:03 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/11/27 11:46:31 by jorbarro         ###   ########.fr       */
+/*   Updated: 2025/11/28 10:41:57 by jorbarro         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -101,8 +101,6 @@ int	init_mlx(t_data *data)
 	if (!data->mlx)
 		return (ft_putstr_fd("Error\nMLX initialization failed\n", 2), 1);
 	if (load_textures(data) != 0)
-		return (close_protocol(data), 1);
-	if (load_kart_sprites(data) != 0)
 		return (close_protocol(data), 1);
 	if (load_wheel_sprites(data) != 0)
 		return (close_protocol(data), 1);
