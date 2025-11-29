@@ -25,6 +25,7 @@ SRCS		=	$(SRC_DIR)/main.c \
 				${SRC_DIR}/graphics/minimap.c \
 				${SRC_DIR}/graphics/textures.c \
 				${SRC_DIR}/graphics/raycaster.c \
+				${SRC_DIR}/graphics/fyou_utils.c \
 				${SRC_DIR}/graphics/draw_image.c \
 				${SRC_DIR}/graphics/start_screen.c \
 				${SRC_DIR}/graphics/steering_wheel.c \
