@@ -6,11 +6,40 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 21:43:33 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/11/29 20:05:04 by jorbarro         ###   ########.fr       */
+/*   Updated: 2025/11/30 18:20:44 by labia-fe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../include/cub3d.h"
+
+//	A really fancy way of freeing all the printer files
+static void	free_printer_textures(t_data *data)
+{
+	int    i;
+	int    printer_count;
+	int    counter_count;
+
+	if (!data)
+		return ;
+	printer_count = (int)(sizeof(data->printer.ascii)
+			/ sizeof(data->printer.ascii[0]));
+	i = 0;
+	while (i < printer_count)
+	{
+		if (data->printer.ascii[i])
+			mlx_destroy_image(data->mlx, data->printer.ascii[i]);
+		i++;
+	}
+	counter_count = (int)(sizeof(data->counter.ascii)
+			/ sizeof(data->counter.ascii[0]));
+	i = 0;
+	while (i < counter_count)
+	{
+		if (data->counter.ascii[i])
+			mlx_destroy_image(data->mlx, data->counter.ascii[i]);
+		i++;
+	}
+}
 
 //	Destroys all loaded texture lists
 //	RETURN VALUES: void
@@ -18,6 +47,7 @@ void	destroy_textures(t_data *data)
 {
 	if (!data)
 		return ;
+	free_printer_textures(data);
 	if (data->config.no_textures)
 		free_texture_list(data->mlx, data->config.no_textures);
 	if (data->config.so_textures)
@@ -84,7 +114,10 @@ int	load_textures(t_data *data)
 		return (1);
 	data->config.tex_width = SPRITE_SIZE;
 	data->config.tex_height = SPRITE_SIZE;
-	load_printer_textures(data);
+	if (load_printer_textures(data) != 0)
+		return (destroy_textures(data), 1);
+	if (load_counter_textures(data) != 0)
+		return (destroy_textures(data), 1);
 	if (load_texture_list(data, data->config.no_textures) != 0)
 		return (destroy_textures(data), 1);
 	if (load_texture_list(data, data->config.so_textures) != 0)

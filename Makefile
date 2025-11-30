@@ -33,7 +33,9 @@ SRCS		=	$(SRC_DIR)/main.c \
 				${SRC_DIR}/graphics/steering_wheel_help.c \
 				${SRC_DIR}/utils/utils_1.c \
 				${SRC_DIR}/utils/ft_printer.c \
+				${SRC_DIR}/utils/ft_counter.c \
 				${SRC_DIR}/utils/texture_list.c \
+				${SRC_DIR}/utils/utils_counters.c \
 				${SRC_DIR}/utils/utils_textures.c \
 				${SRC_DIR}/utils/utils_textures_2.c \
 				${SRC_DIR}/player/mouse_move.c \

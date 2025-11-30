@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 19:43:04 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/11/29 00:07:23 by jorbarro         ###   ########.fr       */
+/*   Updated: 2025/11/30 17:54:03 by labia-fe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -246,6 +246,17 @@ typedef struct s_printer
 	int				ascii_endian[255];
 }					t_printer;
 
+typedef struct s_counter
+{
+	void			*ascii[11];
+	void			*addr[11];
+	int				width;				// Ancho de la imagen
+	int				height;				// Alto de la imagen
+	int				ascii_bpp[11];
+	int				ascii_line_len[11];
+	int				ascii_endian[11];
+}					t_counter;
+
 typedef struct data
 {
 	void			*mlx;
@@ -274,10 +285,12 @@ typedef struct data
 	int				door_count;			// número total de puertas
 	t_fyou			fyou;
 	t_wheel			wheel;
-	t_printer		printer;
+	t_printer		printer;			// Estructura para el 3,2,1...
+	t_counter		counter;			// Estructura para el velocímetro
 }					t_data;
 
-// SCREEN FUNCTIONS
+//	SCREEN FUNCTIONS
+
 void				draw_start_screen(t_data *data);
 void				draw_countdown_screen(t_data *data);
 
@@ -313,6 +326,7 @@ int					check_extension(const char *filename, const char *extension);
 
 //	PLAYER MOVEMENT FUNCTIONS
 
+int					get_speed(t_data *data);
 void				move_left(t_data *data);
 void				move_right(t_data *data);
 void				move_forward(t_data *data);
@@ -325,8 +339,8 @@ int					is_walkable(t_data *data, double x, double y);
 
 void				rotate_left(t_data *data);
 void				rotate_right(t_data *data);
-void				rotate_player(t_data *data, double angle);
 int					mouse_move(int x, int y, t_data *data);
+void				rotate_player(t_data *data, double angle);
 
 //	STEERING WHEEL FUNCTIONS
 
@@ -341,10 +355,12 @@ void				draw_fyou_sprite(t_data *data);
 void				toggle_fyou_sprite(t_data *data);
 void				destroy_fyou_sprite(t_data *data);
 
-//	PRINTER FUNCTIONS
+//	PRINTER FUNCTIONS (3,2,1,GO! and velocimeter)
 
+int					load_counter_textures(t_data *data);
 int					load_printer_textures(t_data *data);
-void				destroy_printer_textures(t_data *data);
+unsigned int		read_pixel_color(char *pixel, int bpp_bytes);
+void				ft_counter(t_data *data, int x, int y, int n);
 void				ft_countdown(t_data *data, int x, int y, const char *str);
 
 //	TEXTURE MANAGEMENT FUNCTIONS
@@ -356,9 +372,9 @@ void				update_animation(t_data *data);
 //	TEXTURE LIST FUNCTIONS (nuevas para animaciones)
 
 t_texture_node		*create_texture_node(char *path);
-int					add_texture_to_list(t_texture_node **list, char *path);
 void				free_texture_list(void *mlx, t_texture_node *list);
 int					load_texture_list(t_data *data, t_texture_node *list);
+int					add_texture_to_list(t_texture_node **list, char *path);
 
 // DOOR INTERACTION
 void				interact_with_door(t_data *data);
