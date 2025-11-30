@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 21:43:33 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/11/30 18:20:44 by labia-fe         ###   ########.fr       */
+/*   Updated: 2025/11/30 18:31:12 by labia-fe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,12 +41,28 @@ static void	free_printer_textures(t_data *data)
 	}
 }
 
+static void	free_wheel_sprites(t_data *data)
+{
+	int	i;
+
+	if (!data)
+		return ;
+	i = 0;
+	while (i < WHEEL_FRAMES)
+	{
+		if (data->wheel.frames[i])
+			mlx_destroy_image(data->mlx, data->wheel.frames[i]);
+		i++;
+	}
+}
+
 //	Destroys all loaded texture lists
 //	RETURN VALUES: void
 void	destroy_textures(t_data *data)
 {
 	if (!data)
 		return ;
+	free_wheel_sprites(data);
 	free_printer_textures(data);
 	if (data->config.no_textures)
 		free_texture_list(data->mlx, data->config.no_textures);
