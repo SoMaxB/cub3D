@@ -6,21 +6,21 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 19:48:03 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/11/30 22:28:39 by labia-fe         ###   ########.fr       */
+/*   Updated: 2025/11/30 23:10:05 by labia-fe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/cub3d.h"
 
 //	Handles key press events - marks the key as pressed
-static void	key_press(int keycode, t_data *data)
+int	key_press(int keycode, t_data *data)
 {
 	if (keycode == XK_Escape)
 		close_protocol(data);
 	if (keycode == XK_f || keycode == XK_F)
 	{
 		toggle_fyou_sprite(data);
-		return ;
+		return (0);
 	}
 	if (data->game_state == STATE_START_SCREEN)
 	{
@@ -30,11 +30,12 @@ static void	key_press(int keycode, t_data *data)
 			data->countdown = 3;
 			data->countdown_timer = 1.0;
 		}
-		return ;
+		return (0);
 	}
 	if (data->game_state != STATE_PLAYING)
-		return ;
+		return (0);
 	movement_keys(data, keycode);
+	return (0);
 }
 
 //	Handles key release events - marks the key as released
