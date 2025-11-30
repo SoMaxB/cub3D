@@ -6,11 +6,29 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/29 06:35:43 by jorbarro          #+#    #+#             */
-/*   Updated: 2025/11/25 01:57:30 by jorbarro         ###   ########.fr       */
+/*   Updated: 2025/11/30 18:51:50 by labia-fe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../include/cub3d.h"
+
+void	movement_keys(t_data *data, int keycode)
+{
+	if (keycode == XK_w || keycode == XK_W)
+		data->keys.w = 1;
+	else if (keycode == XK_s || keycode == XK_S)
+		data->keys.s = 1;
+	else if (keycode == XK_a || keycode == XK_A)
+		data->keys.a = 1;
+	else if (keycode == XK_d || keycode == XK_D)
+		data->keys.d = 1;
+	else if (keycode == XK_Left)
+		data->keys.left = 1;
+	else if (keycode == XK_Right)
+		data->keys.right = 1;
+	else if (keycode == XK_e || keycode == XK_E)
+		data->keys.e = 1;
+}
 
 //	Checks collision in all four corners around the player
 //	This prevents the player from getting stuck in walls
@@ -26,42 +44,6 @@ static int	check_collision(t_data *data, double new_x, double new_y)
 	if (!is_walkable(data, new_x - COLLISION_MARGIN, new_y - COLLISION_MARGIN))
 		return (0);
 	return (1);
-}
-
-//	Moves player forward (W key)
-//	RETURN VALUES: void
-void	move_forward(t_data *data)
-{
-	data->player.vel_x += data->player.dir_x * MOVE_ACCEL;
-	data->player.vel_y += data->player.dir_y * MOVE_ACCEL;
-	return ;
-}
-
-//	Moves player backward (S key)
-//	RETURN VALUES: void
-void	move_backward(t_data *data)
-{
-	data->player.vel_x += -data->player.dir_x * MOVE_ACCEL;
-	data->player.vel_y += -data->player.dir_y * MOVE_ACCEL;
-	return ;
-}
-
-//	Moves player left (A key - strafe)
-//	RETURN VALUES: void
-void	move_left(t_data *data)
-{
-	data->player.vel_x += data->player.dir_y * MOVE_ACCEL;
-	data->player.vel_y += -data->player.dir_x * MOVE_ACCEL;
-	return ;
-}
-
-//	Moves player right (D key - strafe)
-//	RETURN VALUES: void
-void	move_right(t_data *data)
-{
-	data->player.vel_x += -data->player.dir_y * MOVE_ACCEL;
-	data->player.vel_y += data->player.dir_x * MOVE_ACCEL;
-	return ;
 }
 
 //	Clamp velocity to MAX_SPEED

@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 19:43:04 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/11/30 17:54:03 by labia-fe         ###   ########.fr       */
+/*   Updated: 2025/11/30 20:13:08 by labia-fe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -289,7 +289,7 @@ typedef struct data
 	t_counter		counter;			// Estructura para el velocímetro
 }					t_data;
 
-//	SCREEN FUNCTIONS
+//	GAME START FUNCTIONS
 
 void				draw_start_screen(t_data *data);
 void				draw_countdown_screen(t_data *data);
@@ -333,6 +333,7 @@ void				move_forward(t_data *data);
 void				move_backward(t_data *data);
 void				process_movement(t_data *data);
 void				update_player_physics(t_data *data);
+void				movement_keys(t_data *data, int keycode);
 int					is_walkable(t_data *data, double x, double y);
 
 //	PLAYER ROTATION FUNCTIONS
@@ -350,17 +351,19 @@ void				update_wheel_frame(t_data *data);
 void				destroy_wheel_sprites(t_data *data);
 
 //	FYOU SPRITE FUNCTIONS
+
 int					load_fyou_sprite(t_data *data);
 void				draw_fyou_sprite(t_data *data);
 void				toggle_fyou_sprite(t_data *data);
 void				destroy_fyou_sprite(t_data *data);
 
-//	PRINTER FUNCTIONS (3,2,1,GO! and velocimeter)
+//	PRINTER FUNCTIONS (3,2,1,GO! and speedometer)
 
 int					load_counter_textures(t_data *data);
 int					load_printer_textures(t_data *data);
 unsigned int		read_pixel_color(char *pixel, int bpp_bytes);
 void				ft_counter(t_data *data, int x, int y, int n);
+int					loading_printer(t_data *data, int i, int *w, int *h);
 void				ft_countdown(t_data *data, int x, int y, const char *str);
 
 //	TEXTURE MANAGEMENT FUNCTIONS
@@ -368,8 +371,11 @@ void				ft_countdown(t_data *data, int x, int y, const char *str);
 int					load_textures(t_data *data);
 void				destroy_textures(t_data *data);
 void				update_animation(t_data *data);
+int					format_color_value(char *line);
+void				print_texture_info(t_data *data);
+int					get_textures(t_config *config, char *line);
 
-//	TEXTURE LIST FUNCTIONS (nuevas para animaciones)
+//	TEXTURE LIST FUNCTIONS (for animated textures)
 
 t_texture_node		*create_texture_node(char *path);
 void				free_texture_list(void *mlx, t_texture_node *list);
@@ -377,9 +383,11 @@ int					load_texture_list(t_data *data, t_texture_node *list);
 int					add_texture_to_list(t_texture_node **list, char *path);
 
 // DOOR INTERACTION
+
+int					init_doors(t_data *data);
 void				interact_with_door(t_data *data);
 
-//	MANAGEMENT FUNCTIONS
+//	GENERAL MANAGEMENT FUNCTIONS
 
 void				free_mtrx(char **mtrx);
 void				init_data(t_data *data);
