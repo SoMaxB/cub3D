@@ -25,6 +25,7 @@ SRCS		=	$(SRC_DIR)/main.c \
 				${SRC_DIR}/graphics/minimap.c \
 				${SRC_DIR}/graphics/textures.c \
 				${SRC_DIR}/graphics/raycaster.c \
+				${SRC_DIR}/graphics/fyou_utils.c \
 				${SRC_DIR}/graphics/draw_image.c \
 				${SRC_DIR}/graphics/start_screen.c \
 				${SRC_DIR}/graphics/steering_wheel.c \
@@ -34,6 +35,7 @@ SRCS		=	$(SRC_DIR)/main.c \
 				${SRC_DIR}/utils/ft_printer.c \
 				${SRC_DIR}/utils/texture_list.c \
 				${SRC_DIR}/utils/utils_textures.c \
+				${SRC_DIR}/utils/utils_textures_2.c \
 				${SRC_DIR}/player/mouse_move.c \
 				${SRC_DIR}/player/player_movement.c \
 				${SRC_DIR}/player/player_rotation.c \

@@ -6,7 +6,7 @@
 /*   By: jorbarro <jorbarro@student.42madrid.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/24 05:39:28 by jorbarro          #+#    #+#             */
-/*   Updated: 2025/11/24 05:56:39 by jorbarro         ###   ########.fr       */
+/*   Updated: 2025/11/29 19:42:56 by jorbarro         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,50 +55,50 @@ static int	get_fyou_pixel(t_data *data, int x, int y)
 	return (color);
 }
 
-//	Draw the fyou sprite with chroma key transparency
-void	draw_fyou_sprite(t_data *data)
+//	Check if pixel should be drawn (not chroma key and within bounds)
+//	RETURN VALUES: 1 if should draw, 0 otherwise
+static int	should_draw_pixel(int color, int screen_x, int screen_y)
+{
+	if (color == CHROMA_KEY || (color & 0x00FFFFFF) == CHROMA_KEY)
+		return (0);
+	if (screen_x < 0 || screen_x >= H_RES)
+		return (0);
+	if (screen_y < 0 || screen_y >= V_RES)
+		return (0);
+	return (1);
+}
+
+//	Draw a single row of the fyou sprite
+static void	draw_fyou_row(t_data *data, int y)
 {
 	int	x;
-	int	y;
 	int	screen_x;
 	int	screen_y;
 	int	color;
+
+	x = 0;
+	while (x < data->fyou.width)
+	{
+		color = get_fyou_pixel(data, x, y);
+		screen_x = data->fyou.pos_x + x;
+		screen_y = data->fyou.pos_y + y;
+		if (should_draw_pixel(color, screen_x, screen_y))
+			draw_pixel(data, screen_x, screen_y, color);
+		x++;
+	}
+}
+
+//	Draw the fyou sprite with chroma key transparency
+void	draw_fyou_sprite(t_data *data)
+{
+	int	y;
 
 	if (!data->fyou.is_visible || !data->fyou.img)
 		return ;
 	y = 0;
 	while (y < data->fyou.height)
 	{
-		x = 0;
-		while (x < data->fyou.width)
-		{
-			color = get_fyou_pixel(data, x, y);
-			if (color != CHROMA_KEY && (color & 0x00FFFFFF) != CHROMA_KEY)
-			{
-				screen_x = data->fyou.pos_x + x;
-				screen_y = data->fyou.pos_y + y;
-				if (screen_x >= 0 && screen_x < H_RES
-					&& screen_y >= 0 && screen_y < V_RES)
-					draw_pixel(data, screen_x, screen_y, color);
-			}
-			x++;
-		}
+		draw_fyou_row(data, y);
 		y++;
-	}
-}
-
-//	Toggle fyou sprite visibility
-void	toggle_fyou_sprite(t_data *data)
-{
-	data->fyou.is_visible = !data->fyou.is_visible;
-}
-
-//	Destroy fyou sprite
-void	destroy_fyou_sprite(t_data *data)
-{
-	if (data->mlx && data->fyou.img)
-	{
-		mlx_destroy_image(data->mlx, data->fyou.img);
-		data->fyou.img = NULL;
 	}
 }
