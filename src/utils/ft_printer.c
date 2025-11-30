@@ -6,38 +6,11 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/25 23:36:09 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/11/30 17:48:31 by labia-fe         ###   ########.fr       */
+/*   Updated: 2025/11/30 19:38:34 by labia-fe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../include/cub3d.h"
-
-//	This function loads the number textures for the printer
-//	(The texture for a char is in its ascii value position)
-//	(for example char '0' is in 48)
-//	RETURN VALUES: 1 if loaded, 0 if not
-static int	loading_printer(t_data *data, int i, int *w, int *h)
-{
-	if (i == '1')
-		return (data->printer.ascii[i] = mlx_xpm_file_to_image(data->mlx,
-				"textures/chars/049.xpm", w, h), 1);
-	else if (i == '2')
-		return (data->printer.ascii[i] = mlx_xpm_file_to_image(data->mlx,
-				"textures/chars/050.xpm", w, h), 1);
-	else if (i == '3')
-		return (data->printer.ascii[i] = mlx_xpm_file_to_image(data->mlx,
-				"textures/chars/051.xpm", w, h), 1);
-	else if (i == '!')
-		return (data->printer.ascii[i] = mlx_xpm_file_to_image(data->mlx,
-				"textures/chars/033.xpm", w, h), 1);
-	else if (i == 'G')
-		return (data->printer.ascii[i] = mlx_xpm_file_to_image(data->mlx,
-				"textures/chars/071.xpm", w, h), 1);
-	else if (i == 'O')
-		return (data->printer.ascii[i] = mlx_xpm_file_to_image(data->mlx,
-				"textures/chars/079.xpm", w, h), 1);
-	return (0);
-}
 
 //	Loads the textures files for the printer
 //	RETURN VALUES: 0 if OK, 1 if KO
@@ -77,6 +50,8 @@ static int	get_char_index(const char *s, int pos)
 	return (idx);
 }
 
+//	Reads the color of a pixel from its address
+//	RETURN VALUES: the color as unsigned int
 unsigned int	read_pixel_color(char *pixel, int bpp_bytes)
 {
 	unsigned int	color;
@@ -93,6 +68,7 @@ unsigned int	read_pixel_color(char *pixel, int bpp_bytes)
 	return (color);
 }
 
+//	Draws a character texture at position (x,y)
 static void	draw_char_texture(t_data *data, int x, int y, int idx)
 {
 	int				off_y;
@@ -122,6 +98,9 @@ static void	draw_char_texture(t_data *data, int x, int y, int idx)
 	}
 }
 
+//	Draws a countdown or text using the printer textures
+//	(only works with the following characters
+//	'0','1','2','3','G','O','!')
 void	ft_countdown(t_data *data, int x, int y, const char *str)
 {
 	int	i;
@@ -140,7 +119,7 @@ void	ft_countdown(t_data *data, int x, int y, const char *str)
 			continue ;
 		}
 		draw_char_texture(data, x, y, idx);
-		x += data->printer.width - 50; /* Ajusta el espacio entre caracteres */
+		x += data->printer.width - 50;
 		i++;
 	}
 }

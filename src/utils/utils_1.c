@@ -6,26 +6,11 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/16 15:05:46 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/11/30 18:30:47 by labia-fe         ###   ########.fr       */
+/*   Updated: 2025/11/30 19:51:52 by labia-fe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../include/cub3d.h"
-
-//	Frees an array of allocated pointers
-void	free_mtrx(char **mtrx)
-{
-	size_t	i;
-
-	i = 0;
-	while (mtrx[i])
-	{
-		free(mtrx[i]);
-		mtrx[i] = NULL;
-		i++;
-	}
-	free(mtrx);
-}
 
 //	Initializes the main data structure to a safe default state
 void	init_data(t_data *data)
@@ -39,7 +24,24 @@ void	init_data(t_data *data)
 	data->countdown_timer = 1.0;
 }
 
+//	Auxiliary function to help close_protocol
+//	(Just frees some memory)
+void	close_protocol_aux(t_data *data)
+{
+	if (data->fps_count)
+		free(data->fps_count);
+	data->fps_count = NULL;
+	if (data->config.file)
+		free_mtrx(data->config.file);
+	data->config.file = NULL;
+	if (data->doors)
+		free(data->doors);
+	data->doors = NULL;
+	data->door_count = 0;
+}
+
 //	Handles the window close event and frees resources
+//	RETURN VALUES: 0 (returns an int just for mlx_hook compatibility)
 int	close_protocol(t_data *data)
 {
 	if (!data)
@@ -62,15 +64,42 @@ int	close_protocol(t_data *data)
 		free(data->mlx);
 	}
 	data->mlx = NULL;
-	if (data->fps_count)
-		free(data->fps_count);
-	data->fps_count = NULL;
-	if (data->config.file)
-		free_mtrx(data->config.file);
-	data->config.file = NULL;
-	if (data->doors)
-		free(data->doors);
-	data->doors = NULL;
-	data->door_count = 0;
+	close_protocol_aux(data);
 	return (exit(0), 0);
+}
+
+//	Counts textures in a list
+//	RETURN VALUES: number of textures
+static int	count_textures(t_texture_node *list)
+{
+	int				count;
+	t_texture_node	*current;
+
+	count = 0;
+	current = list;
+	while (current)
+	{
+		count++;
+		current = current->next;
+	}
+	return (count);
+}
+
+//	Prints information about loaded textures
+//	RETURN VALUES: void
+void	print_texture_info(t_data *data)
+{
+	printf("✅ Textures loaded successfully (%dx%d).\n", SPRITE_SIZE,
+		SPRITE_SIZE);
+	printf("   NO: %d frame(s)\n", count_textures(data->config.no_textures));
+	printf("   SO: %d frame(s)\n", count_textures(data->config.so_textures));
+	printf("   EA: %d frame(s)\n", count_textures(data->config.ea_textures));
+	printf("   WE: %d frame(s)\n", count_textures(data->config.we_textures));
+	printf("   DO: %d frame(s)\n", count_textures(data->config.door_textures));
+	if (count_textures(data->config.no_textures) > 1
+		|| count_textures(data->config.so_textures) > 1
+		|| count_textures(data->config.ea_textures) > 1
+		|| count_textures(data->config.we_textures) > 1
+		|| count_textures(data->config.door_textures) > 1)
+		printf("   Animation speed: %d frames\n", data->config.anim_speed);
 }

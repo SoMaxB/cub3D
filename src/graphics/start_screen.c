@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/11 04:23:00 by jorbarro          #+#    #+#             */
-/*   Updated: 2025/11/30 18:22:37 by labia-fe         ###   ########.fr       */
+/*   Updated: 2025/11/30 20:14:12 by labia-fe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,5 +47,6 @@ void	draw_countdown_screen(t_data *data)
 		free(text);
 	}
 	else
-		ft_countdown(data, center_x - data->printer.width / 2, center_y - 50, "GO!");
+		ft_countdown(data, center_x - data->printer.width / 2, center_y - 50,
+			"GO!");
 }

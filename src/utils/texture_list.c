@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   texture_list.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jorbarro <jorbarro@student.42madrid.com>   +#+  +:+       +#+        */
+/*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/18 03:23:11 by jorbarro          #+#    #+#             */
-/*   Updated: 2025/11/18 03:24:19 by jorbarro         ###   ########.fr       */
+/*   Updated: 2025/11/30 19:45:19 by labia-fe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,26 +56,6 @@ int	add_texture_to_list(t_texture_node **list, char *path)
 	return (0);
 }
 
-//	Frees all nodes in a texture list
-//	RETURN VALUES: void
-void	free_texture_list(void *mlx, t_texture_node *list)
-{
-	t_texture_node	*current;
-	t_texture_node	*next;
-
-	current = list;
-	while (current)
-	{
-		next = current->next;
-		if (mlx && current->img)
-			mlx_destroy_image(mlx, current->img);
-		if (current->path)
-			free(current->path);
-		free(current);
-		current = next;
-	}
-}
-
 //	Removes trailing whitespace from texture path
 //	RETURN VALUES: void
 static void	trim_texture_path(char *path)
@@ -85,12 +65,35 @@ static void	trim_texture_path(char *path)
 	if (!path)
 		return ;
 	len = ft_strlen(path);
-	while (len > 0 && (path[len - 1] == ' ' || path[len - 1] == '\t'
-			|| path[len - 1] == '\n' || path[len - 1] == '\r'))
+	while (len > 0 && (path[len - 1] == ' ' || path[len - 1] == '\t' || path[len
+				- 1] == '\n' || path[len - 1] == '\r'))
 	{
 		path[len - 1] = '\0';
 		len--;
 	}
+}
+
+//	Helper function to load a single texture and validate its size
+//	RETURN VALUES: 0 if OK, 1 if KO
+static int	load_texture_list_aux(t_texture_node *current, int w, int h)
+{
+	if (!current->img)
+	{
+		ft_putstr_fd("Error\nFailed to load texture: ", 2);
+		ft_putstr_fd(current->path, 2);
+		return (ft_putstr_fd("\n", 2), 1);
+	}
+	if (w != SPRITE_SIZE || h != SPRITE_SIZE)
+	{
+		ft_putstr_fd("Error\nTexture must be ", 2);
+		ft_putnbr_fd(SPRITE_SIZE, 2);
+		ft_putstr_fd("x", 2);
+		ft_putnbr_fd(SPRITE_SIZE, 2);
+		ft_putstr_fd(" pixels: ", 2);
+		ft_putstr_fd(current->path, 2);
+		return (ft_putstr_fd("\n", 2), 1);
+	}
+	return (0);
 }
 
 //	Loads all textures from a list into MLX images
@@ -110,22 +113,8 @@ int	load_texture_list(t_data *data, t_texture_node *list)
 			return (ft_putstr_fd("Error\nEmpty texture path in list\n", 2), 1);
 		trim_texture_path(current->path);
 		current->img = mlx_xpm_file_to_image(data->mlx, current->path, &w, &h);
-		if (!current->img)
-		{
-			ft_putstr_fd("Error\nFailed to load texture: ", 2);
-			ft_putstr_fd(current->path, 2);
-			return (ft_putstr_fd("\n", 2), 1);
-		}
-		if (w != SPRITE_SIZE || h != SPRITE_SIZE)
-		{
-			ft_putstr_fd("Error\nTexture must be ", 2);
-			ft_putnbr_fd(SPRITE_SIZE, 2);
-			ft_putstr_fd("x", 2);
-			ft_putnbr_fd(SPRITE_SIZE, 2);
-			ft_putstr_fd(" pixels: ", 2);
-			ft_putstr_fd(current->path, 2);
-			return (ft_putstr_fd("\n", 2), 1);
-		}
+		if (load_texture_list_aux(current, w, h) != 0)
+			return (1);
 		current->addr = mlx_get_data_addr(current->img, &data->config.tex_bpp,
 				&data->config.tex_line_len, &data->config.tex_endian);
 		current = current->next;

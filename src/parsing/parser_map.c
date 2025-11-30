@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/16 15:44:56 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/11/23 13:41:46 by jorbarro         ###   ########.fr       */
+/*   Updated: 2025/11/30 20:00:39 by labia-fe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,8 @@ static int	validate_map_chars(char **map)
 				&& map[i][j] != 'S' && map[i][j] != 'E' && map[i][j] != 'W'
 				&& map[i][j] != 'D' && map[i][j] != ' ')
 			{
-				printf("DEBUG: Invalid char '%c' (ASCII %d) at pos [%d][%d]\n", map[i][j], map[i][j], i, j);
+				printf("DEBUG: Invalid char '%c' (ASCII %d) at pos [%d][%d]\n",
+					map[i][j], map[i][j], i, j);
 				return (ft_putstr_fd("Error\n", 2), 1);
 			}
 			j++;
@@ -100,64 +101,6 @@ static void	calculate_map_size(t_data *data)
 	}
 }
 
-//	Counts doors in the map
-//	RETURN VALUES: number of doors found
-static int	count_doors(char **map)
-{
-	int	i;
-	int	j;
-	int	count;
-
-	count = 0;
-	i = 0;
-	while (map[i])
-	{
-		j = 0;
-		while (map[i][j])
-		{
-			if (map[i][j] == 'D')
-				count++;
-			j++;
-		}
-		i++;
-	}
-	return (count);
-}
-
-//	Initializes door array and stores positions
-//	RETURN VALUES: 0 if OK, 1 if KO
-static int	init_doors(t_data *data)
-{
-	int	i;
-	int	j;
-	int	door_idx;
-
-	data->door_count = count_doors(data->map.grid);
-	if (data->door_count == 0)
-		return (0);
-	data->doors = malloc(sizeof(t_door) * data->door_count);
-	if (!data->doors)
-		return (ft_putstr_fd("Error\nDoor malloc failed\n", 2), 1);
-	door_idx = 0;
-	i = -1;
-	while (data->map.grid[++i])
-	{
-		j = -1;
-		while (data->map.grid[i][++j])
-		{
-			if (data->map.grid[i][j] == 'D')
-			{
-				data->doors[door_idx].x = j;
-				data->doors[door_idx].y = i;
-				data->doors[door_idx].is_open = 0;
-				data->doors[door_idx].open_progress = 0.0f;
-				door_idx++;
-			}
-		}
-	}
-	return (0);
-}
-
 //	Extracts the map and validates it completely
 //	RETURN VALUES: 0 if OK, 1 if KO
 int	get_map(t_data *data, char **file)
@@ -174,20 +117,16 @@ int	get_map(t_data *data, char **file)
 		return (ft_putstr_fd("⚠️ Map walls\n", 2), 1);
 	if (flood_fill(data, data->player.y, data->player.x) != 0)
 		return (ft_putstr_fd("⚠️ Flood Fill\n", 2), 1);
-	if (init_doors(data) != 0)  // ← NUEVO: inicializar puertas
+	if (init_doors(data) != 0)
 		return (1);
 	if (data->door_count > 0 && !data->config.door_textures)
-	{
-		ft_putstr_fd("Error\nMap has doors but no DO texture defined\n", 2);
-		return (1);
-	}
-	if (data->door_count > 0)   // ← NUEVO: mensaje informativo
+		return (ft_putstr_fd("Error\nMap has doors but no DO texture defined\n",
+				2), 1);
+	if (data->door_count > 0)
 	{
 		ft_putstr_fd("✅ Doors detected: ", 1);
 		ft_putnbr_fd(data->door_count, 1);
 		ft_putstr_fd("\n", 1);
 	}
-	ft_putstr_fd("✅ Map is good 👍\n", 1);
-	return (0);
+	return (ft_putstr_fd("✅ Map is good 👍\n", 1), 0);
 }
-
