@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/25 23:36:09 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/11/27 15:24:02 by labia-fe         ###   ########.fr       */
+/*   Updated: 2025/11/30 17:48:31 by labia-fe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@
 //	(The texture for a char is in its ascii value position)
 //	(for example char '0' is in 48)
 //	RETURN VALUES: 1 if loaded, 0 if not
-int	loading_printer(t_data *data, int i, int *w, int *h)
+static int	loading_printer(t_data *data, int i, int *w, int *h)
 {
 	if (i == '1')
 		return (data->printer.ascii[i] = mlx_xpm_file_to_image(data->mlx,
@@ -77,7 +77,7 @@ static int	get_char_index(const char *s, int pos)
 	return (idx);
 }
 
-static unsigned int	read_pixel_color(char *pixel, int bpp_bytes)
+unsigned int	read_pixel_color(char *pixel, int bpp_bytes)
 {
 	unsigned int	color;
 	unsigned char	*p;
@@ -133,7 +133,7 @@ void	ft_countdown(t_data *data, int x, int y, const char *str)
 	while (str[i])
 	{
 		idx = get_char_index(str, i);
-		if (idx < 0 || idx >= 108 || !data->printer.ascii[idx]
+		if (idx < 0 || idx > 255 || !data->printer.ascii[idx]
 			|| !data->printer.addr[idx])
 		{
 			i++;

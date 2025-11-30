@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/15 00:34:01 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/11/29 19:28:40 by jorbarro         ###   ########.fr       */
+/*   Updated: 2025/11/30 18:11:41 by labia-fe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,13 +75,13 @@ int	draw_loop(t_data *data)
 	struct timeval	cur;
 	static double	last_time = 0;
 	double			current_time;
-	double			delta_time;
+	double			time_diff;
 
 	gettimeofday(&cur, NULL);
 	current_time = cur.tv_sec + cur.tv_usec / 1000000.0;
 	if (last_time == 0)
 		last_time = current_time;
-	delta_time = current_time - last_time;
+	time_diff = current_time - last_time;
 	last_time = current_time;
 	if (data->game_state == STATE_START_SCREEN)
 		draw_start_screen(data);
@@ -90,7 +90,7 @@ int	draw_loop(t_data *data)
 		process_movement(data);
 		draw_image(data);
 		draw_countdown_screen(data);
-		data->countdown_timer -= delta_time;
+		data->countdown_timer -= time_diff;
 		if (data->countdown_timer <= 0)
 		{
 			data->countdown--;
@@ -99,6 +99,8 @@ int	draw_loop(t_data *data)
 			else
 				data->countdown_timer = 1.0;
 		}
+
+		ft_counter(data, H_RES - 120, V_RES - 120, 0);
 	}
 	else if (data->game_state == STATE_PLAYING)
 	{
@@ -111,6 +113,9 @@ int	draw_loop(t_data *data)
 		}
 		update_wheel_frame(data);
 		draw_image(data);
+		mlx_string_put(data->mlx, data->window, 1870, 47, 0xFFFFFF,
+		data->fps_count);
+		ft_counter(data, H_RES - 120, V_RES - 120, get_speed(data));
 	}
 	fps++;
 	if (data->game_state == STATE_PLAYING && cur.tv_sec > data->start_time.tv_sec)
@@ -120,7 +125,5 @@ int	draw_loop(t_data *data)
 		data->fps_count = ft_itoa(fps);
 		fps = 0;
 	}
-	mlx_string_put(data->mlx, data->window, 1870, 47, 0xFFFFFF,
-		data->fps_count);
 	return (0);
 }
