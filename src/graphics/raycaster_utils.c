@@ -6,11 +6,39 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/29 18:30:49 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/11/16 18:39:40 by labia-fe         ###   ########.fr       */
+/*   Updated: 2025/12/02 20:39:07 by labia-fe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../include/cub3d.h"
+
+//	Auxiliary function for the DDA algorithm
+void	dda_doors(t_data *data)
+{
+	int		i;
+	char	tile;
+
+	tile = data->map.grid[data->rc.map_y][data->rc.map_x];
+	if (tile == 'D')
+	{
+		i = -1;
+		while (++i < data->door_count)
+		{
+			if (data->doors[i].x == data->rc.map_x
+				&& data->doors[i].y == data->rc.map_y)
+			{
+				if (!data->doors[i].is_open)
+				{
+					data->rc.hit_door = 1;
+					data->rc.hit = 1;
+				}
+				break ;
+			}
+		}
+	}
+	else if (tile == '1')
+		data->rc.hit = 1;
+}
 
 //	Calculate ray direction and delta distances
 void	init_ray_direction_and_delta(t_data *data, int x)

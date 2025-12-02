@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 19:43:04 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/11/30 20:13:08 by labia-fe         ###   ########.fr       */
+/*   Updated: 2025/12/02 20:51:06 by labia-fe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -297,6 +297,7 @@ void				draw_countdown_screen(t_data *data);
 //	GRAPHIC FUNCTIONS
 
 int					draw_loop(t_data *data);
+void				dda_doors(t_data *data);
 void				draw_image(t_data *data);
 void				render_frame(t_data *data);
 char				*select_texture(t_data *data);
@@ -341,6 +342,7 @@ void				rotate_left(t_data *data);
 void				rotate_right(t_data *data);
 int					mouse_move(int x, int y, t_data *data);
 void				rotate_player(t_data *data, double angle);
+int					mouse_move_manager(int x, int y, t_data *data);
 
 //	STEERING WHEEL FUNCTIONS
 

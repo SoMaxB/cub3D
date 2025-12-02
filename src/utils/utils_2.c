@@ -6,14 +6,24 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/30 19:45:36 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/11/30 19:49:23 by labia-fe         ###   ########.fr       */
+/*   Updated: 2025/12/02 20:50:04 by labia-fe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../include/cub3d.h"
 
+//	Only moves the camera when the game starts
+//	RETURN VALUES: whatever the function mouse_move returns
+int	mouse_move_manager(int x, int y, t_data *data)
+{
+	(void)x;
+	(void)y;
+	if (data->game_state != STATE_PLAYING)
+		return (0);
+	return (mouse_move(x, y, data));
+}
+
 //	Frees all nodes in a texture list
-//	RETURN VALUES: void
 void	free_texture_list(void *mlx, t_texture_node *list)
 {
 	t_texture_node	*current;

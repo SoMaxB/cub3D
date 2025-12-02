@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 19:48:03 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/11/30 23:10:05 by labia-fe         ###   ########.fr       */
+/*   Updated: 2025/12/02 20:49:55 by labia-fe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,6 +29,7 @@ int	key_press(int keycode, t_data *data)
 			data->game_state = STATE_COUNTDOWN;
 			data->countdown = 3;
 			data->countdown_timer = 1.0;
+			mlx_mouse_hide(data->mlx, data->window);
 		}
 		return (0);
 	}
@@ -103,8 +104,7 @@ int	init_mlx(t_data *data)
 	mlx_hook(data->window, 17, 0, close_protocol, data);
 	mlx_hook(data->window, 2, 1L << 0, key_press, data);
 	mlx_hook(data->window, 3, 1L << 1, key_release, data);
-	mlx_hook(data->window, 6, 1L << 6, mouse_move, data);
-	mlx_mouse_hide(data->mlx, data->window);
+	mlx_hook(data->window, 6, 1L << 6, mouse_move_manager, data);
 	mlx_loop_hook(data->mlx, draw_loop, data);
 	return (0);
 }
