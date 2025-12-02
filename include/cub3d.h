@@ -59,9 +59,9 @@
 
 //	Minimap constants
 
-# define H_MINIMAP 200
-# define V_MINIMAP 200
-# define MINIMAP_PIXEL 5
+# define H_MINIMAP 250
+# define V_MINIMAP 250
+# define MINIMAP_PIXEL 6
 # define MINIMAP_WHITE 0xFFFFFF
 # define MINIMAP_RED 0xFF0000
 # define MINIMAP_DARK_GREY 0x404040
@@ -320,7 +320,6 @@ int					key_hook(int keycode, t_data *data);
 
 int					check_walls(t_data *data);
 int					get_map(t_data *data, char **file);
-int					flood_fill(t_data *data, int y, int x);
 int					validate_input(t_data *data, char *filename);
 int					check_extension(const char *filename, const char *extension);
 

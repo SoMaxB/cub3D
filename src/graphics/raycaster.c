@@ -12,12 +12,36 @@
 
 #include "../../include/cub3d.h"
 
-//	Perform DDA to find wall hit
-static void	perform_dda(t_data *data)
+static void	dda_doors(t_data *data)
 {
 	int		i;
 	char	tile;
 
+	tile = data->map.grid[data->rc.map_y][data->rc.map_x];
+	if (tile == 'D')
+	{
+		i = -1;
+		while (++i < data->door_count)
+		{
+			if (data->doors[i].x == data->rc.map_x
+				&& data->doors[i].y == data->rc.map_y)
+			{
+				if (!data->doors[i].is_open)
+				{
+					data->rc.hit_door = 1;
+					data->rc.hit = 1;
+				}
+				break ;
+			}
+		}
+	}
+	else if (tile == '1')
+		data->rc.hit = 1;
+}
+
+//	Perform DDA to find wall hit
+static void	perform_dda(t_data *data)
+{
 	data->rc.hit_door = 0;
 	while (data->rc.hit == 0)
 	{
@@ -39,29 +63,7 @@ static void	perform_dda(t_data *data)
 			data->rc.hit = 1;
 			break ;
 		}
-		tile = data->map.grid[data->rc.map_y][data->rc.map_x];
-		// Comprobar puertas primero
-		if (tile == 'D')
-		{
-			i = -1;
-			while (++i < data->door_count)
-			{
-				if (data->doors[i].x == data->rc.map_x
-					&& data->doors[i].y == data->rc.map_y)
-				{
-					if (!data->doors[i].is_open) // Puerta cerrada
-					{
-						data->rc.hit_door = 1;
-						data->rc.hit = 1;
-					}
-					// Si está abierta, no hacer nada (dejar pasar el rayo)
-					break ;
-				}
-			}
-		}
-		// Solo bloquear si es pared (no puerta)
-		else if (tile == '1')
-			data->rc.hit = 1;
+		dda_doors(data);
 	}
 }
 
