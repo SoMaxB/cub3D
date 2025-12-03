@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 19:43:04 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/12/02 20:51:06 by labia-fe         ###   ########.fr       */
+/*   Updated: 2025/12/03 00:00:52 by labia-fe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@
 
 # define MAP_ARGS 6
 # define SPRITE_SIZE 128
-# define BUFFER_SIZE 10240
+# define BUFFER_SIZE 102400
 
 # ifndef FOV
 #  define FOV 0.70
@@ -59,9 +59,9 @@
 
 //	Minimap constants
 
-# define H_MINIMAP 250
-# define V_MINIMAP 250
-# define MINIMAP_PIXEL 6
+# define H_MINIMAP 200
+# define V_MINIMAP 200
+# define MINIMAP_PIXEL 5
 # define MINIMAP_WHITE 0xFFFFFF
 # define MINIMAP_RED 0xFF0000
 # define MINIMAP_DARK_GREY 0x404040
