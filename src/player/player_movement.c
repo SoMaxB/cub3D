@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/29 06:35:43 by jorbarro          #+#    #+#             */
-/*   Updated: 2025/12/04 05:44:27 by jorbarro         ###   ########.fr       */
+/*   Updated: 2025/12/09 21:01:36 by jorbarro         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,15 +35,8 @@ void	movement_keys(t_data *data, int keycode)
 //	RETURN VALUES: 1 if can move, 0 if collision
 static int	check_collision(t_data *data, double new_x, double new_y)
 {
-  int temp;
-
 	if (!is_walkable(data, new_x + COLLISION_MARGIN, new_y + COLLISION_MARGIN))
-  {
-    temp = data->config.f_color;
-		data->config.f_color = data->config.c_color;
-		data->config.c_color = temp;
     return (0);
-  }
 	if (!is_walkable(data, new_x - COLLISION_MARGIN, new_y + COLLISION_MARGIN))
 		return (0);
 	if (!is_walkable(data, new_x + COLLISION_MARGIN, new_y - COLLISION_MARGIN))

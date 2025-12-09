@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 21:43:33 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/11/30 19:32:05 by labia-fe         ###   ########.fr       */
+/*   Updated: 2025/12/09 20:56:21 by jorbarro         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -92,17 +92,17 @@ void	destroy_textures(t_data *data)
 static int	load_textures_aux(t_data *data)
 {
 	if (load_printer_textures(data) != 0)
-		return (destroy_textures(data), 1);
+		return (1);
 	if (load_counter_textures(data) != 0)
-		return (destroy_textures(data), 1);
+		return (1);
 	if (load_texture_list(data, data->config.no_textures) != 0)
-		return (destroy_textures(data), 1);
+		return (1);
 	if (load_texture_list(data, data->config.so_textures) != 0)
-		return (destroy_textures(data), 1);
+		return (1);
 	if (load_texture_list(data, data->config.ea_textures) != 0)
-		return (destroy_textures(data), 1);
+		return (1);
 	if (load_texture_list(data, data->config.we_textures) != 0)
-		return (destroy_textures(data), 1);
+		return (1);
 	return (0);
 }
 
@@ -119,7 +119,7 @@ int	load_textures(t_data *data)
 	if (data->config.door_textures)
 	{
 		if (load_texture_list(data, data->config.door_textures) != 0)
-			return (destroy_textures(data), 1);
+			return (1);
 		data->config.current_door = data->config.door_textures;
 	}
 	else
