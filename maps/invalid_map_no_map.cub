@@ -1,6 +1,6 @@
-NO ./textures/brick_wall.xpm
-SO ./textures/stone_wall.xpm
-WE ./textures/wooden_wall.xpm
-EA ./textures/metal_wall.xpm
+NO ./textures/north_1.xpm
+SO ./textures/south_1.xpm
+WE ./textures/west_1.xpm
+EA ./textures/east_1.xpm
 C 255, 46, 231
 F 82, 79, 11

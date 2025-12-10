@@ -10,7 +10,7 @@ NC      := \033[0m
 NAME		=	cub3D
 
 CC			=	cc
-CFLAGS		=	-Wall -Wextra -Werror -I./include -I./minilibx-linux -I./src/libft -O3 #-fsanitize=address -g 
+CFLAGS		=	-Wall -Wextra -Werror -I./include -I./minilibx-linux -I./src/libft -O3 -fsanitize=address -g 
 LDFLAGS		=	-lm -L./minilibx-linux -lmlx -lXext -lX11 src/libft/libft.a
 
 SRC_DIR		=	src
@@ -18,6 +18,7 @@ OBJ_DIR		=	obj
 
 SRCS		=	$(SRC_DIR)/main.c \
 				${SRC_DIR}/parsing/parser.c \
+				${SRC_DIR}/parsing/flood_fill.c \
 				${SRC_DIR}/parsing/parser_map.c \
 				${SRC_DIR}/parsing/parser_walls.c \
 				${SRC_DIR}/parsing/parser_doors.c \

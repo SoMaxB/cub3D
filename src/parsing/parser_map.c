@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/16 15:44:56 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/11/30 20:00:39 by labia-fe         ###   ########.fr       */
+/*   Updated: 2025/12/10 16:13:27 by labia-fe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -115,6 +115,8 @@ int	get_map(t_data *data, char **file)
 		return (ft_putstr_fd("⚠️ Player\n", 2), 1);
 	if (check_walls(data) != 0)
 		return (ft_putstr_fd("⚠️ Map walls\n", 2), 1);
+	if (flood_fill(data, data->player.y, data->player.x))
+		return (ft_putstr_fd("⚠️ Flood Fill\n", 2), 1);
 	if (init_doors(data) != 0)
 		return (1);
 	if (data->door_count > 0 && !data->config.door_textures)
