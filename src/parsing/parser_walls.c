@@ -1,16 +1,75 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   flood_fill.c                                       :+:      :+:    :+:   */
+/*   parser_walls.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 20:18:28 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/11/24 07:03:52 by jorbarro         ###   ########.fr       */
+/*   Updated: 2025/12/16 15:34:07 by labia-fe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../include/cub3d.h"
+
+//	Auxiliary function to actually check upper and lower walls
+//	RETURN VALUES: 0 if OK, 1 if KO
+static int	checker_vertical(t_data *data, int start, int j)
+{
+	int	i;
+	int	wall_found;
+
+	wall_found = 0;
+	i = start;
+	while (i < data->map.height && data->map.grid[i][j])
+	{
+		if (data->map.grid[i][j] == '1')
+		{
+			wall_found += 1;
+			break ;
+		}
+		i++;
+	}
+	i = start;
+	while (i < data->map.height && data->map.grid[i][j] && wall_found == 1)
+	{
+		if (data->map.grid[i][j] == '1')
+			wall_found += 1;
+		i--;
+	}
+	if (wall_found < 2)
+		return (1);
+	return (0);
+}
+
+//	Auxiliary function to manage upper and lower walls
+//	RETURN VALUES: 0 if OK, 1 if KO
+static int	check_walls_vertical(t_data *data)
+{
+	int		i;
+	int		j;
+	int		len;
+	char	*row;
+
+	i = 0;
+	while (i < data->map.height && data->map.grid[i])
+	{
+		row = data->map.grid[i];
+		len = (int)ft_strlen(row);
+		if (len == 0)
+			return (1);
+		j = 0;
+		while (j < len)
+		{
+			if (data->map.grid[i][j] == '0')
+				if (checker_vertical(data, i, j) != 0)
+					return (1);
+			j++;
+		}
+		i++;
+	}
+	return (0);
+}
 
 //	Auxiliary function to check left and right walls
 //	RETURN VALUES: 0 if OK, 1 if KO
@@ -69,7 +128,7 @@ int	check_walls(t_data *data)
 			return (1);
 		j++;
 	}
-	if (check_walls_lr(data) != 0)
+	if (check_walls_lr(data) != 0 || check_walls_vertical(data) != 0)
 		return (1);
 	return (0);
 }

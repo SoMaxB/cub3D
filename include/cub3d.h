@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 19:43:04 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/12/10 16:12:31 by labia-fe         ###   ########.fr       */
+/*   Updated: 2025/12/16 15:29:21 by labia-fe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -101,10 +101,9 @@ typedef struct minimap
 
 typedef struct s_door
 {
-	int				x;					// Posicion en el mapa 
+	int				x;
 	int				y;
-	int				is_open;			// 0 = cerrada, 1 = abierta
-	float			open_progress;		// para animación (0.0 a 1.0)
+	int				is_open;
 }	t_door;
 
 typedef struct s_wheel
@@ -157,10 +156,10 @@ typedef struct s_raycast
 	int				draw_end;
 	int				intensity;
 	int				color;
-	double			wall_x;		// Posición exacta donde golpea el rayo
-	int				tex_x;		// Coordenada X en la textura
-	double			step;		// Cuánto avanzar en textura por píxel
-	double			tex_pos;	// Posición actual en textura (Y)
+	double			wall_x;
+	int				tex_x;
+	double			step;
+	double			tex_pos;
 }					t_raycast;
 
 typedef struct camera
@@ -239,8 +238,8 @@ typedef struct s_printer
 {
 	void			*ascii[255];
 	void			*addr[255];
-	int				width;				// Ancho de la imagen
-	int				height;				// Alto de la imagen
+	int				width;
+	int				height;
 	int				ascii_bpp[255];
 	int				ascii_line_len[255];
 	int				ascii_endian[255];
@@ -250,8 +249,8 @@ typedef struct s_counter
 {
 	void			*ascii[11];
 	void			*addr[11];
-	int				width;				// Ancho de la imagen
-	int				height;				// Alto de la imagen
+	int				width;
+	int				height;
 	int				ascii_bpp[11];
 	int				ascii_line_len[11];
 	int				ascii_endian[11];
@@ -281,12 +280,12 @@ typedef struct data
 	int				countdown;
 	double			countdown_timer;
 
-	t_door			*doors;				// array dinámico de puertas
-	int				door_count;			// número total de puertas
+	t_door			*doors;
+	int				door_count;
 	t_fyou			fyou;
 	t_wheel			wheel;
-	t_printer		printer;			// Estructura para el 3,2,1...
-	t_counter		counter;			// Estructura para el velocímetro
+	t_printer		printer;
+	t_counter		counter;
 }					t_data;
 
 //	GAME START FUNCTIONS

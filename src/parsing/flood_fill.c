@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 20:18:28 by labia-fe          #+#    #+#             */
-/*   Updated: 2025/12/10 16:17:36 by labia-fe         ###   ########.fr       */
+/*   Updated: 2025/12/16 15:26:38 by labia-fe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,10 +28,12 @@ static int	flood_fill_recursive(t_data *data, int y, int x)
 	if (data->map.grid[y][x] == ' ' || data->map.grid[y][x] == '\0')
 		return (1);
 	if (data->map.grid[y][x] == '1' || data->map.grid[y][x] == 'X'
-		|| data->map.grid[y][x] == 'D')
+		|| data->map.grid[y][x] == 'd')
 		return (0);
 	if (data->map.grid[y][x] == '0')
 		data->map.grid[y][x] = 'X';
+	if (data->map.grid[y][x] == 'D')
+		data->map.grid[y][x] = 'd';
 	if (flood_fill_recursive(data, y + 1, x) || flood_fill_recursive(data, y
 			- 1, x) || flood_fill_recursive(data, y, x + 1)
 		|| flood_fill_recursive(data, y, x - 1))
@@ -53,6 +55,8 @@ static void	restore_map(t_data *data)
 		{
 			if (data->map.grid[i][j] == 'X')
 				data->map.grid[i][j] = '0';
+			if (data->map.grid[i][j] == 'd')
+				data->map.grid[i][j] = 'D';
 			j++;
 		}
 		i++;
