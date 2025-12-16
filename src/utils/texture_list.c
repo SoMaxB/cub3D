@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/18 03:23:11 by jorbarro          #+#    #+#             */
-/*   Updated: 2025/12/09 20:41:52 by jorbarro         ###   ########.fr       */
+/*   Updated: 2025/12/10 17:46:50 by labia-fe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -117,11 +117,10 @@ int	load_texture_list(t_data *data, t_texture_node *list)
 			return (1);
 		current->addr = mlx_get_data_addr(current->img, &data->config.tex_bpp,
 				&data->config.tex_line_len, &data->config.tex_endian);
-    if (!current->addr)
+		if (!current->addr)
 		{
 			ft_putstr_fd("Error\nFailed to get texture data: ", 2);
-			ft_putstr_fd(current->path, 2);
-			return (ft_putstr_fd("\n", 2), 1);
+			return (ft_putstr_fd(current->path, 2), ft_putstr_fd("\n", 2), 1);
 		}
 		current = current->next;
 	}

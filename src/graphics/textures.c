@@ -6,7 +6,7 @@
 /*   By: jorbarro <jorbarro@student.42madrid.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 05:51:03 by jorbarro          #+#    #+#             */
-/*   Updated: 2025/11/29 20:00:27 by jorbarro         ###   ########.fr       */
+/*   Updated: 2025/12/15 23:27:12 by jorbarro         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ int	get_texture_pixel(char *tex_addr, int tex_line_len, int x, int y)
 //	RETURN VALUES: pointer to texture data or NULL
 static char	*select_horizontal_texture(t_data *data)
 {
-	if (data->rc.ray_dir_x > 0)
+	if (data->rc.ray_dir_x < 0)
 	{
 		if (data->config.current_ea)
 			return (data->config.current_ea->addr);
@@ -45,7 +45,7 @@ static char	*select_horizontal_texture(t_data *data)
 //	RETURN VALUES: pointer to texture data or NULL
 static char	*select_vertical_texture(t_data *data)
 {
-	if (data->rc.ray_dir_y > 0)
+	if (data->rc.ray_dir_y < 0)
 	{
 		if (data->config.current_so)
 			return (data->config.current_so->addr);

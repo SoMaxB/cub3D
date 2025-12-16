@@ -36,7 +36,7 @@ void	movement_keys(t_data *data, int keycode)
 static int	check_collision(t_data *data, double new_x, double new_y)
 {
 	if (!is_walkable(data, new_x + COLLISION_MARGIN, new_y + COLLISION_MARGIN))
-    return (0);
+		return (0);
 	if (!is_walkable(data, new_x - COLLISION_MARGIN, new_y + COLLISION_MARGIN))
 		return (0);
 	if (!is_walkable(data, new_x + COLLISION_MARGIN, new_y - COLLISION_MARGIN))

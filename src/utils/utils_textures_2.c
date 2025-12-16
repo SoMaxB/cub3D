@@ -6,7 +6,7 @@
 /*   By: labia-fe <labia-fe@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/29 19:58:31 by jorbarro          #+#    #+#             */
-/*   Updated: 2025/11/30 19:17:35 by labia-fe         ###   ########.fr       */
+/*   Updated: 2025/12/15 23:35:44 by jorbarro         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,7 +70,7 @@ void	calculate_wall_x(t_data *data)
 void	calculate_tex_x(t_data *data)
 {
 	data->rc.tex_x = (int)(data->rc.wall_x * (double)SPRITE_SIZE);
-	if ((data->rc.side == 0 && data->rc.ray_dir_x > 0) || (data->rc.side == 1
-			&& data->rc.ray_dir_y < 0))
+	if ((data->rc.side == 0 && data->rc.ray_dir_x < 0) || (data->rc.side == 1
+			&& data->rc.ray_dir_y > 0))
 		data->rc.tex_x = SPRITE_SIZE - data->rc.tex_x - 1;
 }
